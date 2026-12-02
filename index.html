@@ -2143,7 +2143,7 @@ html {
     overflow: hidden;
     background: #000;
   }
-  #fistengineWelcomeIntro video {
+  #fistengineWelcomeIntro canvas {
     display: block;
     width: 100%;
     height: 100%;
@@ -2152,37 +2152,76 @@ html {
     background: #000;
   }
 </style>
+
 </head>
 <body>
 <div id="fistengineWelcomeIntro" aria-label="FistENGINE welcome animation">
-  <video id="fistengineWelcomeVideo" src="./welcome.mp4" autoplay muted playsinline preload="auto">
-    Your browser does not support HTML5 video.
-  </video>
+  <canvas id="fistengineWelcomeCanvas"></canvas>
 </div>
 <script id="fistengineWelcomeVideoScript">
-(function () {
+(async function () {
   const intro = document.getElementById('fistengineWelcomeIntro');
-  const video = document.getElementById('fistengineWelcomeVideo');
-  if (!intro || !video) return;
+  const canvas = document.getElementById('fistengineWelcomeCanvas');
+  if (!intro || !canvas) return;
 
-  // Remove the welcome overlay only after the whole video has played.
-  video.addEventListener('ended', function () { intro.remove(); }, { once: true });
+  const ctx = canvas.getContext('2d');
+  let blobUrl = null;
 
-  // If the file is missing or unsupported, reveal the website instead of blocking it.
-  video.addEventListener('error', function () { intro.remove(); }, { once: true });
+  function cleanup() {
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
+    intro.remove();
+  }
 
-  const playback = video.play();
-  if (playback && typeof playback.catch === 'function') {
-    playback.catch(function () {
-      // Retry muted autoplay on the first user interaction if the browser blocks it.
-      function retryPlayback() { video.play().catch(function () { intro.remove(); }); }
-      window.addEventListener('pointerdown', retryPlayback, { once: true });
-      window.addEventListener('keydown', retryPlayback, { once: true });
-      window.addEventListener('touchstart', retryPlayback, { once: true, passive: true });
+  try {
+    const response = await fetch('./welcome.bin');
+    if (!response.ok) throw new Error('Video not found');
+
+    const buffer = await response.arrayBuffer();
+    const blob = new Blob([buffer], { type: 'application/octet-stream' });
+    blobUrl = URL.createObjectURL(blob);
+
+    // Off-screen video element (not attached to the DOM, so IDM ignores it)
+    const video = document.createElement('video');
+    video.src = blobUrl;
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+
+    video.addEventListener('ended', cleanup, { once: true });
+    video.addEventListener('error', cleanup, { once: true });
+
+    video.addEventListener('loadedmetadata', function () {
+      canvas.width = video.videoWidth || window.innerWidth;
+      canvas.height = video.videoHeight || window.innerHeight;
+    }, { once: true });
+
+    function drawFrame() {
+      if (!document.body.contains(intro)) return;
+      if (!video.paused && !video.ended) {
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        requestAnimationFrame(drawFrame);
+      }
+    }
+
+    video.addEventListener('play', function () {
+      requestAnimationFrame(drawFrame);
     });
+
+    const playback = video.play();
+    if (playback && typeof playback.catch === 'function') {
+      playback.catch(function () {
+        function retryPlayback() { video.play().catch(cleanup); }
+        window.addEventListener('pointerdown', retryPlayback, { once: true });
+        window.addEventListener('keydown', retryPlayback, { once: true });
+        window.addEventListener('touchstart', retryPlayback, { once: true, passive: true });
+      });
+    }
+  } catch (e) {
+    cleanup();
   }
 })();
 </script>
+
 
 <header class="header">
   <nav class="nav" aria-label="Main navigation">
