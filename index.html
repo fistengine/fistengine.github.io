@@ -6485,5 +6485,98 @@ if (videos.length) {
 .fe-product-ent-meta>a:hover{color:#fff}
 @media(max-width:540px){.fe-product-ent-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+  <!-- Cookie Consent Banner -->
+<div id="cookie-banner" style="display: none;">
+  <div class="cookie-content">
+    <p>We use cookies and third-party services to improve your experience and keep our platform free. By clicking "Accept", you agree to our use of cookies.</p>
+    <div class="cookie-buttons">
+      <button id="cookie-decline" class="cookie-btn secondary">Decline</button>
+      <button id="cookie-accept" class="cookie-btn primary">Accept</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  #cookie-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(20, 22, 28, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 16px 20px;
+    color: #f1f5f9;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    z-index: 9999;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+  .cookie-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .cookie-content p {
+    margin: 0;
+    flex: 1 1 300px;
+    line-height: 1.45;
+    color: #cbd5e1;
+  }
+  .cookie-buttons {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+  }
+  .cookie-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.2s;
+  }
+  .cookie-btn:hover {
+    opacity: 0.9;
+  }
+  .cookie-btn.primary {
+    background: #3b82f6;
+    color: #ffffff;
+  }
+  .cookie-btn.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+  }
+</style>
+
+<script>
+  (function () {
+    const banner = document.getElementById("cookie-banner");
+    const consent = localStorage.getItem("site_cookie_consent");
+
+    if (!consent) {
+      banner.style.display = "block";
+    }
+
+    document.getElementById("cookie-accept").addEventListener("click", function () {
+      localStorage.setItem("site_cookie_consent", "accepted");
+      banner.style.display = "none";
+      // Optional: trigger analytics or ad scripts here
+    });
+
+    document.getElementById("cookie-decline").addEventListener("click", function () {
+      localStorage.setItem("site_cookie_consent", "declined");
+      banner.style.display = "none";
+    });
+  })();
+</script>
+
 </body>
 </html>
