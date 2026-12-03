@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FistEngine — Discover Games, Software, Entertainment</title>
+<title>Welcome to FistEngine library</title>
 <link rel="canonical" href="https://fistengine.github.io/">
 <link rel="icon" type="image/png" sizes="32x32" href="https://fistengine.github.io/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://fistengine.github.io/favicon.png">
@@ -2587,10 +2587,234 @@ html {
   .fe-sidebar-edge-toggle {
     border-radius: 0 !important;
   }
-  .store-sidebar .sidebar-link,
+    .store-sidebar .sidebar-link,
   .store-sidebar .sidebar-search,
   .store-sidebar .sidebar-mobile-controls a {
     border-radius: 0 !important;
+  }
+
+  /* =================================================================
+     MOBILE RESPONSIVE OVERRIDES (Desktop / PC remains untouched)
+  ================================================================== */
+  @media (max-width: 850px) {
+    /* 1. Remove fixed bottom nav bar & extra body padding */
+    .mobile-bottom-nav {
+      display: none !important;
+    }
+    body {
+      padding-bottom: 0 !important;
+    }
+
+        /* 2. Top bar: Logo left with border, hide "FISTENGINE" text, hide Wishlist/Install/Upload */
+    .header {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 1520 !important;
+    }
+    .nav {
+      width: 100% !important;
+      height: 60px !important;
+      min-height: 60px !important;
+      padding: 0 12px !important;
+      gap: 10px !important;
+      justify-content: space-between !important;
+    }
+    .logo {
+      gap: 0 !important;
+      flex: none !important;
+    }
+    .logo-word {
+      display: none !important;
+    }
+        .logo-icon {
+      width: 38px !important;
+      height: 38px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    .header-right .install-client,
+    .header-right .header-wishlist,
+    .header-right .header-upload,
+    .header-right .header-separator {
+      display: none !important;
+    }
+    .header-right {
+      margin-left: auto !important;
+      flex: none !important;
+    }
+    .header-auth-wrap {
+      margin-left: 0 !important;
+    }
+    .header-auth-btn {
+      padding: 0 12px !important;
+      height: 38px !important;
+      font-size: 11px !important;
+      white-space: nowrap !important;
+    }
+
+    /* 3. Break stacking context & lift big search bar into top header bar */
+    .store-nav-wrap {
+      isolation: auto !important;
+      position: static !important;
+      height: auto !important;
+      min-height: 0 !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+    .store-nav {
+      position: static !important;
+      width: 100% !important;
+      height: auto !important;
+      padding: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      display: block !important;
+    }
+    .store-nav-links {
+      display: flex !important;
+      width: 100% !important;
+      height: 42px !important;
+      padding: 0 10px !important;
+      background: rgba(8, 13, 24, 0.9) !important;
+      border-top: 1px solid rgba(207, 229, 255, 0.1) !important;
+      border-bottom: 1px solid rgba(207, 229, 255, 0.14) !important;
+      overflow-x: auto !important;
+    }
+        .search-wrapper {
+      position: static !important;
+      flex: 1 1 auto !important;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      margin: 0 !important;
+    }
+
+    .nav-search {
+      height: 38px !important;
+      width: 100% !important;
+      padding: 0 12px !important;
+      border: 1px solid rgba(108, 231, 220, 0.4) !important;
+      border-radius: 8px !important;
+      background: rgba(6, 11, 20, 0.95) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+    }
+    .nav-search i {
+      font-size: 14px !important;
+    }
+    .nav-search input {
+      font-size: 13px !important;
+    }
+
+
+    /* 4. Steam-style horizontal finger-scroll cards for Featured & Recommended */
+    .ae-featured-stage {
+      display: flex !important;
+      flex-direction: row !important;
+      overflow-x: auto !important;
+      scroll-snap-type: x mandatory !important;
+      -webkit-overflow-scrolling: touch !important;
+      gap: 12px !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      padding-bottom: 8px !important;
+      scrollbar-width: none !important;
+    }
+    .ae-featured-stage::-webkit-scrollbar {
+      display: none !important;
+    }
+    .ae-featured-selectors {
+      display: none !important;
+    }
+    .ae-featured-media.fe-mobile-slide {
+      flex: 0 0 86% !important;
+      width: 86% !important;
+      height: 290px !important;
+      scroll-snap-align: start !important;
+      border: 1px solid rgba(102, 192, 244, 0.25) !important;
+      background: #0d1421 !important;
+    }
+    .ae-featured-media.fe-mobile-slide .ae-featured-copy {
+      left: 14px !important;
+      right: 14px !important;
+      bottom: 14px !important;
+      max-width: 92% !important;
+    }
+    .ae-featured-media.fe-mobile-slide h3 {
+      font-size: 20px !important;
+      margin-bottom: 6px !important;
+    }
+    .ae-featured-media.fe-mobile-slide p {
+      font-size: 10px !important;
+      -webkit-line-clamp: 2 !important;
+      margin-bottom: 8px !important;
+    }
+        .ae-featured-media.fe-mobile-slide .ae-featured-cta {
+      min-height: 34px !important;
+      padding: 0 14px !important;
+      font-size: 10px !important;
+    }
+
+    /* 5. Entertainment Mode: Keep top search bar replaced by Entertainment Global Search */
+    body.entertainment-mode .search-wrapper {
+      display: none !important;
+    }
+
+    /* 6. Steam-style horizontal finger-scroll cards for Entertainment Spotlight */
+    #entertainmentSpotlight .fe-ent-spotlight-primary {
+      display: flex !important;
+      flex-direction: row !important;
+      overflow-x: auto !important;
+      scroll-snap-type: x mandatory !important;
+      -webkit-overflow-scrolling: touch !important;
+      gap: 12px !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      padding-bottom: 8px !important;
+      scrollbar-width: none !important;
+    }
+    #entertainmentSpotlight .fe-ent-spotlight-primary::-webkit-scrollbar {
+      display: none !important;
+    }
+    #entertainmentSpotlight .fe-ent-spotlight-selectors {
+      display: none !important;
+    }
+    #entertainmentSpotlight .fe-ent-spotlight-media.fe-ent-mobile-slide {
+      flex: 0 0 86% !important;
+      width: 86% !important;
+      height: 290px !important;
+      scroll-snap-align: start !important;
+      border: 1px solid rgba(102, 192, 244, 0.25) !important;
+      background: #0d1421 !important;
+    }
+    #entertainmentSpotlight .fe-ent-spotlight-media.fe-ent-mobile-slide .fe-ent-spotlight-copy {
+      left: 14px !important;
+      right: 14px !important;
+      bottom: 14px !important;
+      max-width: 92% !important;
+    }
+    #entertainmentSpotlight .fe-ent-spotlight-media.fe-ent-mobile-slide h2 {
+      font-size: 20px !important;
+      margin-bottom: 6px !important;
+    }
+    #entertainmentSpotlight .fe-ent-spotlight-media.fe-ent-mobile-slide p {
+      font-size: 10px !important;
+      -webkit-line-clamp: 2 !important;
+      margin-bottom: 8px !important;
+    }
+    #entertainmentSpotlight .fe-ent-spotlight-media.fe-ent-mobile-slide .fe-ent-spotlight-cta {
+      min-height: 34px !important;
+      padding: 0 14px !important;
+      font-size: 10px !important;
+    }
   }
 </style>
 </head>
@@ -2741,7 +2965,11 @@ html {
     <a class="sidebar-link" data-catalog-view="pc-software" href="#games" title="PC Software"><i class="fa-solid fa-desktop"></i><span>PC Software</span></a>
             <a class="sidebar-link" data-open-entertainment href="#entertainmentHub" title="Entertainment"><i class="fa-solid fa-clapperboard"></i><span>Entertainment</span></a>
 
-    <a class="sidebar-link wishlist-sidebar-link" data-catalog-view="wishlist" data-wishlist-view="true" href="#games" title="Wishlist"><i class="fa-regular fa-heart"></i><span>Wishlist</span><span class="sidebar-wishlist-count" id="sidebarWishlistCount">0</span></a>
+              <a class="sidebar-link wishlist-sidebar-link" data-catalog-view="wishlist" data-wishlist-view="true" href="#games" title="Wishlist"><i class="fa-regular fa-heart"></i><span>Wishlist</span><span class="sidebar-wishlist-count" id="entSidebarWishlistCount">0</span></a>
+      <a class="sidebar-link" href="User-Console.html" title="Upload"><i class="fa-solid fa-cloud-arrow-up"></i><span>Upload</span></a>
+
+    <a class="sidebar-link" href="User-Console.html" title="Upload"><i class="fa-solid fa-cloud-arrow-up"></i><span>Upload</span></a>
+
     <div class="sidebar-divider"></div>
     <p class="sidebar-caption">Explore FistEngine</p>
     <a class="sidebar-link" href="#games" data-open-explore title="All items"><i class="fa-solid fa-layer-group"></i><span>All Products</span></a>
@@ -5716,8 +5944,42 @@ if (videos.length) {
     artwork.hidden = false;
 }
 
+                                // Render horizontal swipeable cards for mobile viewports
+                const stage = hub.querySelector(".ae-featured-stage");
+                if (stage) {
+                    stage.querySelectorAll(".fe-mobile-slide").forEach(el => el.remove());
+                    const primaryMedia = stage.querySelector(".ae-featured-media");
+                    const isMobile = window.matchMedia("(max-width: 850px)").matches;
+                    if (primaryMedia) primaryMedia.style.display = isMobile ? "none" : "";
+
+                    if (isMobile && featuredItems.length) {
+                        featuredItems.forEach(item => {
+                            const slide = document.createElement("div");
+                            slide.className = "ae-featured-media fe-mobile-slide";
+                            const slideArt = appShowcaseArtwork(item);
+                            slide.innerHTML = `
+                                <img class="ae-featured-artwork" src="${escapeHTML(slideArt)}" alt="${escapeHTML(item.name || "Featured")}" onerror="this.onerror=null;this.src='logo.png';">
+                                <div class="ae-featured-shade"></div>
+                                <div class="ae-featured-copy">
+                                    <span class="ae-featured-label"><i class="fa-solid fa-star"></i> FEATURED</span>
+                                    <h3>${escapeHTML(item.name || "Featured")}</h3>
+                                    <p>${escapeHTML(item.description || "Explore details and download.")}</p>
+                                    <div class="ae-featured-meta">
+                                        <span><i class="fa-solid fa-gamepad"></i> ${escapeHTML(item.category || "Store")}</span>
+                                        <span><i class="fa-solid fa-star"></i> ${escapeHTML(String(item.rating ?? "New"))}</span>
+                                    </div>
+                                    <button class="ae-featured-cta" type="button"><i class="fa-solid fa-circle-info"></i> View details</button>
+                                </div>
+                            `;
+                            slide.addEventListener("click", () => openAppDetails(item));
+                            stage.insertBefore(slide, selectors);
+                        });
+                    }
+                }
+
                 selectors.replaceChildren();
                 if (featuredItems.length > 1) {
+
                     featuredItems.forEach((item, index) => {
                         const button = document.createElement("button");
                         button.type = "button";
@@ -6576,8 +6838,44 @@ if (videos.length) {
             details.disabled = false;
             details.onclick = () => openAppDetails(product);
 
+                        // Render horizontal swipeable cards for Entertainment on mobile
+            const entPrimary = panel.querySelector(".fe-ent-spotlight-primary");
+            if (entPrimary) {
+                entPrimary.querySelectorAll(".fe-ent-mobile-slide").forEach(el => el.remove());
+                const primaryEntMedia = document.getElementById("entertainmentSpotlightMedia");
+                const isMobile = window.matchMedia("(max-width: 850px)").matches;
+                if (primaryEntMedia) primaryEntMedia.style.display = isMobile ? "none" : "";
+
+                if (isMobile && curated.length) {
+                    curated.forEach(item => {
+                        const slideProduct = entertainmentAsProduct(item);
+                        const slideArt = String(item.backgroundUrl || item.coverUrl || "logo.png").trim();
+                        const slide = document.createElement("div");
+                        slide.className = "fe-ent-spotlight-media fe-ent-mobile-slide";
+                        slide.innerHTML = `
+                            <div class="fe-ent-spotlight-art" style="background-image:url('${escapeHTML(slideArt)}')"></div>
+                            <div class="fe-ent-spotlight-shade"></div>
+                            <div class="fe-ent-spotlight-copy">
+                                <span class="fe-ent-spotlight-label${item.featured ? "" : " recommended"}"><i class="fa-solid ${item.featured ? "fa-star" : "fa-sparkles"}"></i> ${item.featured ? "FEATURED" : "RECOMMENDED"}</span>
+                                <h2>${escapeHTML(slideProduct.name)}</h2>
+                                <p>${escapeHTML(item.description || `Discover ${slideProduct.name} on FistEngine.`)}</p>
+                                <div class="fe-ent-spotlight-meta">
+                                    <span>${escapeHTML(feEntCategoryName(item.category))}</span>
+                                    ${item.year ? `<span>${escapeHTML(String(item.year))}</span>` : ""}
+                                    ${item.rating ? `<span>★ ${escapeHTML(String(item.rating))}</span>` : ""}
+                                </div>
+                                <button type="button" class="fe-ent-spotlight-cta"><i class="fa-solid fa-circle-play"></i> View details</button>
+                            </div>
+                        `;
+                        slide.addEventListener("click", () => openAppDetails(slideProduct));
+                        entPrimary.insertBefore(slide, selectors);
+                    });
+                }
+            }
+
             selectors.replaceChildren();
             curated.forEach((item, index) => {
+
                 const button = document.createElement("button");
                 button.type = "button";
                 button.className = `fe-ent-spotlight-selector${String(item.id) === String(current.id) ? " active" : ""}`;
@@ -6842,11 +7140,45 @@ if (videos.length) {
             });
         }
 
+                                function syncMobileHeaderSearch() {
+            const searchWrapper = document.querySelector(".search-wrapper");
+            const topNav = document.querySelector(".header .nav");
+            const headerRight = document.querySelector(".header .header-right");
+            const storeNav = document.querySelector(".store-nav");
+            if (!searchWrapper || !topNav || !headerRight || !storeNav) return;
+
+            if (window.matchMedia("(max-width: 850px)").matches) {
+                if (searchWrapper.parentElement !== topNav) {
+                    topNav.insertBefore(searchWrapper, headerRight);
+                }
+            } else {
+                if (searchWrapper.parentElement !== storeNav) {
+                    storeNav.appendChild(searchWrapper);
+                }
+            }
+        }
+
+        let resizeTimer = null;
+        window.addEventListener("resize", () => {
+            syncMobileHeaderSearch();
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                if (entertainmentMode) renderEntertainmentSpotlight(entertainmentItems);
+                else renderFeaturedHub();
+            }, 150);
+        });
+
         if (document.readyState === "loading") {
-            document.addEventListener("DOMContentLoaded", startFistEngine, { once: true });
+            document.addEventListener("DOMContentLoaded", () => {
+                syncMobileHeaderSearch();
+                startFistEngine();
+            }, { once: true });
         } else {
+            syncMobileHeaderSearch();
             startFistEngine();
         }
+
+
 
     </script>
 <script>
