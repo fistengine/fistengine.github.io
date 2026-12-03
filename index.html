@@ -2577,6 +2577,22 @@ html {
     to { transform: rotate(360deg) scale(1.15); }
   }
 </style>
+<style id="sidebar-sharp-corners-override">
+  .store-sidebar {
+    border-radius: 0 !important;
+  }
+  html.is-electron .store-sidebar {
+    top: 32px !important;
+  }
+  .fe-sidebar-edge-toggle {
+    border-radius: 0 !important;
+  }
+  .store-sidebar .sidebar-link,
+  .store-sidebar .sidebar-search,
+  .store-sidebar .sidebar-mobile-controls a {
+    border-radius: 0 !important;
+  }
+</style>
 </head>
 <body>
 <div id="fistengineWelcomeIntro" aria-label="FistENGINE welcome animation">
