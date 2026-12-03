@@ -1711,18 +1711,15 @@ html {
   }
   .ae-video-embed { position:absolute; inset:0; z-index:4; display:block; width:100%; height:100%; border:0; background:#05090d; }
   .ae-video-embed[hidden] { display:none !important; }
-      /* Entertainment links match other links, with only a prominent green text color */
+        /* Prominent green text for Entertainment in the top header & sticky bar only (sidebar stays default) */
   .top-nav-links a[data-open-entertainment],
-  .store-nav-wrap .top-nav-link[data-open-entertainment],
-  .store-sidebar .sidebar-link[data-open-entertainment] {
+  .store-nav-wrap .top-nav-link[data-open-entertainment] {
     color:#a4d007 !important;
   }
   .top-nav-links a[data-open-entertainment]:hover,
   .store-nav-wrap .top-nav-link[data-open-entertainment]:hover,
-  .store-sidebar .sidebar-link[data-open-entertainment]:hover,
   body.entertainment-mode .store-nav-wrap .top-nav-link[data-open-entertainment],
-  body.entertainment-mode .top-nav-links [data-open-entertainment],
-  body.entertainment-mode .store-sidebar .sidebar-link[data-open-entertainment] {
+  body.entertainment-mode .top-nav-links [data-open-entertainment] {
     color:#c5f51d !important;
   }
 
