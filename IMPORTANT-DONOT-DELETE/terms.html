@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terms &amp; Conditions | FistENGINE</title>
+<meta content="Read the Terms and Conditions for using the FistENGINE website, browsing listings, and accessing third-party downloads." name="description"/>
+<meta content="#12222f" name="theme-color"/>
+<link href="https://fistengine.github.io/terms.html" rel="canonical"/>
+<link href="favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="favicon.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="favicon.png" rel="apple-touch-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: dark;
+      --bg: #080b12;
+      --surface: #101622;
+      --surface-2: #151d2b;
+      --line: rgba(180,196,230,.13);
+      --text: #f5f7ff;
+      --muted: #9aa8bf;
+      --blue: #66c0f4;
+      --blue-bright: #8bd5ff;
+      --purple: #9b7bff;
+      --green: #5ce6a0;
+      --topbar: #12222f;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+            display: flex;
+      flex-direction: column;
+      padding-top: 0;
+
+      font-family: Inter, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% -10%, rgba(91,75,183,.18), transparent 34%),
+        radial-gradient(ellipse at 95% 7%, rgba(46,125,174,.12), transparent 31%),
+        var(--bg);
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    /* FistENGINE's compact, permanent top bar */
+    .header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1000;
+      height: 50px;
+      min-height: 50px;
+      background: rgba(18,34,47,.985);
+      border-bottom: 1px solid rgba(102,192,244,.24);
+      box-shadow: 0 4px 16px rgba(0,0,0,.26);
+      backdrop-filter: blur(18px);
+    }
+    .nav {
+      width: 100%;
+      height: 50px;
+      display: flex;
+      flex-flow: row nowrap;
+      align-items: center;
+      gap: clamp(7px, 1vw, 15px);
+      padding: 0 clamp(10px, 1.55vw, 28px);
+    }
+    .logo {
+      flex: 0 0 auto;
+      min-width: max-content;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -.35px;
+      white-space: nowrap;
+    }
+    .logo-icon {
+      width: 29px;
+      height: 29px;
+      flex: 0 0 29px;
+      overflow: hidden;
+      border-radius: 4px;
+  
+    }
+    .logo-icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .logo-word { font-size: 16px; line-height: 1; white-space: nowrap; }
+    .logo-word span, .footer-logo-word { color: var(--text); }
+    .footer-logo-word span { color: var(--blue); }
+    .top-store-nav { display: flex; flex: 0 0 auto; align-self: stretch; align-items: stretch; gap: 0; }
+    .top-nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 50px;
+      min-height: 50px;
+      padding: 0 clamp(5px, .65vw, 10px);
+      color: #a9c1d1;
+      font-size: clamp(8px, .68vw, 10px);
+      font-weight: 700;
+      letter-spacing: .55px;
+      white-space: nowrap;
+      transition: color .18s, background .18s;
+    }
+    .top-nav-link::after {
+      content: "";
+      position: absolute;
+      height: 2px;
+      bottom: 0;
+      left: 7px;
+      right: 7px;
+      background: var(--blue);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform .18s;
+    }
+    .top-nav-link:hover, .top-nav-link.active { color: #f1f8fc; background: rgba(102,192,244,.07); }
+    .top-nav-link.active::after, .top-nav-link:hover::after { transform: scaleX(1); }
+    .search-wrapper {
+      position: relative;
+      flex: 1 1 300px;
+      width: auto;
+      min-width: 145px;
+      max-width: 410px;
+      margin: 0 0 0 auto;
+    }
+    .nav-search {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+      height: 34px;
+      gap: 8px;
+      padding: 0 10px;
+      border: 1px solid rgba(102,192,244,.22);
+      border-radius: 3px;
+      background: #0b1b27;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.22);
+      cursor: text;
+    }
+    .nav-search:focus-within { border-color: rgba(102,192,244,.6); box-shadow: 0 0 0 3px rgba(102,192,244,.08); }
+    .nav-search i { flex: 0 0 auto; color: #8dcff5; font-size: 12px; }
+    .nav-search input {
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      color: #e8f3fa;
+      background: transparent;
+      font-size: 11px;
+    }
+    .nav-search input::placeholder { color: #8096a9; }
+    .archive-upload-btn {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      height: 33px;
+      min-height: 33px;
+      margin: 0;
+      padding: 0 10px;
+      gap: 6px;
+      border: 1px solid rgba(102,192,244,.25);
+      border-radius: 3px;
+      background: linear-gradient(180deg, #75c9f4, #53a5d7);
+      color: #06121b;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .55px;
+      white-space: nowrap;
+      transition: filter .18s, transform .18s;
+    }
+    .archive-upload-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .archive-upload-btn i { font-size: 12px; }
+    .mobile-menu { display: none; }
+    .mobile-drawer, .mobile-drawer-shade { display: none; }
+
+    main { width: 100%; flex: 1 0 auto; }
+    .page-shell { width: min(1320px, calc(100% - 56px)); margin: 0 auto; padding: 48px 0 72px; }
+    .contact-intro { max-width: 850px; margin: 0 auto 30px; text-align: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+    }
+    .eyebrow i { font-size: 12px; }
+    h1 {
+      font-size: clamp(34px, 4.1vw, 54px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      font-weight: 800;
+    }
+    h1 span {
+      color: transparent;
+      background: linear-gradient(95deg, #83d4ff 5%, #a48bff 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .intro-copy { max-width: 610px; margin: 14px auto 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); align-items: stretch; gap: 20px; }
+    .contact-card {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid rgba(180,196,230,.14);
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(21,29,43,.97), rgba(13,19,30,.98));
+      box-shadow: 0 20px 55px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.025);
+    }
+    .social-card { display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 3.4vw, 42px); }
+    .contact-card::before {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      width: 280px;
+      height: 280px;
+      right: -150px;
+      top: -170px;
+      border-radius: 50%;
+      background: rgba(83,183,255,.10);
+      filter: blur(8px);
+    }
+    .social-card::before { width: 360px; height: 360px; top: auto; bottom: -205px; right: -110px; background: rgba(155,123,255,.12); }
+    .card-top { position: relative; display: flex; align-items: center; gap: 13px; margin-bottom: 22px; }
+    .icon-wrap {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border: 1px solid rgba(102,192,244,.22);
+      border-radius: 10px;
+      background: linear-gradient(145deg, rgba(102,192,244,.16), rgba(83,183,255,.06));
+      color: var(--blue-bright);
+      font-size: 20px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    .instagram-icon { color: #ffb4d7; border-color: rgba(255,119,190,.26); background: linear-gradient(145deg, rgba(255,119,190,.17), rgba(155,123,255,.1)); }
+    .card-kicker { color: #87a6bb; font-size: 9px; font-weight: 800; letter-spacing: 1.8px; }
+    h2 { position: relative; margin-bottom: 8px; font-size: clamp(21px, 2vw, 27px); line-height: 1.25; letter-spacing: -.7px; }
+    .card-copy { position: relative; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .instagram-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 42px;
+      padding: 0 17px;
+      border: 1px solid rgba(102,192,244,.32);
+      border-radius: 5px;
+      background: linear-gradient(180deg, #77c9f3, #58a8d9);
+      color: #06121b;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .25px;
+      cursor: pointer;
+      transition: transform .18s, filter .18s, box-shadow .18s;
+    }
+    .instagram-button:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 9px 25px rgba(57,151,205,.17); }
+    .instagram-button:focus-visible, .top-nav-link:focus-visible, .archive-upload-btn:focus-visible, .mobile-menu:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 3px; }
+
+    .social-card-content { position: relative; z-index: 1; }
+    .social-card .card-top { margin-bottom: 27px; }
+    .social-card h2 { max-width: 370px; font-size: clamp(25px, 2.4vw, 32px); }
+    .social-card .card-copy { max-width: 390px; margin-bottom: 26px; font-size: 13px; }
+    .instagram-profile, .direct-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      margin-bottom: 17px;
+      border: 1px solid rgba(180,196,230,.12);
+      border-radius: 7px;
+      background: rgba(6,10,18,.42);
+    }
+    .profile-icon {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      flex: 0 0 43px;
+      border-radius: 12px;
+      color: white;
+      font-size: 20px;
+      background: linear-gradient(135deg, #7b61ff, #e44b9b 58%, #ffb052);
+      box-shadow: 0 8px 22px rgba(212,77,163,.16);
+    }
+    .direct-profile .profile-icon { background: linear-gradient(135deg, #236da3, #4ab6ed 68%, #8bd5ff); box-shadow: 0 8px 22px rgba(57,151,205,.16); }
+    .direct-card::before { top: auto; bottom: -205px; right: -110px; background: rgba(83,183,255,.13); }
+    .direct-card .instagram-button { border-color: rgba(102,192,244,.32); background: linear-gradient(100deg, #77c9f3, #58a8d9); color: #06121b; }
+    .profile-details { display: grid; min-width: 0; gap: 2px; }
+    .profile-details strong { font-size: 12px; font-weight: 800; }
+    .profile-details span { color: var(--muted); font-size: 10px; }
+    .profile-external { margin-left: auto; color: #899db4; font-size: 12px; }
+    .instagram-button { width: 100%; min-height: 45px; border-color: rgba(225,104,177,.34); background: linear-gradient(100deg, #8c6cff, #d64fa1 72%, #ec825e); color: white; }
+    .instagram-note { margin-top: 13px; color: #71839a; font-size: 10px; line-height: 1.6; text-align: center; }
+
+    footer { margin-top: 0; border-top: 1px solid rgba(180,196,230,.12); background: rgba(7,10,16,.48); }
+    .footer-inner { width: min(1560px, 100%); margin: auto; padding: 32px 34px 24px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 40px; }
+    .footer-logo { display: inline-flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 800; letter-spacing: -.7px; white-space: nowrap; }
+    .footer-logo-icon { width: 31px; height: 31px; overflow: hidden; border-radius: 5px; }
+    .footer-logo-icon img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .footer-brand p { max-width: 370px; margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .footer-column h4 { margin-bottom: 12px; color: #e4e9f4; font-size: 11px; letter-spacing: 1px; }
+    .footer-column a { display: block; width: fit-content; margin: 9px 0; color: var(--muted); font-size: 12px; transition: color .18s, transform .18s; }
+    .footer-column a:hover { color: var(--blue-bright); transform: translateX(2px); }
+    .copyright { display: flex; justify-content: space-between; gap: 10px; margin-top: 27px; padding-top: 20px; border-top: 1px solid rgba(180,196,230,.12); color: #758198; font-size: 10px; }
+
+    @media (min-width: 1500px) {
+      .page-shell { width: min(1440px, calc(100% - 80px)); }
+      .contact-grid { grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr); gap: 24px; }
+    }
+    @media (min-width: 851px) and (max-width: 1100px) {
+      .nav { gap: 6px; padding-left: 8px; padding-right: 8px; }
+      .logo { gap: 5px; }
+      .logo-icon { width: 25px; height: 25px; flex-basis: 25px; }
+      .logo-word { font-size: 14px; }
+      .top-nav-link { padding-left: 4px; padding-right: 4px; font-size: 8px; letter-spacing: .2px; }
+      .search-wrapper { min-width: 115px; flex-basis: 170px; }
+      .archive-upload-btn { padding-left: 7px; padding-right: 7px; font-size: 8px; }
+      .page-shell { width: calc(100% - 40px); }
+    }
+        @media (max-width: 850px) {
+      body { padding-top: 0; }
+
+      .header { height: 60px; min-height: 60px; }
+      .nav { height: 60px; min-height: 60px; gap: 7px; padding: 0 9px 0 45px; }
+      .logo { min-width: 0; gap: 5px; font-size: 14px; }
+      .logo-icon { width: 27px; height: 27px; flex-basis: 27px; }
+      .logo-word { font-size: 14px; }
+      .top-store-nav { display: none; }
+      .archive-upload-btn { min-height: 32px; height: 32px; padding: 0 7px; gap: 5px; font-size: 8px; letter-spacing: .45px; }
+      .archive-upload-btn i { font-size: 11px; }
+      .search-wrapper { flex: 0 0 34px; width: 34px; min-width: 34px; max-width: 34px; margin-left: auto; }
+      .nav-search { justify-content: center; width: 34px; height: 34px; gap: 0; padding: 0; border-radius: 4px; cursor: pointer; }
+      .nav-search i { font-size: 14px; }
+      .nav-search input { display: none; }
+      .header.search-expanded .logo { visibility: hidden; }
+      .header.search-expanded .search-wrapper { position: absolute; left: 45px; right: 91px; top: 12px; width: auto; min-width: 0; max-width: none; margin: 0; z-index: 4; }
+      .header.search-expanded .nav-search { justify-content: flex-start; width: 100%; height: 36px; gap: 8px; padding: 0 9px; }
+      .header.search-expanded .nav-search input { display: block; flex: 1; width: 100%; min-width: 0; color: #e8f3fa; font-size: 12px; }
+      .mobile-menu { position: fixed; z-index: 1800; top: 13px; left: 7px; display: grid; place-items: center; width: 32px; height: 34px; padding: 0; border: 1px solid rgba(102,192,244,.22); border-radius: 4px; background: #0c1b27; color: #9edcff; cursor: pointer; }
+      .mobile-drawer-shade { position: fixed; z-index: 1600; inset: 60px 0 0; display: block; background: rgba(0,0,0,.58); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+      .mobile-drawer { position: fixed; z-index: 1650; inset: 60px auto 0 0; display: flex; flex-direction: column; gap: 5px; width: min(300px, 86vw); padding: 18px 14px; border-right: 1px solid rgba(102,192,244,.19); background: #0c1520; box-shadow: 15px 0 40px rgba(0,0,0,.25); transform: translateX(-102%); visibility: hidden; transition: transform .22s, visibility .22s; }
+      .mobile-drawer a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 13px; border: 1px solid transparent; border-radius: 4px; color: #b9c9d9; font-size: 12px; font-weight: 700; }
+      .mobile-drawer a:hover, .mobile-drawer a.active { border-color: rgba(102,192,244,.15); background: rgba(102,192,244,.08); color: #fff; }
+      .mobile-drawer a i { width: 17px; color: var(--blue); text-align: center; }
+      body.menu-open .mobile-drawer { transform: translateX(0); visibility: visible; }
+      body.menu-open .mobile-drawer-shade { opacity: 1; visibility: visible; }
+      .page-shell { width: min(100% - 32px, 720px); padding: 34px 0 48px; }
+      .contact-intro { margin-bottom: 24px; }
+      h1 { font-size: clamp(32px, 7vw, 44px); letter-spacing: -1.5px; }
+      .intro-copy { margin-top: 11px; font-size: 12px; }
+      .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+      .social-card { min-height: 300px; }
+      .footer-inner { padding: 27px 20px 20px; }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 22px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-brand p { max-width: 520px; }
+      .copyright { margin-top: 22px; padding-top: 16px; }
+    }
+    @media (max-width: 480px) {
+      .page-shell { width: calc(100% - 24px); padding-top: 28px; }
+      .eyebrow { margin-bottom: 9px; font-size: 9px; letter-spacing: 1.7px; }
+      h1 { font-size: clamp(30px, 8.5vw, 38px); }
+      .intro-copy { max-width: 330px; }
+      .social-card { padding: 21px 17px; }
+      .card-top { gap: 10px; margin-bottom: 18px; }
+      .icon-wrap { width: 43px; height: 43px; flex-basis: 43px; font-size: 18px; }
+      .social-card { min-height: 0; }
+      .footer-inner { padding-left: 16px; padding-right: 16px; }
+      .footer-grid { gap: 22px 15px; }
+      .footer-column h4 { font-size: 10px; }
+      .footer-column a { font-size: 11px; }
+      .copyright { flex-direction: column; gap: 5px; font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+<meta content="website" property="og:type"/><meta content="Terms &amp; Conditions | FistENGINE" property="og:title"/><meta content="Read the Terms and Conditions for using the FistENGINE website, browsing listings, and accessing third-party downloads." property="og:description"/><meta content="https://fistengine.github.io/terms.html" property="og:url"/><style id="fistengine-legal-page-style">
+/* Legal pages: wide, Steam-inspired editorial treatment */
+body { background:
+  radial-gradient(ellipse at 10% 4%, rgba(45,126,180,.15), transparent 34%),
+  radial-gradient(ellipse at 91% 20%, rgba(94,78,182,.12), transparent 33%),
+  var(--bg); }
+.legal-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  border-bottom: 1px solid rgba(102,192,244,.13);
+  background: linear-gradient(112deg, rgba(11,24,39,.96), rgba(9,17,30,.86) 56%, rgba(19,24,42,.92));
+}
+.legal-hero::before {
+  content: ""; position: absolute; z-index: -1; width: 620px; height: 420px;
+  left: -160px; top: -240px; border-radius: 50%;
+  background: rgba(75,161,224,.16); filter: blur(75px); pointer-events: none;
+}
+.legal-hero::after {
+  content: ""; position: absolute; z-index: -1; width: 520px; height: 420px;
+  right: -170px; bottom: -260px; border-radius: 50%;
+  background: rgba(117,96,226,.14); filter: blur(76px); pointer-events: none;
+}
+.legal-hero-inner {
+  width: min(1480px, calc(100% - clamp(32px, 7vw, 130px)));
+  min-height: 340px; margin: 0 auto; padding: clamp(32px, 5vw, 70px) 0;
+  display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(370px, .98fr);
+  align-items: center; gap: clamp(28px, 5vw, 78px);
+}
+.legal-eyebrow { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 18px;
+  color: var(--blue); font-size: 10px; font-weight: 800; letter-spacing: 2.2px; text-transform: uppercase; }
+.legal-eyebrow i { font-size: 13px; }
+.legal-hero h1 { max-width: 730px; color: #f5f8ff; font-size: clamp(38px, 5.1vw, 68px);
+  line-height: 1.02; letter-spacing: -2.8px; font-weight: 850; }
+.legal-hero h1 span { color: transparent; background: linear-gradient(90deg, #8bd5ff, #a99aff 90%);
+  -webkit-background-clip: text; background-clip: text; }
+.legal-hero-copy { max-width: 610px; margin-top: 19px; color: #a8b7ca; font-size: clamp(13px, 1.1vw, 15px); line-height: 1.8; }
+.legal-updated { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 8px 12px;
+  border: 1px solid rgba(102,192,244,.18); border-radius: 4px; background: rgba(7,20,32,.56);
+  color: #adcde2; font-size: 10px; font-weight: 700; letter-spacing: .4px; }
+.legal-art { position: relative; min-width: 0; min-height: 260px; height: clamp(270px, 27vw, 390px); }
+.legal-art-main { position: absolute; inset: 0 8% 6% 2%; overflow: hidden; border: 1px solid rgba(146,203,241,.24);
+  border-radius: 5px; background: #111d2b; box-shadow: 0 26px 66px rgba(0,0,0,.35); }
+.legal-art-main::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,13,25,.46), transparent 70%), linear-gradient(0deg, rgba(5,13,25,.62), transparent 55%); }
+.legal-art-main img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.82) contrast(1.04); }
+.legal-art-secondary { position: absolute; width: 31%; height: 38%; right: 0; bottom: 0; overflow: hidden;
+  border: 3px solid #101a29; border-radius: 4px; background: #14243a; box-shadow: 0 18px 45px rgba(0,0,0,.4); }
+.legal-art-secondary img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.legal-art-label { position: absolute; z-index: 1; left: 22px; bottom: 20px; display: flex; align-items: center; gap: 10px;
+  color: #eef8ff; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+.legal-art-label i { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid rgba(139,213,255,.42); background: rgba(7,24,38,.84); color: var(--blue); font-size: 14px; }
+.legal-art-chip { position: absolute; z-index: 2; right: 14%; top: 10%; padding: 9px 12px; border: 1px solid rgba(193,220,245,.19);
+  background: rgba(8,19,31,.82); color: #dceefa; font-size: 9px; letter-spacing: 1.2px; font-weight: 800; backdrop-filter: blur(14px); }
+.legal-principles { width: min(1480px, calc(100% - clamp(32px, 7vw, 130px))); margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-bottom: 1px solid var(--line); }
+.legal-principle { display: flex; align-items: center; gap: 12px; min-height: 74px; padding: 15px clamp(8px, 2vw, 26px); border-right: 1px solid var(--line); }
+.legal-principle:first-child { padding-left: 0; }
+.legal-principle:last-child { border-right: 0; }
+.legal-principle i { flex: 0 0 auto; color: var(--blue); font-size: 17px; }
+.legal-principle strong { display: block; color: #e6f1fa; font-size: 11px; line-height: 1.5; letter-spacing: .25px; }
+.legal-principle span { display: block; margin-top: 2px; color: #7f95aa; font-size: 10px; line-height: 1.5; }
+.legal-layout { width: min(1480px, calc(100% - clamp(32px, 7vw, 130px))); margin: 0 auto;
+  padding: clamp(30px, 4.4vw, 62px) 0 clamp(56px, 6vw, 90px); display: grid;
+  grid-template-columns: minmax(215px, 270px) minmax(0,1fr); align-items: start; gap: clamp(28px, 4vw, 64px); }
+.legal-toc { position: sticky; top: 44px; min-width: 0; padding: 18px 0; }
+
+.legal-toc-label { margin-bottom: 13px; color: #7895ad; font-size: 9px; font-weight: 850; letter-spacing: 1.9px; }
+.legal-toc-list { display: grid; gap: 3px; max-height: min(55vh, 540px); overflow: auto; scrollbar-width: thin; scrollbar-color: #29445b transparent; }
+.legal-toc-list a { display: flex; align-items: baseline; gap: 10px; padding: 9px 10px; border-left: 2px solid transparent;
+  color: #8fa3b8; font-size: 11px; line-height: 1.45; transition: color .18s, background .18s, border-color .18s; }
+.legal-toc-list a span { flex: 0 0 20px; color: #5e7c94; font-size: 9px; font-weight: 800; }
+.legal-toc-list a:hover, .legal-toc-list a:focus-visible { color: #eaf6ff; border-left-color: var(--blue); background: rgba(102,192,244,.06); }
+.legal-side-card { position: relative; overflow: hidden; margin-top: 27px; min-height: 180px; border: 1px solid rgba(102,192,244,.15); background: #0e1927; }
+.legal-side-card img { display: block; width: 100%; height: 132px; object-fit: cover; opacity: .72; }
+.legal-side-card div { padding: 13px 14px 15px; }
+.legal-side-card strong { display: block; margin-bottom: 5px; color: #e6f3fc; font-size: 11px; }
+.legal-side-card a { color: var(--blue); font-size: 10px; font-weight: 750; }
+.legal-content { min-width: 0; }
+.legal-content-intro { padding: 0 0 21px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.legal-content-intro .overline { color: var(--blue); font-size: 9px; font-weight: 850; letter-spacing: 1.8px; }
+.legal-content-intro h2 { margin-top: 8px; color: #f3f7fc; font-size: clamp(21px, 2.3vw, 30px); line-height: 1.2; letter-spacing: -.8px; }
+.legal-content-intro p { max-width: 780px; margin-top: 10px; color: #93a7bc; font-size: 12px; line-height: 1.8; }
+.policy-section, .terms-section { position: relative; padding: 25px 0 27px; margin: 0; border-bottom: 1px solid rgba(155,184,211,.12); scroll-margin-top: 76px; }
+.policy-section:last-child, .terms-section:last-child { border-bottom: 0; }
+.policy-section h2, .terms-section h2 { display: flex; align-items: baseline; gap: 13px; margin-bottom: 11px; color: #eef5fc; font-size: clamp(17px, 1.6vw, 21px); font-weight: 780; line-height: 1.35; letter-spacing: -.45px; }
+.policy-section h2::before, .terms-section h2::before { content: none; display: none; }
+.policy-section h3, .terms-section h3 { margin: 17px 0 7px; color: #dceaf5; font-size: 12px; font-weight: 800; line-height: 1.5; }
+.policy-section p, .terms-section p, .policy-section li, .terms-section li { color: #9aabbd; font-size: 12px; line-height: 1.9; }
+.policy-section p + p, .terms-section p + p { margin-top: 10px; }
+.policy-section ul, .terms-section ul { margin: 10px 0 12px 20px; }
+.policy-section li, .terms-section li { margin-bottom: 5px; padding-left: 3px; }
+.policy-section li::marker, .terms-section li::marker { color: #66c0f4; }
+.highlight, .warning { margin: 15px 0 3px; padding: 15px 17px; border: 1px solid rgba(102,192,244,.17); border-left: 3px solid #66c0f4; border-radius: 3px;
+  background: linear-gradient(100deg, rgba(56,125,171,.13), rgba(126,103,211,.04)); }
+.highlight p, .warning p { color: #b3c4d4; font-size: 11.5px; line-height: 1.85; }
+.legal-image-break { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: center; margin: 26px 0 8px; padding: 16px; border: 1px solid rgba(102,192,244,.13); background: linear-gradient(110deg, rgba(16,31,47,.78), rgba(13,20,33,.7)); }
+.legal-image-break img { display: block; width: 100%; height: 140px; object-fit: cover; }
+.legal-image-break strong { display: block; color: #e4f2fc; font-size: 12px; margin-bottom: 6px; }
+.legal-image-break p { color: #91a6bb; font-size: 11px; line-height: 1.8; }
+@media (max-width: 950px) {
+  .legal-hero-inner { grid-template-columns: minmax(0, 1fr) minmax(280px, .82fr); gap: 30px; }
+  .legal-layout { grid-template-columns: 210px minmax(0,1fr); gap: 26px; }
+  .legal-toc-list a { font-size: 10px; }
+}
+@media (max-width: 760px) {
+  .legal-hero-inner { width: calc(100% - 34px); padding: 34px 0 29px; grid-template-columns: 1fr; gap: 24px; }
+  .legal-hero h1 { font-size: clamp(36px, 8vw, 52px); letter-spacing: -1.8px; }
+  .legal-hero-copy { margin-top: 13px; font-size: 13px; }
+  .legal-art { min-height: 215px; height: 55vw; max-height: 300px; }
+  .legal-art-main { inset: 0 7% 5% 0; }
+  .legal-principles { width: calc(100% - 34px); grid-template-columns: 1fr; }
+  .legal-principle, .legal-principle:first-child { min-height: 57px; padding: 10px 2px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .legal-principle:last-child { border-bottom: 0; }
+  .legal-principle i { width: 26px; text-align: center; }
+  .legal-layout { width: calc(100% - 34px); padding-top: 26px; grid-template-columns: 1fr; gap: 24px; }
+  .legal-toc { position: static; padding: 0; }
+  .legal-toc-list { display: flex; gap: 7px; max-height: none; overflow-x: auto; padding-bottom: 5px; }
+  .legal-toc-list a { flex: 0 0 auto; border: 1px solid rgba(102,192,244,.15); background: rgba(15,31,47,.55); padding: 9px 11px; border-radius: 3px; font-size: 10px; }
+  .legal-toc-list a span { flex-basis: auto; }
+  .legal-toc-list a:hover { border-color: rgba(102,192,244,.4); }
+  .legal-side-card { display: none; }
+  .legal-content-intro h2 { font-size: 24px; }
+  .policy-section, .terms-section { padding: 21px 0 23px; }
+  .policy-section p, .terms-section p, .policy-section li, .terms-section li { font-size: 12px; }
+}
+@media (max-width: 420px) {
+  .legal-hero-inner { width: calc(100% - 28px); }
+  .legal-hero h1 { font-size: 35px; }
+  .legal-art { min-height: 190px; }
+  .legal-art-label { left: 13px; bottom: 12px; font-size: 8px; }
+  .legal-art-label i { width: 30px; height: 30px; }
+  .legal-art-chip { right: 10%; top: 8%; padding: 7px 8px; font-size: 8px; }
+  .legal-principles, .legal-layout { width: calc(100% - 28px); }
+  .legal-image-break { grid-template-columns: 1fr; gap: 12px; }
+  .legal-image-break img { height: 150px; }
+}
+   /* Custom Steam-Style Page Scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(145, 173, 212, 0.35) #080c14;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080c14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(145, 173, 212, 0.32);
+  border-radius: 999px;
+  border: 2px solid #080c14;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(108, 231, 220, 0.55);
+}
+
+::-webkit-scrollbar-corner {
+  background: #080c14;
+}
+
+</style></head>
+<body class="fistengine-legal-body" id="top">
+
+<main class="legal-main terms-page">
+<section aria-labelledby="legalPageTitle" class="legal-hero">
+<div class="legal-hero-inner">
+<div class="legal-hero-copy-block">
+<div class="legal-eyebrow"><i aria-hidden="true" class="fa-solid fa-file-contract"></i> FistENGINE / LEGAL CENTER</div>
+<h1 id="legalPageTitle">A <span>clear guide to using FistENGINE.</span></h1>
+<p class="legal-hero-copy">Please read these Terms and Conditions carefully before using FistEngine.</p>
+<div class="legal-updated"><i aria-hidden="true" class="fa-regular fa-clock"></i> Last Updated: August 22, 2026</div>
+</div>
+<div aria-label="Gaming controller and store guidelines artwork" class="legal-art">
+<div class="legal-art-main"><img alt="Gaming controller in a dark, blue-lit gaming environment" decoding="async" loading="eager" src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&amp;fit=crop&amp;w=1800&amp;q=85"/><div class="legal-art-label"><i aria-hidden="true" class="fa-solid fa-file-contract"></i><span>GUIDELINES FOR THE STORE</span></div></div>
+<div class="legal-art-secondary"><img alt="Additional gaming hardware detail" decoding="async" loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRcYp1wtuj0l3IKXyzBBxLJxPmVK-tzcrxTEhHMQRH-Fe_ZWgz3Z_WuEXi&s=10?auto=format&amp;fit=crop&amp;w=900&amp;q=82"/></div>
+<div class="legal-art-chip">STORE GUIDELINES</div>
+</div>
+</div>
+</section>
+<section aria-label="Page highlights" class="legal-principles"><div class="legal-principle"><i aria-hidden="true" class="fa-solid fa-compass"></i><div><strong>Using FistENGINE</strong><span>Read the guidance for browsing and access</span></div></div><div class="legal-principle"><i aria-hidden="true" class="fa-solid fa-download"></i><div><strong>Downloads &amp; listings</strong><span>Review details before opening external files</span></div></div><div class="legal-principle"><i aria-hidden="true" class="fa-solid fa-scale-balanced"></i><div><strong>Your responsibilities</strong><span>Understand the rules and limitations</span></div></div></section>
+<div class="legal-layout">
+<aside aria-label="On this page" class="legal-toc">
+<div class="legal-toc-label">IN THESE TERMS</div>
+<nav aria-label="Jump to a section" class="legal-toc-list"><a href="#terms-acceptance-of-terms"><span>01</span>Acceptance of Terms</a><a href="#terms-about-fistengine"><span>02</span>About FistEngine</a><a href="#terms-eligibility"><span>03</span>Eligibility</a><a href="#terms-acceptable-use"><span>04</span>Acceptable Use</a><a href="#terms-website-content"><span>05</span>Website Content</a><a href="#terms-downloads-and-installations"><span>06</span>Downloads and Installations</a><a href="#terms-modified-applications-and-games"><span>07</span>Modified Applications and Games</a><a href="#terms-pc-games-and-android-compatibility"><span>08</span>PC Games and Android Compatibility</a><a href="#terms-third-party-websites-and-services"><span>09</span>Third-Party Websites and Services</a><a href="#terms-advertising"><span>10</span>Advertising</a><a href="#terms-intellectual-property"><span>11</span>Intellectual Property</a><a href="#terms-user-responsibility"><span>12</span>User Responsibility</a><a href="#terms-disclaimer"><span>13</span>Disclaimer</a><a href="#terms-limitation-of-liability"><span>14</span>Limitation of Liability</a><a href="#terms-website-availability"><span>15</span>Website Availability</a><a href="#terms-changes-to-these-terms"><span>16</span>Changes to These Terms</a><a href="#terms-applicable-law"><span>17</span>Applicable Law</a></nav>
+<div class="legal-side-card">
+<img alt="Gaming controller detail" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&amp;fit=crop&amp;w=1000&amp;q=82"/>
+<div><strong>Need to get in touch?</strong><p>Reach out to the FistENGINE team if you have a question about these terms or a site listing.</p><a href="contact.html">CONTACT FistENGINE  →</a></div>
+</div>
+</aside>
+<article aria-label="Terms &amp; conditions" class="legal-content">
+<header class="legal-content-intro">
+<div class="overline">FistENGINE / TERMS OF USE</div>
+<h2>Before you continue</h2>
+<p>Use the section guide to jump to rules for use, listings, downloads, third-party services, and other important conditions. The original terms wording is preserved below.</p>
+</header>
+<section class="terms-section legal-section" id="terms-acceptance-of-terms"><h2 data-num="01" id="terms-acceptance-of-terms-title">1. Acceptance of Terms</h2><p>Welcome to FistEngine. By accessing, browsing, or using this website, you agree to be bound by these Terms and Conditions.</p><p>If you do not agree with any part of these Terms, please discontinue your use of the website.</p><div class="highlight"><p>Your continued use of FistEngine after changes are posted constitutes acceptance of the updated Terms.</p></div></section><section class="terms-section legal-section" id="terms-about-fistengine"><h2 data-num="02" id="terms-about-fistengine-title">2. About FistEngine</h2><p>FistEngine is an online platform that provides information, descriptions, screenshots, links, and other resources relating to Android and PC applications, games, modified game releases, and PC games or compatible gaming experiences for Android devices.</p><p>FistEngine may change, update, remove, or reorganize website content at any time without prior notice.</p></section><section class="terms-section legal-section" id="terms-eligibility"><h2 data-num="03" id="terms-eligibility-title">3. Eligibility</h2><p>You are responsible for ensuring that your use of FistEngine complies with the laws and regulations applicable to you in your country or region.</p><p>If you are not legally permitted to access or use particular content, you must not use that content.</p></section><section class="terms-section legal-section" id="terms-acceptable-use"><h2 data-num="04" id="terms-acceptable-use-title">4. Acceptable Use</h2><p>You agree to use FistEngine only for lawful purposes and in a manner that does not interfere with the operation or security of the website.</p><h3>You must not:</h3><ul><li>Attempt to disrupt or damage the website.</li><li>Attempt unauthorized access to website systems.</li><li>Use automated methods to abuse or overload the website.</li><li>Introduce malicious software or harmful code.</li><li>Use the website for unlawful activities.</li><li>Attempt to bypass security or access restrictions.</li></ul></section><section class="terms-section legal-section" id="terms-website-content"><h2 data-num="05" id="terms-website-content-title">5. Website Content</h2><p>FistEngine attempts to provide useful and accurate information about applications and games. However, versions, file sizes, requirements, features, compatibility, and availability may change.</p><p>We do not guarantee that every piece of information on the website will always be complete, current, or error-free.</p><div class="warning"><p>Always verify that an application or game is compatible with your device and operating system before installing it.</p></div></section><section class="terms-section legal-section" id="terms-downloads-and-installations"><h2 data-num="06" id="terms-downloads-and-installations-title">6. Downloads and Installations</h2><p>FistEngine may provide download buttons or links that direct users to files hosted on FistEngine or on external services.</p><p>You are responsible for deciding whether a file is appropriate for your device and circumstances.</p><h3>Before installing any file, we recommend:</h3><ul><li>Checking the application's requirements and version.</li><li>Reviewing requested permissions.</li><li>Using appropriate device security measures.</li><li>Maintaining backups of important data.</li></ul></section><section class="terms-section legal-section" id="terms-modified-applications-and-games"><h2 data-num="07" id="terms-modified-applications-and-games-title">7. Modified Applications and Games</h2><p>FistEngine may list or provide information about modified applications or games (“MODs”).</p><p>Modified software may behave differently from its original version and may not be officially supported by the original developer or publisher.</p><p>Users should understand the risks associated with installing modified software and comply with applicable laws and the original software's licensing terms.</p></section><section class="terms-section legal-section" id="terms-pc-games-and-android-compatibility"><h2 data-num="08" id="terms-pc-games-and-android-compatibility-title">8. PC Games and Android Compatibility</h2><p>FistEngine may feature PC games that have been ported, adapted, or made compatible with Android through officially available or third-party methods.</p><p>Compatibility can vary depending on device, processor, Android version, storage, memory, drivers, emulator, compatibility layer, or other technical factors.</p></section><section class="terms-section legal-section" id="terms-third-party-websites-and-services"><h2 data-num="09" id="terms-third-party-websites-and-services-title">9. Third-Party Websites and Services</h2><p>FistEngine may contain links to third-party websites, file hosts, advertising networks, social platforms, software services, or other external resources.</p><p>These services operate independently from FistEngine and may have their own terms, privacy policies, security practices, and content.</p><p> is not responsible for the availability, accuracy, security, or policies of third-party websites.</p></section><section class="terms-section legal-section" id="terms-advertising"><h2 data-num="10" id="terms-advertising-title">10. Advertising</h2><p>FistEngine may display advertisements from third-party advertising providers.</p><p>Advertisements may lead to external websites or services. FistEngine does not necessarily endorse products, services, or claims displayed in third-party advertisements.</p></section><section class="terms-section legal-section" id="terms-intellectual-property"><h2 data-num="11" id="terms-intellectual-property-title">11. Intellectual Property</h2><p>FistEngine respects intellectual property rights. Application names, logos, trademarks, game titles, artwork, screenshots, and other materials may belong to their respective owners.</p><p>Nothing on FistEngine should be interpreted as transferring ownership of third-party intellectual property to FistEngine or its users.</p><div class="highlight"><p>If you believe that content available through FistEngine infringes your copyright or other intellectual property rights, please contact us with sufficient information for review.</p></div></section><section class="terms-section legal-section" id="terms-user-responsibility"><h2 data-num="12" id="terms-user-responsibility-title">12. User Responsibility</h2><p>You are responsible for your actions when using FistEngine and for ensuring that your use of downloaded software complies with applicable laws, licenses, terms of service, and regulations.</p><p>You are also responsible for maintaining appropriate security on your own device.</p></section><section class="terms-section legal-section" id="terms-disclaimer"><h2 data-num="13" id="terms-disclaimer-title">13. Disclaimer</h2><p>FistEngine is provided on an “as available” basis. We do not guarantee that the website will always be available, uninterrupted, secure, or completely free from errors.</p><p>FistEngine does not guarantee that every application, game, download, link, or third-party service will work on every device or operating system.</p></section><section class="terms-section legal-section" id="terms-limitation-of-liability"><h2 data-num="14" id="terms-limitation-of-liability-title">14. Limitation of Liability</h2><p>To the extent permitted by applicable law, FistEngine and its operators shall not be responsible for losses, damages, data loss, device issues, service interruptions, or other consequences resulting from use of the website or third-party resources accessed through it.</p><p>Users access and use downloaded software and external services at their own discretion and risk.</p></section><section class="terms-section legal-section" id="terms-website-availability"><h2 data-num="15" id="terms-website-availability-title">15. Website Availability</h2><p>FistEngine may modify, suspend, restrict, or discontinue any part of the website, including specific pages, categories, download links, or services, at any time.</p><p>We may also remove outdated or unavailable content without prior notice.</p></section><section class="terms-section legal-section" id="terms-changes-to-these-terms"><h2 data-num="16" id="terms-changes-to-these-terms-title">16. Changes to These Terms</h2><p>FistEngine may update these Terms and Conditions from time to time.</p><p>Changes become effective when the revised Terms are published on this page. You should periodically review this page to remain informed about the current Terms.</p></section><section class="terms-section legal-section" id="terms-applicable-law"><h2 data-num="17" id="terms-applicable-law-title">17. Applicable Law</h2><p>These Terms shall be interpreted and applied in accordance with applicable laws and regulations.</p><p>If you have specific legal questions regarding these Terms, you should obtain advice from a qualified legal professional in your jurisdiction.</p></section>
+<div class="legal-image-break">
+<img alt="Gaming controller detail" decoding="async" loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5mBXCPiE6HSbaRFqoPHqE_W1dzbwvekZAkXKwgYdkxg&s=10?auto=format&amp;fit=crop&amp;w=900&amp;q=82"/>
+<div><strong>A note before downloading</strong><p>Listings and external download destinations may be controlled by third parties. Check the publisher, compatibility, permissions, and source before installing files.</p></div>
+</div>
+</article>
+</div>
+</main>
+<footer>
+<div class="footer-inner">
+<div class="footer-grid">
+<div class="footer-brand">
+<a aria-label="FistENGINE home" class="footer-logo" href="index.html"><span class="footer-logo-icon"><img alt="" src="favicon.png"/></span><span class="footer-logo-word">Fist<span>ENGINE</span></span></a>
+<p>FistENGINE is a modern marketplace for discovering Android apps, PC software, games and useful tools.</p>
+</div>
+<div class="footer-column"><h4>FistENGINE</h4><a href="about-us.html">About us</a><a href="privacy-policy.html">Privacy policy</a><a aria-current="page" href="terms.html">Terms</a><a href="contact.html">Contact Us</a></div>
+<div class="footer-column"><h4>FOLLOW</h4><a href="https://x.com/appexiodev" rel="noopener noreferrer" target="_blank">X / Twitter</a><a href="https://www.instagram.com/appexiodev" rel="noopener noreferrer" target="_blank">Instagram</a></div>
+</div>
+<div class="copyright"><span>© 2026 FistENGINE. All rights reserved.</span><span>Android • PC • Games</span></div>
+</div>
+</footer>
+<script>
+    (() => {
+      // The compact phone header expands search only when tapped.
+      const header = document.getElementById("siteHeader");
+      const searchWrapper = document.getElementById("searchWrapper");
+      const searchBox = document.getElementById("navSearch");
+      const searchInput = document.getElementById("siteSearch");
+      const mobileMenuButton = document.getElementById("mobileMenuButton");
+      const drawerShade = document.getElementById("mobileDrawerShade");
+      const drawer = document.getElementById("mobileDrawer");
+      const isMobile = () => window.matchMedia("(max-width: 850px)").matches;
+
+      function setMenu(open) {
+        document.body.classList.toggle("menu-open", open);
+        mobileMenuButton.setAttribute("aria-expanded", String(open));
+        mobileMenuButton.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+        mobileMenuButton.innerHTML = open
+          ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+          : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+      }
+      function setSearchExpanded(open) {
+        header.classList.toggle("search-expanded", open);
+        if (open) window.setTimeout(() => searchInput.focus(), 20);
+      }
+
+      searchBox.addEventListener("click", (event) => {
+        if (isMobile() && !header.classList.contains("search-expanded")) {
+          event.preventDefault();
+          setSearchExpanded(true);
+        }
+      });
+      searchInput.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          searchInput.value = "";
+          setSearchExpanded(false);
+          searchInput.blur();
+        } else if (event.key === "Enter") {
+          event.preventDefault();
+          const query = searchInput.value.trim();
+          if (query) window.location.href = `index.html?search=${encodeURIComponent(query)}#games`;
+        }
+      });
+      document.addEventListener("click", (event) => {
+        if (isMobile() && header.classList.contains("search-expanded") && !searchWrapper.contains(event.target)) {
+          setSearchExpanded(false);
+        }
+      });
+      mobileMenuButton.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+      drawerShade.addEventListener("click", () => setMenu(false));
+      drawer.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          setMenu(false);
+          if (header.classList.contains("search-expanded")) setSearchExpanded(false);
+        }
+      });
+      window.addEventListener("resize", () => {
+        if (!isMobile()) {
+          setMenu(false);
+          setSearchExpanded(false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

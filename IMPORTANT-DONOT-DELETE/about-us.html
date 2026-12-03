@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102434">
+  <meta name="description" content="Explore the FistENGINE story: discover Android apps, PC software, games, gaming culture, and useful digital tools.">
+  <title>About | FistEngine - A world of discovery</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080f17;
+      --bg-deep: #050a10;
+      --nav: #102434;
+      --surface: #122536;
+      --surface-2: #172e40;
+      --text: #f2f7fb;
+      --muted: #a3b5c4;
+      --muted-2: #758da0;
+      --blue: #66c0f4;
+      --blue-bright: #9bdeff;
+      --blue-deep: #2376a8;
+      --purple: #8f89ff;
+      --green: #6ce4aa;
+      --line: rgba(153, 198, 226, .16);
+      --page-width: min(1600px, calc(100% - clamp(26px, 5.5vw, 104px)));
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { min-width: 320px; scroll-behavior: smooth; scroll-padding-top: 64px; background: var(--bg-deep); }
+        body {
+      min-width: 320px; min-height: 100vh; padding-top: 0; display: flex; flex-direction: column; overflow-x: clip;
+
+      background: var(--bg); color: var(--text); font-family: Inter, Arial, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    a, button { -webkit-tap-highlight-color: transparent; }
+
+    /* Compact permanent FistENGINE bar, matching the main store. */
+    .header { position: fixed; inset: 0 0 auto; z-index: 1000; height: 50px; background: rgba(16,36,52,.98); border-bottom: 1px solid rgba(102,192,244,.24); box-shadow: 0 4px 18px rgba(0,0,0,.28); backdrop-filter: blur(18px); }
+    .nav { width: 100%; height: 50px; display: flex; flex-flow: row nowrap; align-items: center; gap: clamp(7px, 1vw, 15px); padding: 0 clamp(10px, 1.55vw, 28px); }
+    .logo { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; min-width: max-content; font-size: 16px; font-weight: 850; letter-spacing: -.35px; white-space: nowrap; }
+            .logo-icon { width: 29px; height: 29px; flex: 0 0 29px; overflow: hidden; border-radius: 4px; }
+    .logo-icon img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: lighten; filter: contrast(1.45) brightness(1.15); }
+
+    .logo-word { font-size: 16px; line-height: 1; white-space: nowrap; }
+    .logo-word span { color: var(--blue); }
+    .top-store-nav { display: flex; flex: 0 0 auto; align-self: stretch; align-items: stretch; }
+    .top-nav-link { position: relative; display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 clamp(5px, .65vw, 10px); color: #a9c1d1; font-size: clamp(8px, .68vw, 10px); font-weight: 800; letter-spacing: .55px; white-space: nowrap; transition: color .18s, background .18s; }
+    .top-nav-link::after { content: ""; position: absolute; height: 2px; bottom: 0; left: 7px; right: 7px; background: var(--blue); transform: scaleX(0); transition: transform .18s; }
+    .top-nav-link:hover, .top-nav-link.active { color: #f1f8fc; background: rgba(102,192,244,.07); }
+    .top-nav-link.active::after, .top-nav-link:hover::after { transform: scaleX(1); }
+    .search-wrapper { position: relative; flex: 1 1 300px; min-width: 145px; max-width: 410px; margin-left: auto; }
+    .nav-search { display: flex; align-items: center; gap: 8px; width: 100%; height: 34px; min-width: 0; padding: 0 10px; border: 1px solid rgba(102,192,244,.22); border-radius: 3px; background: #0b1b27; box-shadow: inset 0 1px 2px rgba(0,0,0,.22); cursor: text; }
+    .nav-search:focus-within { border-color: rgba(102,192,244,.65); box-shadow: 0 0 0 3px rgba(102,192,244,.08); }
+    .nav-search i { flex: 0 0 auto; color: #8dcff5; font-size: 12px; }
+    .nav-search input { flex: 1 1 auto; width: 100%; min-width: 0; border: 0; outline: 0; color: #e8f3fa; background: transparent; font-size: 11px; }
+    .nav-search input::placeholder { color: #8096a9; }
+    .archive-upload-btn { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 6px; height: 33px; padding: 0 10px; border: 1px solid rgba(102,192,244,.25); border-radius: 3px; background: linear-gradient(180deg, #75c9f4, #53a5d7); color: #06121b; font-size: 9px; font-weight: 900; letter-spacing: .55px; white-space: nowrap; transition: filter .18s, transform .18s; }
+    .archive-upload-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .archive-upload-btn i { font-size: 12px; }
+    .mobile-menu { display: none; }
+    .mobile-drawer, .mobile-drawer-shade { display: none; }
+
+    main { width: 100%; flex: 1 0 auto; }
+    .page-width { width: var(--page-width); max-width: 1600px; margin-inline: auto; }
+    .kicker { display: inline-flex; align-items: center; gap: 9px; color: var(--blue); font-size: 10px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; }
+    .kicker::before { content: ""; width: 22px; height: 2px; background: currentColor; box-shadow: 0 0 12px currentColor; }
+    h1, h2, h3 { text-wrap: balance; }
+
+    /* Full-width, cinematic hero rather than a centered card. */
+    .hero-stage { position: relative; isolation: isolate; min-height: min(770px, calc(100svh - 50px)); overflow: hidden; display: flex; align-items: center; background: radial-gradient(ellipse at 78% 40%, rgba(32,108,153,.22), transparent 36%), radial-gradient(ellipse at 9% 10%, rgba(65,87,175,.16), transparent 31%), linear-gradient(180deg, #0c1c2a 0%, #09131e 74%, var(--bg) 100%); }
+    .hero-stage::before { content: ""; position: absolute; z-index: -1; inset: 0; opacity: .2; pointer-events: none; background-image: linear-gradient(rgba(120,177,211,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(120,177,211,.07) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(90deg, transparent, black 55%, black); }
+    .hero-stage::after { content: "FISTENGINE / DISCOVERY SYSTEM"; position: absolute; top: 32px; right: 3vw; color: rgba(178,214,235,.24); font-size: 8px; font-weight: 800; letter-spacing: 2.4px; writing-mode: vertical-rl; }
+    .hero-inner { position: relative; display: grid; grid-template-columns: minmax(330px,.82fr) minmax(0,1.18fr); align-items: center; gap: clamp(34px, 5.3vw, 92px); padding-block: clamp(44px, 6.8vw, 100px) 86px; }
+    .hero-copy { position: relative; z-index: 3; padding-block: 14px; }
+    .hero-copy h1 { max-width: 710px; margin-top: 22px; color: #f5f8fc; font-size: clamp(48px, 6.3vw, 94px); line-height: .97; font-weight: 900; letter-spacing: -.075em; }
+    .hero-copy h1 span { display: block; color: transparent; background: linear-gradient(100deg, #8edcff 0%, #66c0f4 38%, #b4b3ff 88%); -webkit-background-clip: text; background-clip: text; }
+    .hero-lead { max-width: 555px; margin-top: 24px; color: #b2c3d0; font-size: clamp(13px, 1.05vw, 16px); line-height: 1.95; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .action-link { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; gap: 9px; padding: 0 16px; border: 1px solid rgba(102,192,244,.33); border-radius: 3px; background: linear-gradient(180deg, #78c9f1, #4598cb); color: #04121c; font-size: 10px; font-weight: 900; letter-spacing: .55px; transition: transform .18s, filter .18s, border-color .18s; }
+    .action-link:hover { transform: translateY(-2px); filter: brightness(1.08); border-color: var(--blue-bright); }
+    .action-link.secondary { color: #d3e4ee; background: rgba(6,18,28,.45); border-color: rgba(170,207,228,.2); }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 0; margin-top: 42px; border-top: 1px solid var(--line); max-width: 570px; }
+    .hero-stat { min-width: 115px; padding: 16px 20px 0 0; margin: 0 20px 0 0; border-right: 1px solid var(--line); }
+    .hero-stat:last-child { border-right: 0; }
+    .hero-stat strong { display: block; color: #eff8fe; font-size: 14px; font-weight: 850; }
+    .hero-stat span { display: block; margin-top: 4px; color: #819bad; font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+
+    .hero-art { position: relative; min-width: 0; padding: 24px 0 30px 20px; }
+    .art-topline { position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 4% 12px 0; color: #8daabd; font-size: 8px; font-weight: 900; letter-spacing: 1.55px; }
+    .signal { display: inline-flex; align-items: center; gap: 7px; color: #8de6bb; white-space: nowrap; }
+    .signal::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #64e5a7; box-shadow: 0 0 12px rgba(100,229,167,.8); }
+    .media-frame { position: relative; min-width: 0; overflow: hidden; isolation: isolate; background: linear-gradient(140deg, #1a4a65, #17213b 52%, #392b60); border: 1px solid rgba(158,211,242,.26); box-shadow: 0 25px 80px rgba(0,0,0,.4); }
+    .media-frame::before { content: ""; position: absolute; z-index: 0; inset: 0; background: radial-gradient(ellipse at 20% 25%, rgba(93,190,241,.35), transparent 36%), linear-gradient(135deg, rgba(7,14,24,.08), rgba(6,10,18,.72)); }
+    .media-frame::after { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(4,10,16,.04) 15%, rgba(4,10,16,.08) 45%, rgba(4,10,16,.8) 100%); }
+    .hero-video-frame { width: 100%; aspect-ratio: 1.39; transform: perspective(1300px) rotateY(-3deg) rotateX(1deg); }
+    .media-poster { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s, transform .7s; }
+    .media-video { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s; }
+    .media-frame.is-playing .media-video { opacity: 1; }
+    .media-frame.is-playing .media-poster { opacity: 0; }
+    .media-poster.asset-failed { display: none; }
+    .media-frame:hover .media-poster { transform: scale(1.025); }
+    .media-video:focus { outline: 2px solid var(--blue-bright); outline-offset: -3px; }
+    .media-label { position: absolute; z-index: 3; top: 13px; left: 13px; display: inline-flex; align-items: center; gap: 7px; padding: 7px 9px; border: 1px solid rgba(218,241,255,.2); background: rgba(5,15,24,.72); color: #ebf8ff; font-size: 8px; font-weight: 900; letter-spacing: 1.2px; backdrop-filter: blur(12px); }
+    .media-caption { position: absolute; z-index: 3; right: 0; bottom: 0; left: 0; padding: clamp(18px,2.2vw,32px); pointer-events: none; }
+    .media-caption small { display: block; color: #99dcff; font-size: 8px; font-weight: 900; letter-spacing: 1.7px; text-transform: uppercase; }
+    .media-caption strong { display: block; margin-top: 7px; color: #fff; font-size: clamp(18px, 2.2vw, 31px); line-height: 1.1; letter-spacing: -.04em; }
+    .media-caption span { display: block; margin-top: 8px; color: #cedce6; font-size: 10px; }
+    .float-art { position: absolute; z-index: 5; overflow: hidden; border: 1px solid rgba(184,220,241,.38); background: linear-gradient(135deg, #235d78, #28254f); box-shadow: 0 18px 48px rgba(0,0,0,.42); }
+    .float-art img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+    .float-art:hover img { transform: scale(1.06); }
+    .float-art img.asset-failed { display: none; }
+    .float-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(3,9,16,.78)); pointer-events: none; }
+    .float-art figcaption { position: absolute; z-index: 1; right: 10px; bottom: 9px; left: 10px; color: #e7f5ff; font-size: 8px; font-weight: 900; letter-spacing: 1px; }
+    .float-one { top: 42px; right: -16px; width: 28%; aspect-ratio: .93; transform: rotate(3deg); }
+    .float-two { bottom: 4px; left: -3px; width: 31%; aspect-ratio: 1.13; transform: rotate(-4deg); }
+    .hero-orbit { position: absolute; z-index: 0; width: 70%; aspect-ratio: 1; top: 7%; left: 18%; border: 1px solid rgba(102,192,244,.13); border-radius: 50%; box-shadow: 0 0 80px rgba(56,136,184,.09), inset 0 0 80px rgba(56,136,184,.06); pointer-events: none; }
+    .scroll-cue { position: absolute; bottom: 20px; left: 50%; display: flex; align-items: center; gap: 12px; transform: translateX(-50%); color: #71899b; font-size: 8px; font-weight: 850; letter-spacing: 2px; white-space: nowrap; }
+    .scroll-cue::before, .scroll-cue::after { content: ""; width: clamp(20px,4vw,64px); height: 1px; background: linear-gradient(90deg, transparent, rgba(102,192,244,.5)); }
+    .scroll-cue::after { transform: scaleX(-1); }
+
+    /* Steam-inspired editorial feature bands: wide image compositions, not a set of boxed cards. */
+    .feature-scene { position: relative; isolation: isolate; overflow: hidden; padding: clamp(70px, 8.5vw, 132px) 0; background: linear-gradient(180deg, #09131e, #0a1722 52%, #08111a); }
+    .feature-scene::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(102,192,244,.24), transparent); }
+    .feature-scene::after { content: ""; position: absolute; z-index: -1; width: 650px; height: 650px; top: 5%; right: -15%; border-radius: 50%; background: rgba(41,111,159,.1); filter: blur(70px); pointer-events: none; }
+    .scene-inner { display: grid; grid-template-columns: minmax(300px,.83fr) minmax(0,1.17fr); align-items: center; gap: clamp(36px,6vw,100px); }
+    .scene-reverse .scene-copy { order: 2; }
+    .scene-reverse .scene-art { order: 1; }
+    .scene-copy { max-width: 600px; position: relative; z-index: 2; }
+    .scene-number { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 23px; color: var(--blue); font-size: 9px; font-weight: 900; letter-spacing: 2px; }
+    .scene-number b { display: inline-grid; place-items: center; width: 27px; height: 27px; border: 1px solid rgba(102,192,244,.35); color: #c2eaff; font-size: 10px; }
+    .scene-copy h2 { max-width: 600px; color: #f2f7fb; font-size: clamp(35px,4.3vw,64px); font-weight: 850; letter-spacing: -.065em; line-height: 1.02; }
+    .scene-copy h2 span { color: #79cafa; }
+    .scene-copy p { max-width: 520px; margin-top: 20px; color: #a0b4c4; font-size: clamp(12px,1vw,15px); line-height: 1.95; }
+    .scene-points { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 25px; list-style: none; }
+    .scene-points li { display: inline-flex; align-items: center; gap: 8px; color: #c7d7e2; font-size: 10px; font-weight: 700; }
+    .scene-points i { color: #74c9f4; font-size: 11px; }
+    .text-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 29px; padding-bottom: 7px; border-bottom: 1px solid rgba(102,192,244,.45); color: #9cdeff; font-size: 10px; font-weight: 900; letter-spacing: 1.1px; text-transform: uppercase; transition: gap .2s, color .2s; }
+    .text-link:hover { gap: 16px; color: #fff; }
+
+    .scene-art { position: relative; min-width: 0; min-height: 370px; }
+    .scene-art .media-frame { position: absolute; overflow: hidden; }
+    .scene-media-main { top: 9%; right: 2%; width: 78%; aspect-ratio: 1.48; }
+    .scene-media-main .media-caption strong { font-size: clamp(17px,2vw,28px); }
+    .scene-photo { position: absolute; z-index: 3; overflow: hidden; border: 1px solid rgba(170,215,243,.34); background: linear-gradient(145deg, #1d5271, #332b60); box-shadow: 0 20px 55px rgba(0,0,0,.42); }
+    .scene-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+    .scene-photo:hover img { transform: scale(1.05); }
+    .scene-photo img.asset-failed { display: none; }
+    .scene-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(4,11,18,.8)); pointer-events: none; }
+    .scene-photo figcaption { position: absolute; z-index: 1; bottom: 11px; left: 12px; right: 12px; color: #eef8ff; font-size: 8px; font-weight: 900; letter-spacing: 1px; }
+    .scene-photo-a { left: 0; bottom: 0; width: 35%; aspect-ratio: 1.02; transform: rotate(-4deg); }
+    .scene-photo-b { right: 0; bottom: -4%; width: 31%; aspect-ratio: 1.18; transform: rotate(4deg); }
+    .scene-art::before { content: ""; position: absolute; z-index: 0; top: 7%; right: 10%; width: 68%; height: 76%; border: 1px solid rgba(102,192,244,.16); transform: rotate(4deg); }
+    .scene-mark { position: absolute; z-index: 4; top: 0; left: 6%; color: rgba(197,228,245,.58); font-size: 8px; font-weight: 900; letter-spacing: 2px; writing-mode: vertical-rl; }
+
+    .scene-community { background: linear-gradient(180deg, #0b1924, #0a111a 94%); }
+    .scene-community::after { right: auto; left: -20%; background: rgba(91,80,183,.10); }
+    .scene-community .scene-media-main { top: 6%; left: 4%; right: auto; width: 77%; aspect-ratio: 1.52; }
+    .scene-community .scene-photo-a { left: auto; right: 2%; bottom: -1%; width: 33%; transform: rotate(4deg); }
+    .scene-community .scene-photo-b { left: 0; right: auto; bottom: 1%; width: 28%; transform: rotate(-3deg); }
+
+    .scene-hardware { background: linear-gradient(180deg, #08111a, #0b1925 55%, #0b1721); }
+    .scene-hardware::after { right: -18%; top: -20%; background: rgba(120,92,205,.11); }
+    .scene-hardware .scene-media-main { top: 3%; right: 5%; width: 78%; aspect-ratio: 1.5; }
+    .scene-hardware .scene-photo-a { left: 1%; bottom: -2%; width: 30%; aspect-ratio: .94; transform: rotate(-5deg); }
+    .scene-hardware .scene-photo-b { right: 0; bottom: -5%; width: 32%; aspect-ratio: 1.05; transform: rotate(3deg); }
+
+    .manifesto { position: relative; overflow: hidden; padding: clamp(64px,7vw,105px) 0; background: linear-gradient(105deg,#132f43 0%,#102335 48%,#1b2245 100%); }
+    .manifesto::before { content: ""; position: absolute; top: -160px; left: 48%; width: 650px; height: 650px; border: 1px solid rgba(148,211,245,.15); border-radius: 50%; box-shadow: 0 0 0 60px rgba(148,211,245,.025), 0 0 0 120px rgba(148,211,245,.02); pointer-events: none; }
+    .manifesto-inner { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(250px,.58fr); align-items: center; gap: 60px; }
+    .manifesto h2 { max-width: 880px; margin-top: 18px; font-size: clamp(36px,4.8vw,70px); font-weight: 900; line-height: 1; letter-spacing: -.07em; }
+    .manifesto p { max-width: 750px; margin-top: 20px; color: #b3c8d7; font-size: 13px; line-height: 1.9; }
+    .manifesto-side { padding-left: 28px; border-left: 1px solid rgba(167,216,244,.25); }
+    .manifesto-side strong { display: block; color: #d7effd; font-size: 15px; font-weight: 800; }
+    .manifesto-side span { display: block; margin-top: 8px; color: #8da9bc; font-size: 11px; line-height: 1.8; }
+
+    .features-section { padding: clamp(70px,8vw,120px) 0; background: #070e15; }
+    .features-heading { display: grid; grid-template-columns: minmax(0,.8fr) minmax(300px,1fr); align-items: end; gap: 40px; margin-bottom: 42px; }
+    .features-heading h2 { margin-top: 17px; font-size: clamp(34px,4.1vw,60px); line-height: 1.04; letter-spacing: -.06em; }
+    .features-heading p { max-width: 570px; justify-self: end; color: #9aafbf; font-size: 12px; line-height: 1.9; }
+    .features-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-top: 1px solid var(--line); }
+    .feature-item { display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 14px; padding: 25px 24px 25px 0; border-bottom: 1px solid var(--line); }
+    .feature-item:not(:nth-child(3n)) { border-right: 1px solid var(--line); }
+    .feature-item:nth-child(3n+2), .feature-item:nth-child(3n+3) { padding-left: 24px; }
+    .feature-icon { display: grid; place-items: center; width: 37px; height: 37px; color: #96dbff; border: 1px solid rgba(102,192,244,.24); background: linear-gradient(135deg,rgba(102,192,244,.13),rgba(102,192,244,.025)); font-size: 14px; }
+    .feature-item h3 { margin: 1px 0 7px; color: #eaf4fa; font-size: 13px; font-weight: 850; }
+    .feature-item p { color: #8fa6b6; font-size: 11px; line-height: 1.8; }
+
+    .responsibility { padding: clamp(54px,7vw,95px) 0 clamp(65px,8vw,110px); background: linear-gradient(180deg,#080f17,#071019); }
+    .responsibility-inner { display: grid; grid-template-columns: minmax(0,.95fr) minmax(300px,.65fr); gap: clamp(30px,6vw,100px); align-items: start; }
+    .responsibility h2 { max-width: 780px; margin-top: 18px; font-size: clamp(32px,4vw,57px); font-weight: 850; letter-spacing: -.06em; line-height: 1.04; }
+    .responsibility p { max-width: 720px; margin-top: 18px; color: #a0b4c3; font-size: 12px; line-height: 1.95; }
+    .responsibility-callout { padding: 0 0 0 22px; border-left: 2px solid rgba(102,192,244,.46); }
+    .responsibility-callout h3 { display: flex; align-items: center; gap: 10px; color: #d8eefa; font-size: 13px; }
+    .responsibility-callout h3 i { color: var(--blue); }
+    .responsibility-callout p { margin-top: 10px; font-size: 11px; }
+    .responsibility-callout .text-link { margin-top: 18px; }
+
+    footer { margin-top: auto; border-top: 1px solid rgba(153,198,226,.13); background: #060c12; }
+    .footer-inner { width: min(1600px,100%); margin-inline: auto; padding: 34px clamp(18px,3.2vw,50px) 22px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr repeat(3,minmax(0,1fr)); gap: 38px; }
+    .footer-logo { display: inline-flex; align-items: center; gap: 9px; color: #eef7fc; font-size: 18px; font-weight: 900; letter-spacing: -.6px; white-space: nowrap; }
+            .footer-logo-icon { width: 30px; height: 30px; overflow: hidden; border-radius: 4px; }
+    .footer-logo-icon img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: lighten; filter: contrast(1.45) brightness(1.15); }
+
+    .footer-logo-word span { color: var(--blue); }
+    .footer-brand p { max-width: 380px; margin-top: 12px; color: #8197a7; font-size: 11px; line-height: 1.8; }
+    .footer-column h4 { margin-bottom: 12px; color: #dce9f1; font-size: 10px; font-weight: 900; letter-spacing: 1.2px; }
+    .footer-column a { display: block; width: fit-content; margin: 9px 0; color: #8ba0b0; font-size: 11px; transition: color .18s, transform .18s; }
+    .footer-column a:hover { color: var(--blue-bright); transform: translateX(2px); }
+    .copyright { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(153,198,226,.12); color: #667f91; font-size: 9px; }
+
+    @media (min-width: 1700px) {
+      .hero-inner { gap: 100px; }
+      .hero-copy h1 { font-size: 102px; }
+      .scene-art { min-height: 460px; }
+    }
+    @media (max-width: 1100px) and (min-width: 851px) {
+      .nav { gap: 6px; padding-inline: 8px; }
+      .logo { gap: 5px; }
+      .logo-icon { width: 25px; height: 25px; flex-basis: 25px; }
+      .logo-word { font-size: 14px; }
+      .top-nav-link { padding-inline: 4px; font-size: 8px; letter-spacing: .2px; }
+      .search-wrapper { min-width: 115px; flex-basis: 170px; }
+      .archive-upload-btn { padding-inline: 7px; font-size: 8px; }
+      .hero-inner { grid-template-columns: minmax(270px,.8fr) minmax(0,1.2fr); gap: 28px; }
+      .hero-copy h1 { font-size: clamp(43px,5.5vw,64px); }
+      .scene-inner { gap: 32px; }
+      .scene-art { min-height: 340px; }
+    }
+        @media (max-width: 850px) {
+      body { padding-top: 0; }
+
+      .header { height: 60px; }
+      .nav { height: 60px; gap: 7px; padding: 0 9px 0 45px; }
+      .logo { min-width: 0; gap: 5px; font-size: 14px; }
+      .logo-icon { width: 27px; height: 27px; flex-basis: 27px; }
+      .logo-word { font-size: 14px; }
+      .top-store-nav { display: none; }
+      .archive-upload-btn { height: 32px; padding-inline: 7px; gap: 5px; font-size: 8px; }
+      .archive-upload-btn i { font-size: 11px; }
+      .search-wrapper { flex: 0 0 34px; width: 34px; min-width: 34px; max-width: 34px; margin-left: auto; }
+      .nav-search { justify-content: center; width: 34px; height: 34px; gap: 0; padding: 0; border-radius: 4px; cursor: pointer; }
+      .nav-search i { font-size: 14px; }
+      .nav-search input { display: none; }
+      .header.search-expanded .logo { visibility: hidden; }
+      .header.search-expanded .search-wrapper { position: absolute; left: 45px; right: 91px; top: 12px; width: auto; min-width: 0; max-width: none; margin: 0; z-index: 4; }
+      .header.search-expanded .nav-search { justify-content: flex-start; width: 100%; height: 36px; gap: 8px; padding: 0 9px; }
+      .header.search-expanded .nav-search input { display: block; flex: 1; width: 100%; min-width: 0; color: #e8f3fa; font-size: 12px; }
+      .mobile-menu { position: fixed; z-index: 1800; top: 13px; left: 7px; display: grid; place-items: center; width: 32px; height: 34px; padding: 0; border: 1px solid rgba(102,192,244,.22); border-radius: 4px; background: #0c1b27; color: #9edcff; cursor: pointer; }
+      .mobile-drawer-shade { position: fixed; z-index: 1600; inset: 60px 0 0; display: block; background: rgba(0,0,0,.62); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+      .mobile-drawer { position: fixed; z-index: 1650; inset: 60px auto 0 0; display: flex; flex-direction: column; gap: 5px; width: min(300px,86vw); padding: 18px 14px; border-right: 1px solid rgba(102,192,244,.19); background: #0c1520; box-shadow: 15px 0 40px rgba(0,0,0,.25); transform: translateX(-102%); visibility: hidden; transition: transform .22s, visibility .22s; }
+      .mobile-drawer a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 13px; border: 1px solid transparent; color: #b9c9d9; font-size: 12px; font-weight: 800; }
+      .mobile-drawer a:hover, .mobile-drawer a.active { border-color: rgba(102,192,244,.15); background: rgba(102,192,244,.08); color: #fff; }
+      .mobile-drawer a i { width: 17px; color: var(--blue); text-align: center; }
+      body.menu-open .mobile-drawer { transform: translateX(0); visibility: visible; }
+      body.menu-open .mobile-drawer-shade { opacity: 1; visibility: visible; }
+      .hero-stage { min-height: auto; }
+      .hero-inner { grid-template-columns: minmax(0,1fr); gap: 26px; padding-block: 50px 66px; }
+      .hero-copy { max-width: 720px; }
+      .hero-copy h1 { max-width: 730px; font-size: clamp(45px,9vw,76px); }
+      .hero-lead { max-width: 620px; }
+      .hero-stats { margin-top: 28px; }
+      .hero-art { margin: 0 auto; width: min(100%,800px); padding: 18px 10px 25px; }
+      .hero-video-frame { aspect-ratio: 1.5; transform: none; }
+      .float-one { right: -3px; }
+      .float-two { left: -3px; }
+      .scene-inner { grid-template-columns: minmax(0,1fr); gap: 34px; }
+      .scene-reverse .scene-copy, .scene-reverse .scene-art { order: initial; }
+      .scene-copy { max-width: 720px; }
+      .scene-art { width: min(100%,800px); min-height: clamp(290px,55vw,410px); margin-inline: auto; }
+      .scene-media-main { width: 78%; }
+      .scene-community .scene-media-main { left: 9%; width: 78%; }
+      .manifesto-inner { grid-template-columns: minmax(0,1fr); gap: 28px; }
+      .manifesto-side { max-width: 540px; }
+      .features-heading { grid-template-columns: minmax(0,1fr); gap: 18px; }
+      .features-heading p { justify-self: start; }
+      .responsibility-inner { grid-template-columns: minmax(0,1fr); gap: 34px; }
+      .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; gap: 28px 20px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      :root { --page-width: calc(100% - 30px); }
+      .hero-stage::after { display: none; }
+      .hero-inner { padding-block: 38px 55px; gap: 20px; }
+      .hero-copy h1 { margin-top: 16px; font-size: clamp(39px,11vw,56px); letter-spacing: -.07em; }
+      .hero-lead { margin-top: 17px; font-size: 12px; line-height: 1.85; }
+      .hero-actions { margin-top: 21px; gap: 8px; }
+      .action-link { min-height: 40px; padding-inline: 11px; font-size: 9px; }
+      .hero-stat { min-width: auto; margin-right: 13px; padding-right: 13px; }
+      .hero-stat strong { font-size: 11px; }
+      .hero-stat span { font-size: 8px; letter-spacing: .6px; }
+      .hero-art { width: 100%; padding: 13px 2px 24px; }
+      .art-topline { margin-right: 0; font-size: 7px; letter-spacing: .8px; }
+      .signal { font-size: 7px; }
+      .hero-video-frame { aspect-ratio: 1.1; }
+      .float-one { top: 36px; right: -2px; width: 29%; }
+      .float-two { bottom: 0; left: -1px; width: 32%; }
+      .media-caption { padding: 14px; }
+      .media-caption strong { font-size: 18px; }
+      .media-caption span { font-size: 9px; }
+      .feature-scene { padding-block: 58px 64px; }
+      .scene-number { margin-bottom: 17px; }
+      .scene-copy h2 { font-size: clamp(33px,9.4vw,47px); }
+      .scene-copy p { margin-top: 15px; font-size: 11.5px; }
+      .scene-points { gap: 9px 13px; }
+      .scene-points li { font-size: 9px; }
+      .scene-art { min-height: 275px; }
+      .scene-media-main, .scene-community .scene-media-main, .scene-hardware .scene-media-main { top: 8%; right: 1%; left: auto; width: 83%; }
+      .scene-photo-a, .scene-community .scene-photo-b, .scene-hardware .scene-photo-a { left: 0; bottom: 0; width: 36%; }
+      .scene-photo-b, .scene-community .scene-photo-a, .scene-hardware .scene-photo-b { right: 0; bottom: -2%; width: 31%; }
+      .scene-mark { left: 0; font-size: 7px; }
+      .manifesto { padding-block: 55px; }
+      .manifesto h2 { font-size: clamp(34px,9.5vw,49px); }
+      .manifesto p { font-size: 11.5px; }
+      .manifesto-side { padding-left: 17px; }
+      .features-section { padding-block: 60px; }
+      .features-heading { margin-bottom: 27px; }
+      .features-heading h2 { font-size: clamp(31px,8.5vw,44px); }
+      .features-list { grid-template-columns: minmax(0,1fr); }
+      .feature-item, .feature-item:nth-child(3n+2), .feature-item:nth-child(3n+3) { padding: 20px 0; border-right: 0; }
+      .responsibility { padding-block: 55px 65px; }
+      .responsibility h2 { font-size: clamp(31px,8.5vw,43px); }
+      .footer-inner { padding: 28px 18px 20px; }
+      .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 18px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-brand p { max-width: 400px; }
+      .copyright { flex-direction: column; gap: 5px; font-size: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+    /* Custom Steam-Style Page Scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(145, 173, 212, 0.35) #080c14;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080c14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(145, 173, 212, 0.32);
+  border-radius: 999px;
+  border: 2px solid #080c14;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(108, 231, 220, 0.55);
+}
+
+::-webkit-scrollbar-corner {
+  background: #080c14;
+}
+
+  </style>
+</head>
+<body>
+  
+  </header>
+  <button class="mobile-menu" id="mobileMenuButton" type="button" aria-label="Open navigation menu" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+  <div class="mobile-drawer-shade" id="mobileDrawerShade" aria-hidden="true"></div>
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> HOME / STORE</a>
+    <a href="index.html#games"><i class="fa-solid fa-fire" aria-hidden="true"></i> LATEST RELEASES</a>
+    <a class="active" href="about-us.html" aria-current="page"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ABOUT FistENGINE</a>
+    <a href="contact.html"><i class="fa-solid fa-envelope" aria-hidden="true"></i> CONTACT</a>
+    <a href="privacy-policy.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> PRIVACY</a>
+    <a href="terms.html"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> TERMS</a>
+    <a href="User-Console.html"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> UPLOAD</a>
+  </nav>
+
+  <main>
+    <section class="hero-stage" aria-labelledby="aboutTitle">
+      <div class="page-width hero-inner">
+        <div class="hero-copy">
+          <span class="kicker">THE FistENGINE EXPERIENCE</span>
+          <h1 id="aboutTitle">Your next world starts <span>right here.</span></h1>
+          <p class="hero-lead">Welcome to FistENGINE — a place to discover Android apps, PC software, games, MOD releases, and useful digital tools. Explore new possibilities, find something worth trying, and make the next click a good one.</p>
+          <div class="hero-actions">
+            <a class="action-link" href="index.html#games"><i class="fa-solid fa-compass" aria-hidden="true"></i> EXPLORE THE LIBRARY <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="action-link secondary" href="contact.html"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> GET IN TOUCH</a>
+          </div>
+          <div class="hero-stats" aria-label="FistENGINE content areas">
+            <div class="hero-stat"><strong>Android + PC</strong><span>Apps &amp; software</span></div>
+            <div class="hero-stat"><strong>Play your way</strong><span>Games &amp; tools</span></div>
+            <div class="hero-stat"><strong>Always explore</strong><span>Fresh discoveries</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Gaming showcase">
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <div class="art-topline"><span>INSIDE THE FistENGINE UNIVERSE</span><span class="signal">DISCOVERY IN MOTION</span></div>
+          <figure class="media-frame hero-video-frame">
+            <img class="media-poster" src="https://appexiodev.github.io/database/poster1.jpg" alt="FistENGINE gaming showcase poster">
+            <video class="media-video" src="https://appexiodev.github.io/database/Angel%20Jin%20One%20Hit%20KIll%20!%20-%20TEKKEN%208.mp4" poster="https://appexiodev.github.io/database/poster1.jpg" muted autoplay loop playsinline preload="none" aria-label="FistENGINE featured gaming video"></video>
+            <span class="media-label"><i class="fa-solid fa-play" aria-hidden="true"></i> / THE BIG PICTURE</span>
+            <figcaption class="media-caption"><small>DISCOVER SOMETHING NEW</small><strong>Find your next favourite.</strong><span>Apps, games, software, and more — all in one place.</span></figcaption>
+          </figure>
+          <figure class="float-art float-one"><img src="https://appexiodev.github.io/database/pic2.jpg" alt="Gaming artwork detail" loading="lazy"><figcaption>MADE FOR PLAY</figcaption></figure>
+          <figure class="float-art float-two"><img src="https://appexiodev.github.io/database/pic1.jpg" alt="Gaming hardware detail" loading="lazy"><figcaption>PC • ANDROID • GAMES</figcaption></figure>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">SCROLL TO EXPLORE</div>
+    </section>
+
+    <section class="feature-scene scene-access" aria-labelledby="accessHeading">
+      <div class="page-width scene-inner">
+        <div class="scene-copy">
+          <div class="scene-number"><b>01</b> ACCESS YOUR NEXT DISCOVERY</div>
+          <h2 id="accessHeading">A world of choices.<br><span>One place to start.</span></h2>
+          <p>Browse a growing mix of Android and PC apps, software, games, and utilities. Clear listings help you compare what matters — from versions and file sizes to screenshots, requirements, and release details when available.</p>
+          <ul class="scene-points">
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Apps &amp; software</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Games &amp; MODs</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Useful details</li>
+          </ul>
+          <a class="text-link" href="index.html#games">BROWSE THE LIBRARY <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="scene-art" aria-label="Apps and games media collage">
+          <span class="scene-mark">DISCOVER / 01</span>
+          <figure class="media-frame scene-media-main">
+            <img class="media-poster" src="https://appexiodev.github.io/database/poster2.jpg" alt="Apps and games showcase poster" loading="lazy">
+            <video class="media-video" src="https://appexiodev.github.io/database/video2.mp4" poster="https://appexiodev.github.io/database/poster2.jpg" muted autoplay loop playsinline preload="none" aria-label="FistENGINE apps and games video"></video>
+            <span class="media-label"><i class="fa-solid fa-play" aria-hidden="true"></i> / GAME WORLDS</span>
+            <figcaption class="media-caption"><small>THE NEXT LEVEL IS YOURS</small><strong>From quick picks to big adventures.</strong><span>Explore at your own pace.</span></figcaption>
+          </figure>
+          <figure class="scene-photo scene-photo-a"><img src="https://appexiodev.github.io/database/pic3.jpg" alt="Game library artwork" loading="lazy"><figcaption>FRESH FINDS</figcaption></figure>
+          <figure class="scene-photo scene-photo-b"><img src="https://appexiodev.github.io/database/pic4.jpg" alt="PC software and gaming image" loading="lazy"><figcaption>MORE TO EXPLORE</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-scene scene-community scene-reverse" aria-labelledby="communityHeading">
+      <div class="page-width scene-inner">
+        <div class="scene-copy">
+          <div class="scene-number"><b>02</b> FOLLOW YOUR CURIOSITY</div>
+          <h2 id="communityHeading">Different platforms.<br><span>More ways to play.</span></h2>
+          <p>Gaming does not look the same for everyone. Sometimes it is a controller and a big screen; sometimes it is a quick session on a phone, or finding a tool that makes your setup work better. FistENGINE brings those interests together in one place to explore.</p>
+          <ul class="scene-points">
+            <li><i class="fa-solid fa-gamepad" aria-hidden="true"></i> Controller-ready spirit</li>
+            <li><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Mobile discovery</li>
+            <li><i class="fa-solid fa-desktop" aria-hidden="true"></i> Desktop picks</li>
+          </ul>
+          <a class="text-link" href="index.html#games">SEE WHAT'S AVAILABLE <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="scene-art" aria-label="Cross-platform gaming media composition">
+          <span class="scene-mark">PLAY / 02</span>
+          <figure class="media-frame scene-media-main">
+            <img class="media-poster" src="https://appexiodev.github.io/database/poster3.jpg" alt="Cross-platform gaming poster" loading="lazy">
+            <video class="media-video" src="https://appexiodev.github.io/database/video3.mp4" poster="https://appexiodev.github.io/database/poster3.jpg" muted autoplay loop playsinline preload="none" aria-label="FistENGINE cross-platform gaming video"></video>
+            <span class="media-label"><i class="fa-solid fa-play" aria-hidden="true"></i> / PLAY YOUR WAY</span>
+            <figcaption class="media-caption"><small>YOUR DEVICE. YOUR ADVENTURE.</small><strong>Pick up where curiosity leads.</strong><span>Discover something for the way you play.</span></figcaption>
+          </figure>
+          <figure class="scene-photo scene-photo-a"><img src="https://appexiodev.github.io/database/pic5.jpg" alt="Mobile gaming detail" loading="lazy"><figcaption>ON THE GO</figcaption></figure>
+          <figure class="scene-photo scene-photo-b"><img src="https://appexiodev.github.io/database/pic6.jpg" alt="Desktop gaming setup detail" loading="lazy"><figcaption>AT YOUR DESK</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-scene scene-hardware" aria-labelledby="hardwareHeading">
+      <div class="page-width scene-inner">
+        <div class="scene-copy">
+          <div class="scene-number"><b>03</b> BUILT AROUND YOUR SETUP</div>
+          <h2 id="hardwareHeading">From handheld moments to <span>full-screen worlds.</span></h2>
+          <p>Whether you are checking out a new game, finding desktop software, or looking for a practical utility, the goal is the same: make browsing feel smooth and useful. Explore, check the details, then follow the listing to its available download or publisher page.</p>
+          <ul class="scene-points">
+            <li><i class="fa-solid fa-window-maximize" aria-hidden="true"></i> PC experiences</li>
+            <li><i class="fa-brands fa-android" aria-hidden="true"></i> Android favourites</li>
+            <li><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Handy tools</li>
+          </ul>
+          <a class="text-link" href="contact.html">CONNECT WITH FistENGINE <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="scene-art" aria-label="Gaming hardware and setup media composition">
+          <span class="scene-mark">EXPERIENCE / 03</span>
+          <figure class="media-frame scene-media-main">
+            <img class="media-poster" src="https://appexiodev.github.io/database/poster4.jpg" alt="Gaming hardware showcase poster" loading="lazy">
+            <video class="media-video" src="https://appexiodev.github.io/database/video4.mp4" poster="https://appexiodev.github.io/database/poster4.jpg" muted autoplay loop playsinline preload="none" aria-label="FistENGINE gaming hardware video"></video>
+            <span class="media-label"><i class="fa-solid fa-play" aria-hidden="true"></i> / THE SETUP</span>
+            <figcaption class="media-caption"><small>TOOLS FOR THE WHOLE JOURNEY</small><strong>Your setup. Your next move.</strong><span>Good discoveries fit into your world.</span></figcaption>
+          </figure>
+          <figure class="scene-photo scene-photo-a"><img src="https://appexiodev.github.io/database/pic7.jpg" alt="Controller close-up" loading="lazy"><figcaption>TAKE CONTROL</figcaption></figure>
+          <figure class="scene-photo scene-photo-b"><img src="https://appexiodev.github.io/database/pic8.jpg" alt="Gaming accessories and equipment" loading="lazy"><figcaption>MAKE IT YOURS</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto" aria-labelledby="missionHeading">
+      <div class="page-width manifesto-inner">
+        <div>
+          <span class="kicker">OUR MISSION</span>
+          <h2 id="missionHeading">Make discovery feel effortless.</h2>
+          <p>FistENGINE is being built as a clear, welcoming place to explore digital entertainment and everyday software. We want every listing to make it easier to understand what you are looking at and where to go next — without getting in the way of the things you came to discover.</p>
+        </div>
+        <div class="manifesto-side"><strong>Less searching. More discovering.</strong><span>Useful details, focused browsing, and a growing mix of content for Android and PC. The library keeps evolving as new listings are added.</span><a class="text-link" href="index.html#games">EXPLORE FistENGINE <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+      </div>
+    </section>
+
+    <section class="features-section" aria-labelledby="featuresHeading">
+      <div class="page-width">
+        <div class="features-heading">
+          <div><span class="kicker">MADE FOR DISCOVERY</span><h2 id="featuresHeading">The details that make<br>the difference.</h2></div>
+          <p>Find useful information before you install or open a listing. Availability and details vary by item, but our aim is to keep browsing clear, organized, and easy to navigate.</p>
+        </div>
+        <div class="features-list">
+          <article class="feature-item"><span class="feature-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><div><h3>One organized library</h3><p>Explore apps, PC software, games, and useful tools in one easy-to-browse place.</p></div></article>
+          <article class="feature-item"><span class="feature-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><div><h3>Details that matter</h3><p>Check versions, file sizes, requirements, screenshots, and other information when supplied.</p></div></article>
+          <article class="feature-item"><span class="feature-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><div><h3>Find it faster</h3><p>Use search and categories to narrow your options and get to relevant listings sooner.</p></div></article>
+          <article class="feature-item"><span class="feature-icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></span><div><h3>Mobile-friendly browsing</h3><p>Explore from a phone, tablet, laptop, or desktop with a responsive interface.</p></div></article>
+          <article class="feature-item"><span class="feature-icon"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></span><div><h3>New things to find</h3><p>Discover newly added listings and revisit the library as it grows.</p></div></article>
+          <article class="feature-item"><span class="feature-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span><div><h3>Browse thoughtfully</h3><p>Review the publisher, compatibility, installation details, and permissions before using a download.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="responsibility" aria-labelledby="responsibilityHeading">
+      <div class="page-width responsibility-inner">
+        <div><span class="kicker">OUR RESPONSIBILITY</span><h2 id="responsibilityHeading">Clear information matters.</h2><p>FistENGINE aims to present useful information about the apps and games listed on the platform. Before installing anything, review its publisher, compatibility, system requirements, permissions, and other relevant details.</p></div>
+        <aside class="responsibility-callout"><h3><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Respect for creators</h3><p>FistENGINE respects intellectual property rights and does not intend to promote copyright infringement. If you believe content infringes your rights, contact us with the relevant details so it can be reviewed appropriately.</p><a class="text-link" href="contact.html">CONTACT FistENGINE <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo" aria-label="FistENGINE home"><span class="footer-logo-icon"><img src="favicon.png" alt=""></span><span class="footer-logo-word">Fist<span>ENGINE</span></span></a>
+          <p>FistENGINE is a modern marketplace for discovering Android apps, PC software, games and useful tools.</p>
+        </div>
+        <div class="footer-column"><h4>FistENGINE</h4><a href="about-us.html" aria-current="page">About us</a><a href="privacy-policy.html">Privacy policy</a><a href="terms.html">Terms</a><a href="contact.html">Contact Us</a></div>
+        <div class="footer-column"><h4>FOLLOW</h4><a href="https://x.com/appexiodev" target="_blank" rel="noopener noreferrer">X / Twitter</a><a href="https://www.instagram.com/appexiodev" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+      </div>
+      <div class="copyright"><span>© 2026 FistENGINE. All rights reserved.</span><span>Android • PC • Games</span></div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+
+      // Keep the local picture placeholders visible until their matching MP4 is playing.
+      document.querySelectorAll('img').forEach((img) => img.addEventListener('error', () => img.classList.add('asset-failed')));
+      const videos = Array.from(document.querySelectorAll('.media-video'));
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const activateVideo = (video) => {
+        if (reducedMotion) return;
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(() => video.closest('.media-frame')?.classList.add('is-playing')).catch(() => {});
+        }
+      };
+      videos.forEach((video) => {
+        video.addEventListener('playing', () => video.closest('.media-frame')?.classList.add('is-playing'));
+        video.addEventListener('error', () => video.closest('.media-frame')?.classList.remove('is-playing'));
+        video.addEventListener('pause', () => { if (video.ended) video.closest('.media-frame')?.classList.remove('is-playing'); });
+      });
+      if ('IntersectionObserver' in window) {
+        // Start each video as it approaches the viewport, but never pause it
+        // just because the visitor scrolls away. Once started, it keeps looping.
+        const videoObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) activateVideo(entry.target);
+          });
+        }, { rootMargin: '150px 0px', threshold: 0.15 });
+        videos.forEach((video) => videoObserver.observe(video));
+      } else videos.forEach(activateVideo);
+    })();
+  </script>
+</body>
+</html>
