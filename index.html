@@ -2856,12 +2856,16 @@ html {
             if (event.key === "Escape" && authBackdrop?.classList.contains("open")) closeAuth();
         });
 
-        function friendlyAuthError(error) {
+                function friendlyAuthError(error) {
+            console.error("Exact Firebase Auth Error:", error?.code, error?.message);
             const messages = {
                 "auth/email-already-in-use": "An account with this email already exists. Try signing in.",
                 "auth/invalid-email": "Please enter a valid email address.",
                 "auth/weak-password": "Choose a stronger password with at least 6 characters.",
-                "auth/invalid-credential": "Email or password is incorrect.",
+                "auth/invalid-credential": authMode === "google"
+                    ? `Google Sign-In failed (${error?.message || "Invalid OAuth credential"}). Check Firebase Google provider secret.`
+                    : "Email or password is incorrect.",
+                "auth/account-exists-with-different-credential": "An account already exists with this email using a password. Sign in with your password first.",
                 "auth/user-not-found": "No account was found for this email.",
                 "auth/wrong-password": "Email or password is incorrect.",
                 "auth/popup-closed-by-user": "The Google sign-in window was closed before completion.",
@@ -2913,11 +2917,17 @@ html {
             });
         });
 
-        authGoogle?.addEventListener("click", () => withAuthBusy(async () => {
-            await signInWithPopup(auth, googleProvider);
-            closeAuth();
-            authForm.reset();
-        }));
+                authGoogle?.addEventListener("click", () => {
+            const previousMode = authMode;
+            authMode = "google";
+            withAuthBusy(async () => {
+                await signInWithPopup(auth, googleProvider);
+                closeAuth();
+                authForm.reset();
+            }).finally(() => {
+                authMode = previousMode;
+            });
+        });
 
         authForgot?.addEventListener("click", async () => {
             const email = authEmail.value.trim();
