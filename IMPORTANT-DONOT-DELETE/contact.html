@@ -213,115 +213,232 @@
     }
     .intro-copy { max-width: 610px; margin: 14px auto 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
 
-    .contact-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); align-items: stretch; gap: 20px; }
-    .contact-card {
+        /* Two-Choice Top Selector Layout */
+    .contact-switcher {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+    .choice-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .choice-tab {
       position: relative;
-      min-width: 0;
-      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      padding: 15px 18px;
       border: 1px solid rgba(180,196,230,.14);
-      border-radius: 12px;
-      background: linear-gradient(145deg, rgba(21,29,43,.97), rgba(13,19,30,.98));
-      box-shadow: 0 20px 55px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.025);
+      border-radius: 10px;
+      background: rgba(16,22,34,.78);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .18s, background .18s, box-shadow .18s;
     }
-    .social-card { display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 3.4vw, 42px); }
-    .contact-card::before {
-      content: "";
-      position: absolute;
-      pointer-events: none;
-      width: 280px;
-      height: 280px;
-      right: -150px;
-      top: -170px;
-      border-radius: 50%;
-      background: rgba(83,183,255,.10);
-      filter: blur(8px);
+    .choice-tab:hover {
+      border-color: rgba(102,192,244,.34);
+      background: rgba(22,31,47,.95);
     }
-    .social-card::before { width: 360px; height: 360px; top: auto; bottom: -205px; right: -110px; background: rgba(155,123,255,.12); }
-    .card-top { position: relative; display: flex; align-items: center; gap: 13px; margin-bottom: 22px; }
-    .icon-wrap {
+    .choice-tab.active {
+      border-color: var(--blue);
+      background: linear-gradient(145deg, rgba(24,38,56,.98), rgba(15,23,36,.98));
+      box-shadow: 0 8px 26px rgba(0,0,0,.28), inset 0 1px 0 rgba(102,192,244,.22);
+    }
+    .choice-logo {
       display: grid;
       place-items: center;
-      width: 48px;
-      height: 48px;
-      flex: 0 0 48px;
-      border: 1px solid rgba(102,192,244,.22);
-      border-radius: 10px;
-      background: linear-gradient(145deg, rgba(102,192,244,.16), rgba(83,183,255,.06));
-      color: var(--blue-bright);
-      font-size: 20px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      border-radius: 9px;
+      background: #0b101b;
+      border: 1px solid rgba(255,255,255,.09);
     }
-    .instagram-icon { color: #ffb4d7; border-color: rgba(255,119,190,.26); background: linear-gradient(145deg, rgba(255,119,190,.17), rgba(155,123,255,.1)); }
-    .card-kicker { color: #87a6bb; font-size: 9px; font-weight: 800; letter-spacing: 1.8px; }
-    h2 { position: relative; margin-bottom: 8px; font-size: clamp(21px, 2vw, 27px); line-height: 1.25; letter-spacing: -.7px; }
-    .card-copy { position: relative; color: var(--muted); font-size: 12px; line-height: 1.75; }
-    .instagram-button {
+    .choice-text { display: grid; gap: 2px; min-width: 0; }
+    .choice-text strong { font-size: 13.5px; font-weight: 700; color: #f5f7ff; }
+    .choice-text span { font-size: 11px; color: var(--muted); }
+    .choice-check {
+      margin-left: auto;
+      display: grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(154,168,191,.4);
+      background: rgba(8,11,18,.6);
+      color: transparent;
+      font-size: 10px;
+      transition: all .18s ease;
+    }
+    .choice-tab.active .choice-check {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #05131d;
+    }
+
+    /* Active Panel Card */
+    .contact-panel {
+      display: none;
+      padding: clamp(24px, 3.2vw, 36px);
+      border: 1px solid rgba(180,196,230,.14);
+      border-radius: 12px;
+      background: linear-gradient(155deg, rgba(20,28,42,.97), rgba(12,17,27,.99));
+      box-shadow: 0 20px 50px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.03);
+    }
+    .contact-panel.active { display: block; }
+    .panel-kicker {
+      display: inline-block;
+      margin-bottom: 8px;
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+    .contact-panel h2 {
+      margin-bottom: 8px;
+      font-size: clamp(22px, 2.2vw, 27px);
+      font-weight: 700;
+      letter-spacing: -.6px;
+    }
+    .panel-copy {
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+    .channel-strip {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(180,196,230,.11);
+      border-radius: 9px;
+      background: rgba(7,11,19,.6);
+    }
+    .channel-details { display: grid; gap: 2px; min-width: 0; }
+    .channel-details strong { font-size: 13px; font-weight: 700; color: #f1f5f9; }
+    .channel-details span { font-size: 11px; color: var(--muted); }
+    .profile-external { margin-left: auto; color: #7c90a8; font-size: 12px; }
+
+    /* Mature Steam-Style Action Button */
+    .action-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      min-height: 42px;
-      padding: 0 17px;
-      border: 1px solid rgba(102,192,244,.32);
-      border-radius: 5px;
-      background: linear-gradient(180deg, #77c9f3, #58a8d9);
-      color: #06121b;
-      font-size: 11px;
+      width: 100%;
+      min-height: 46px;
+      padding: 0 20px;
+      border: 1px solid rgba(125,211,252,.35);
+      border-radius: 6px;
+      background: linear-gradient(180deg, #47bfff, #1b88c9);
+      color: #041019;
+      font-size: 13px;
       font-weight: 800;
-      letter-spacing: .25px;
+      letter-spacing: .2px;
       cursor: pointer;
+      box-shadow: 0 6px 20px rgba(27,136,201,.24), inset 0 1px 0 rgba(255,255,255,.32);
       transition: transform .18s, filter .18s, box-shadow .18s;
     }
-    .instagram-button:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 9px 25px rgba(57,151,205,.17); }
-    .instagram-button:focus-visible, .top-nav-link:focus-visible, .archive-upload-btn:focus-visible, .mobile-menu:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 3px; }
+    .action-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+      box-shadow: 0 10px 26px rgba(27,136,201,.36), inset 0 1px 0 rgba(255,255,255,.4);
+    }
+    .action-btn.insta-btn {
+      border-color: rgba(255,255,255,.16);
+      background: #1a2333;
+      color: #f5f7ff;
+      box-shadow: 0 6px 18px rgba(0,0,0,.25);
+    }
+    .action-btn.insta-btn:hover {
+      background: #222e42;
+      border-color: rgba(255,255,255,.28);
+    }
+    .panel-note {
+      margin-top: 12px;
+      color: #6d7f96;
+      font-size: 11px;
+      text-align: center;
+    }
 
-    .social-card-content { position: relative; z-index: 1; }
-    .social-card .card-top { margin-bottom: 27px; }
-    .social-card h2 { max-width: 370px; font-size: clamp(25px, 2.4vw, 32px); }
-    .social-card .card-copy { max-width: 390px; margin-bottom: 26px; font-size: 13px; }
-    .instagram-profile, .direct-profile {
+    /* Authentic Steam-Style Footer */
+    .steam-footer {
+      margin-top: auto;
+      background: #171a21;
+      border-top: 1px solid #2a303c;
+      color: #8f98a0;
+      font-size: 12px;
+    }
+    .steam-footer-inner {
+      width: min(1040px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 34px;
+    }
+    .steam-footer-rule {
+      height: 1px;
+      background: #2a303c;
+      margin: 16px 0;
+    }
+    .steam-footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .steam-footer-brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 14px;
-      margin-bottom: 17px;
-      border: 1px solid rgba(180,196,230,.12);
-      border-radius: 7px;
-      background: rgba(6,10,18,.42);
+      gap: 10px;
+      color: #c6d4df;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -.3px;
+      flex: 0 0 auto;
     }
-    .profile-icon {
-      display: grid;
-      place-items: center;
-      width: 43px;
-      height: 43px;
-      flex: 0 0 43px;
-      border-radius: 12px;
-      color: white;
-      font-size: 20px;
-      background: linear-gradient(135deg, #7b61ff, #e44b9b 58%, #ffb052);
-      box-shadow: 0 8px 22px rgba(212,77,163,.16);
+    .steam-footer-brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      object-fit: cover;
     }
-    .direct-profile .profile-icon { background: linear-gradient(135deg, #236da3, #4ab6ed 68%, #8bd5ff); box-shadow: 0 8px 22px rgba(57,151,205,.16); }
-    .direct-card::before { top: auto; bottom: -205px; right: -110px; background: rgba(83,183,255,.13); }
-    .direct-card .instagram-button { border-color: rgba(102,192,244,.32); background: linear-gradient(100deg, #77c9f3, #58a8d9); color: #06121b; }
-    .profile-details { display: grid; min-width: 0; gap: 2px; }
-    .profile-details strong { font-size: 12px; font-weight: 800; }
-    .profile-details span { color: var(--muted); font-size: 10px; }
-    .profile-external { margin-left: auto; color: #899db4; font-size: 12px; }
-    .instagram-button { width: 100%; min-height: 45px; border-color: rgba(225,104,177,.34); background: linear-gradient(100deg, #8c6cff, #d64fa1 72%, #ec825e); color: white; }
-    .instagram-note { margin-top: 13px; color: #71839a; font-size: 10px; line-height: 1.6; text-align: center; }
+    .steam-footer-brand span span { color: var(--blue); }
+    .steam-footer-legal {
+      flex: 1 1 auto;
+      line-height: 1.55;
+      color: #8f98a0;
+      font-size: 11.5px;
+    }
+    .steam-footer-legal a {
+      color: #c6d4df;
+      transition: color .15s;
+    }
+    .steam-footer-legal a:hover { color: #ffffff; }
+    .steam-footer-sep { margin: 0 7px; color: #4f5966; }
+    .steam-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      font-size: 12px;
+    }
+    .steam-footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #c6d4df;
+      transition: color .15s;
+    }
+    .steam-footer-links a:hover, .steam-footer-links a[aria-current="page"] { color: #ffffff; }
+    .steam-footer-links .pipe { color: #4f5966; user-select: none; }
 
-    footer { margin-top: 0; border-top: 1px solid rgba(180,196,230,.12); background: rgba(7,10,16,.48); }
-    .footer-inner { width: min(1560px, 100%); margin: auto; padding: 32px 34px 24px; }
-    .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 40px; }
-    .footer-logo { display: inline-flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 800; letter-spacing: -.7px; white-space: nowrap; }
-    .footer-logo-icon { width: 31px; height: 31px; overflow: hidden; border-radius: 5px; }
-    .footer-logo-icon img { width: 100%; height: 100%; display: block; object-fit: cover; }
-    .footer-brand p { max-width: 370px; margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.8; }
-    .footer-column h4 { margin-bottom: 12px; color: #e4e9f4; font-size: 11px; letter-spacing: 1px; }
-    .footer-column a { display: block; width: fit-content; margin: 9px 0; color: var(--muted); font-size: 12px; transition: color .18s, transform .18s; }
-    .footer-column a:hover { color: var(--blue-bright); transform: translateX(2px); }
-    .copyright { display: flex; justify-content: space-between; gap: 10px; margin-top: 27px; padding-top: 20px; border-top: 1px solid rgba(180,196,230,.12); color: #758198; font-size: 10px; }
 
     @media (min-width: 1500px) {
       .page-shell { width: min(1440px, calc(100% - 80px)); }
@@ -368,29 +485,18 @@
       .contact-intro { margin-bottom: 24px; }
       h1 { font-size: clamp(32px, 7vw, 44px); letter-spacing: -1.5px; }
       .intro-copy { margin-top: 11px; font-size: 12px; }
-      .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 15px; }
-      .social-card { min-height: 300px; }
-      .footer-inner { padding: 27px 20px 20px; }
-      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 22px; }
-      .footer-brand { grid-column: 1 / -1; }
-      .footer-brand p { max-width: 520px; }
-      .copyright { margin-top: 22px; padding-top: 16px; }
+            .choice-bar { grid-template-columns: 1fr; gap: 10px; }
+      .steam-footer-top { flex-direction: column; gap: 12px; }
     }
     @media (max-width: 480px) {
       .page-shell { width: calc(100% - 24px); padding-top: 28px; }
       .eyebrow { margin-bottom: 9px; font-size: 9px; letter-spacing: 1.7px; }
       h1 { font-size: clamp(30px, 8.5vw, 38px); }
       .intro-copy { max-width: 330px; }
-      .social-card { padding: 21px 17px; }
-      .card-top { gap: 10px; margin-bottom: 18px; }
-      .icon-wrap { width: 43px; height: 43px; flex-basis: 43px; font-size: 18px; }
-      .social-card { min-height: 0; }
-      .footer-inner { padding-left: 16px; padding-right: 16px; }
-      .footer-grid { gap: 22px 15px; }
-      .footer-column h4 { font-size: 10px; }
-      .footer-column a { font-size: 11px; }
-      .copyright { flex-direction: column; gap: 5px; font-size: 9px; }
+      .contact-panel { padding: 21px 17px; }
+      .steam-footer-inner { width: calc(100% - 28px); padding: 22px 0 28px; }
     }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
@@ -435,62 +541,162 @@ html {
         <p class="intro-copy">Questions, feedback, or a problem with a listing? Choose whichever way is easiest for you to reach us.</p>
       </section>
 
-      <section class="contact-grid" aria-label="Contact options">
-        <article class="contact-card social-card direct-card">
-          <div class="social-card-content">
-            <div class="card-top">
-              <div class="icon-wrap"><i class="fa-regular fa-envelope" aria-hidden="true"></i></div>
-              <div class="card-kicker">DIRECT SUPPORT</div>
+                  <section class="contact-switcher" aria-label="Contact options">
+        <!-- Two Check Choices on Top -->
+        <div class="choice-bar" role="tablist" aria-label="Select contact method">
+          <button type="button" class="choice-tab active" role="tab" aria-selected="true" data-target="panel-form">
+            <span class="choice-logo" aria-hidden="true">
+              <!-- Official Gmail / Mail Logo -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M2 6.5C2 5.12 3.12 4 4.5 4H5.2L12 9.1L18.8 4H19.5C20.88 4 22 5.12 22 6.5V17.5C22 18.88 20.88 20 19.5 20H18V9.8L12 14.3L6 9.8V20H4.5C3.12 20 2 18.88 2 17.5V6.5Z" fill="#EA4335"/>
+                <path d="M2 6.5C2 5.12 3.12 4 4.5 4H5.2L6 4.6V20H4.5C3.12 20 2 18.88 2 17.5V6.5Z" fill="#4285F4"/>
+                <path d="M22 6.5C22 5.12 20.88 4 19.5 4H18.8L18 4.6V20H19.5C20.88 20 22 18.88 22 17.5V6.5Z" fill="#34A853"/>
+                <path d="M18 4.6L18.8 4H19.5C20.88 4 22 5.12 22 6.5V7.8L18 10.8V4.6Z" fill="#FBBC04"/>
+              </svg>
+            </span>
+            <span class="choice-text">
+              <strong>Direct Contact Form</strong>
+              <span>Email &amp; support ticket</span>
+            </span>
+            <span class="choice-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+          </button>
+
+          <button type="button" class="choice-tab" role="tab" aria-selected="false" data-target="panel-insta">
+            <span class="choice-logo" aria-hidden="true">
+              <!-- Official Instagram Logo -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <defs>
+                  <radialGradient id="igLogoGrad" cx="30%" cy="107%" r="150%">
+                    <stop offset="0%" stop-color="#fdf497"/>
+                    <stop offset="5%" stop-color="#fdf497"/>
+                    <stop offset="45%" stop-color="#fd5949"/>
+                    <stop offset="60%" stop-color="#d6249f"/>
+                    <stop offset="90%" stop-color="#285AEB"/>
+                  </radialGradient>
+                </defs>
+                <rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igLogoGrad)"/>
+                <rect x="5.5" y="5.5" width="13" height="13" rx="3.8" stroke="#ffffff" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="3.1" stroke="#ffffff" stroke-width="1.8"/>
+                <circle cx="16.2" cy="7.8" r="1" fill="#ffffff"/>
+              </svg>
+            </span>
+            <span class="choice-text">
+              <strong>Instagram Direct</strong>
+              <span>@fistengine • Quick DM</span>
+            </span>
+            <span class="choice-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+          </button>
+        </div>
+
+        <!-- Choice 1 Panel: Contact Form -->
+        <article class="contact-panel active" id="panel-form" role="tabpanel">
+          <span class="panel-kicker">Direct Support</span>
+          <h2>Direct Contact Form</h2>
+          <p class="panel-copy">Have a question, suggestion, or support request? Submit your details through our official form and the FistENGINE team will get back to you.</p>
+          <div class="channel-strip">
+            <span class="choice-logo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M2 6.5C2 5.12 3.12 4 4.5 4H5.2L12 9.1L18.8 4H19.5C20.88 4 22 5.12 22 6.5V17.5C22 18.88 20.88 20 19.5 20H18V9.8L12 14.3L6 9.8V20H4.5C3.12 20 2 18.88 2 17.5V6.5Z" fill="#EA4335"/>
+                <path d="M2 6.5C2 5.12 3.12 4 4.5 4H5.2L6 4.6V20H4.5C3.12 20 2 18.88 2 17.5V6.5Z" fill="#4285F4"/>
+                <path d="M22 6.5C22 5.12 20.88 4 19.5 4H18.8L18 4.6V20H19.5C20.88 20 22 18.88 22 17.5V6.5Z" fill="#34A853"/>
+                <path d="M18 4.6L18.8 4H19.5C20.88 4 22 5.12 22 6.5V7.8L18 10.8V4.6Z" fill="#FBBC04"/>
+              </svg>
+            </span>
+            <div class="channel-details">
+              <strong>FistENGINE Support Form</strong>
+              <span>Official online inquiry &amp; support portal</span>
             </div>
-            <h2>Direct Contact Form</h2>
-            <p class="card-copy">Have a question, suggestion, or support request? Use our contact form to send a message to the FistENGINE team.</p>
-            <div class="instagram-profile direct-profile">
-              <div class="profile-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></div>
-              <div class="profile-details"><strong>FistENGINE Contact Form</strong><span>Send us your message online</span></div>
-              <i class="fa-solid fa-arrow-up-right-from-square profile-external" aria-hidden="true"></i>
-            </div>
-            <a class="instagram-button" href="https://form.jotform.com/262503933379059" target="_blank" rel="noopener noreferrer">
-              <i class="fa-regular fa-envelope" aria-hidden="true"></i> Contact Form <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-            </a>
-            <p class="instagram-note">Opens the contact form in a new tab.</p>
+            <i class="fa-solid fa-arrow-up-right-from-square profile-external" aria-hidden="true"></i>
           </div>
+          <a class="action-btn" href="https://jotform.com" target="_blank" rel="noopener noreferrer">
+            <span>Open Contact Form</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <p class="panel-note">Opens the contact form in a new tab.</p>
         </article>
 
-        <article class="contact-card social-card">
-          <div class="social-card-content">
-            <div class="card-top">
-              <div class="icon-wrap instagram-icon"><i class="fa-brands fa-instagram" aria-hidden="true"></i></div>
-              <div class="card-kicker">LET'S CONNECT</div>
+        <!-- Choice 2 Panel: Instagram -->
+        <article class="contact-panel" id="panel-insta" role="tabpanel">
+          <span class="panel-kicker">Social Direct</span>
+          <h2>Contact on Instagram</h2>
+          <p class="panel-copy">Prefer a quick direct message? Visit our official Instagram page and send the FistENGINE team a DM anytime.</p>
+          <div class="channel-strip">
+            <span class="choice-logo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igLogoGrad)"/>
+                <rect x="5.5" y="5.5" width="13" height="13" rx="3.8" stroke="#ffffff" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="3.1" stroke="#ffffff" stroke-width="1.8"/>
+                <circle cx="16.2" cy="7.8" r="1" fill="#ffffff"/>
+              </svg>
+            </span>
+            <div class="channel-details">
+              <strong>@fistengine</strong>
+              <span>Official FistENGINE Instagram</span>
             </div>
-            <h2>Contact on Instagram</h2>
-            <p class="card-copy">Prefer a quick direct message? Visit our Instagram page and send the FistENGINE team a DM.</p>
-            <div class="instagram-profile">
-              <div class="profile-icon"><i class="fa-brands fa-instagram" aria-hidden="true"></i></div>
-              <div class="profile-details"><strong>@appexiodev</strong><span>FistENGINE on Instagram</span></div>
-              <i class="fa-solid fa-arrow-up-right-from-square profile-external" aria-hidden="true"></i>
-            </div>
-            <a class="instagram-button" href="https://www.instagram.com/fistengine" target="_blank" rel="noopener noreferrer">
-              <i class="fa-brands fa-instagram" aria-hidden="true"></i> Message us on Instagram <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-            </a>
-            <p class="instagram-note">Opens Instagram in a new tab.</p>
+            <i class="fa-solid fa-arrow-up-right-from-square profile-external" aria-hidden="true"></i>
           </div>
+          <a class="action-btn insta-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+            <span>Message on Instagram</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <p class="panel-note">Opens Instagram in a new tab.</p>
         </article>
       </section>
     </div>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="footer-logo" aria-label="FistENGINE home"><span class="footer-logo-icon"><img src="favicon.png" alt=""></span><span class="footer-logo-word">Fist<span>ENGINE</span></span></a>
-          <p>FistENGINE is a modern marketplace for discovering Android apps, PC software, games and useful tools.</p>
+  <footer class="steam-footer">
+    <div class="steam-footer-inner">
+      <div class="steam-footer-rule"></div>
+      <div class="steam-footer-top">
+        <a href="index.html" class="steam-footer-brand" aria-label="FistENGINE home">
+          <img src="favicon.png" alt="">
+          <span>Fist<span>ENGINE</span></span>
+        </a>
+        <div class="steam-footer-legal">
+          <div>© 2026 FistENGINE. All rights reserved. All trademarks are property of their respective owners.</div>
+          <div>
+            FistENGINE is a digital marketplace for discovering Android apps, PC software, games and tools.
+            <span class="steam-footer-sep">|</span>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <span class="steam-footer-sep">|</span>
+            <a href="terms.html">Terms of Service</a>
+            <span class="steam-footer-sep">|</span>
+            <a href="about-us.html">About FistENGINE</a>
+          </div>
         </div>
-        <div class="footer-column"><h4>FistENGINE</h4><a href="about-us.html">About us</a><a href="privacy-policy.html">Privacy policy</a><a href="terms.html">Terms</a><a href="contact.html" aria-current="page">Contact Us</a></div>
-        <div class="footer-column"><h4>FOLLOW</h4><a href="https://x.com/fistengine" target="_blank" rel="noopener noreferrer">X / Twitter</a><a href="https://www.instagram.com/fistengine" target="_blank" rel="noopener noreferrer">Instagram</a></div>
       </div>
-      <div class="copyright"><span>© 2026 FistENGINE. All rights reserved.</span><span>Android • PC • Games</span></div>
+      <div class="steam-footer-rule"></div>
+      <div class="steam-footer-links">
+        <a href="about-us.html">About Us</a>
+        <span class="pipe">|</span>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <span class="pipe">|</span>
+        <a href="terms.html">Terms</a>
+        <span class="pipe">|</span>
+        <a href="contact.html" aria-current="page">Contact Us</a>
+        <span class="pipe">|</span>
+        <a href="https://instagram.com/fistengine" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @fistengine</a>
+        <span class="pipe">|</span>
+        <a href="https://x.com/fistenginepak" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> @fistenginepak</a>
+      </div>
     </div>
   </footer>
+
+  <script>
+    document.querySelectorAll('.choice-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.choice-tab').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        document.querySelectorAll('.contact-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        document.getElementById(tab.dataset.target).classList.add('active');
+      });
+    });
+  </script>
 </body>
+
 </html>
