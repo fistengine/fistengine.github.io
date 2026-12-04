@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FistEngine — Discover Games, Software, Entertainment</title>
+<title>Welcome to FistEngine library</title>
 <link rel="canonical" href="https://fistengine.github.io/">
 <link rel="icon" type="image/png" sizes="32x32" href="https://fistengine.github.io/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://fistengine.github.io/favicon.png">
@@ -355,7 +355,30 @@ img,video{max-width:100%}
 .logo-icon{width:40px;height:40px;display:grid;place-items:center;overflow:visible;border-radius:0;background:transparent;border:0;box-shadow:none}
 
 .logo-icon img{width:100%;height:100%;object-fit:contain}
-.logo-word{color:#f8fbff;line-height:1}.logo-word span{color:var(--fe-teal)}
+.logo-word {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  line-height: 1;
+}
+.logo-word .logo-fist {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2.8px;
+  color: #f8fbff;
+  text-transform: uppercase;
+  margin-bottom: 1px;
+  padding-left: 1px;
+}
+.logo-word .logo-engine {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.6px;
+  color: var(--fe-teal);
+  text-transform: uppercase;
+}
+
 .top-nav-links{display:flex;align-items:center;gap:7px;height:100%;flex:1}
 .top-nav-links a{height:40px;display:flex;align-items:center;padding:0 14px;color:rgba(232,239,255,.68);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.15px;border:1px solid transparent;border-radius:0;transition:all .22s ease}
 .top-nav-links a:hover,.top-nav-links a.active{color:#fff;border-color:rgba(198,221,255,.16);background:linear-gradient(135deg,rgba(108,231,220,.13),rgba(169,149,255,.12));box-shadow:inset 0 1px rgba(255,255,255,.12)}
@@ -2896,10 +2919,14 @@ html.show-edge-scrollbar ::-webkit-scrollbar-thumb,
 
 <header class="header">
   <nav class="nav" aria-label="Main navigation">
-    <a href="index.html" class="logo" aria-label="FistEngine Store home">
+        <a href="index.html" class="logo" aria-label="FistEngine Store home">
       <span class="logo-icon"><img src="favicon.png" alt=""></span>
-      <span class="logo-word">Fist<span>ENGINE</span></span>
+      <span class="logo-word">
+        <span class="logo-fist">FIST</span>
+        <span class="logo-engine">ENGINE</span>
+      </span>
     </a>
+
     <div class="top-nav-links" aria-label="FistEngine links">
       <a href="#games" class="active" data-store-home>Store</a>
             <a href="#entertainmentHub" data-open-entertainment>Entertainment</a>
@@ -2987,8 +3014,14 @@ html.show-edge-scrollbar ::-webkit-scrollbar-thumb,
 
 <div class="store-layout">
   <aside class="store-sidebar" id="storeSidebar" aria-label="Store navigation" aria-hidden="true">
-        <div id="standardSidebarContent">
-    <a class="sidebar-brand" href="index.html"><span>Fist<span class="sidebar-brand-accent">ENGINE</span></span></a>
+            <div id="standardSidebarContent">
+    <a class="sidebar-brand" href="index.html">
+      <span class="logo-word">
+        <span class="logo-fist">FIST</span>
+        <span class="logo-engine">ENGINE</span>
+      </span>
+    </a>
+
     <p class="sidebar-caption">Browse the store</p>
     <a class="sidebar-link selected" data-catalog-view="for-you" href="#games" title="Your Store" aria-current="page"><i class="fa-solid fa-house"></i><span>Your Store</span></a>
     <a class="sidebar-link" data-catalog-view="latest" href="#games" title="Latest Releases"><i class="fa-solid fa-fire"></i><span>Latest Releases</span></a>
@@ -3009,8 +3042,13 @@ html.show-edge-scrollbar ::-webkit-scrollbar-thumb,
     
     <div class="sidebar-promo"><strong>Discover more with FistEngine</strong><p>One place for your games, apps, PC software and useful tools.</p><a href="about-us.html">Learn more <i class="fa-solid fa-arrow-right"></i></a></div>
     </div>
-        <div id="entertainmentSidebarContent" hidden>
-      <a class="sidebar-brand" href="#entertainmentHub"><span>Fist<span class="sidebar-brand-accent">ENGINE</span></span></a>
+                <div id="entertainmentSidebarContent" hidden>
+      <a class="sidebar-brand" href="#entertainmentHub">
+        <span class="logo-word">
+          <span class="logo-fist">FIST</span>
+          <span class="logo-engine">ENGINE</span>
+        </span>
+      </a>
 
       <p class="sidebar-caption">Entertainment</p>
       <a class="sidebar-link entertainment-back-link" data-store-home href="#games" title="Back to Store"><i class="fa-solid fa-arrow-left"></i><span>Back to Store</span></a>
@@ -3137,7 +3175,8 @@ html.show-edge-scrollbar ::-webkit-scrollbar-thumb,
 
     <footer class="store-footer">
       <div class="footer-inner"><div class="footer-grid">
-        <div class="footer-brand"><a href="index.html" class="logo"><span class="logo-icon"><img src="favicon.png" alt="FistEngine"></span><span class="logo-word">Fist<span>ENGINE</span></span></a><p>FistEngine is a digital store for discovering games, Android apps, PC software and useful tools.</p></div>
+                <div class="footer-brand"><a href="index.html" class="logo"><span class="logo-icon"><img src="favicon.png" alt="FistEngine"></span><span class="logo-word"><span class="logo-fist">FIST</span><span class="logo-engine">ENGINE</span></span></a><p>FistEngine is a digital store for discovering games, Android apps, PC software and useful tools.</p></div>
+
         <div class="footer-column"><h4>Explore</h4><a href="#games">Store library</a><a href="#games" data-open-explore>All products</a><a href="about-us.html">About FistEngine</a></div>
         <div class="footer-column"><h4>FistEngine</h4><a href="about-us.html">About us</a><a href="privacy-policy.html">Privacy policy</a><a href="terms.html">Terms</a><a href="contact.html">Contact / Support</a></div>
         <div class="footer-column"><h4>Connect</h4><a href="https://x.com/fistengine">X / Twitter</a><a href="https://www.instagram.com/fistengine">Instagram</a></div>
@@ -3155,8 +3194,14 @@ html.show-edge-scrollbar ::-webkit-scrollbar-thumb,
 
 <!-- Full-library catalog overlay -->
 <section id="appexioExplorePage" class="ae-explore-page" aria-hidden="true" aria-label="Explore all FistEngine products">
-    <div class="ae-explore-bar">
-    <a class="ae-explore-brand" href="index.html"><span>Fist<span>ENGINE</span></span></a>
+        <div class="ae-explore-bar">
+    <a class="ae-explore-brand" href="index.html">
+      <span class="logo-word">
+        <span class="logo-fist">FIST</span>
+        <span class="logo-engine">ENGINE</span>
+      </span>
+    </a>
+
 
     <div class="ae-explore-heading"><div class="ae-eyebrow">THE FISTENGINE CATALOG</div><h1>Browse the Store</h1><p>Explore games, Android apps, PC software and useful tools.</p></div>
     <button type="button" id="aeExploreClose" class="ae-explore-close"><i class="fa-solid fa-arrow-left"></i><span>Back to store</span></button>
