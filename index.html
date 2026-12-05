@@ -3356,6 +3356,289 @@ html {
   width: 100%;
   overflow: visible;
 }
+/* STEAM-STYLE SIGN IN / SIGN UP BANNER WITH ORBITING WELCOME.PNG */
+.fe-auth-promo-banner {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin: 0 0 32px;
+  padding: 28px 32px;
+  border: 1px solid rgba(102, 192, 244, 0.28);
+  background: #09121d;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+}
+.fe-auth-promo-banner[hidden] {
+  display: none !important;
+}
+.fe-auth-promo-bg {
+  position: absolute;
+  inset: -45%;
+  z-index: -2;
+  background: url('./welcome.png') center / cover no-repeat;
+  opacity: 0.42;
+  filter: blur(1px) saturate(1.15);
+  animation: feBannerOrbit 65s linear infinite;
+  will-change: transform;
+}
+@keyframes feBannerOrbit {
+  0%   { transform: rotate(0deg) scale(1.22); }
+  100% { transform: rotate(360deg) scale(1.22); }
+}
+.fe-auth-promo-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(7, 13, 22, 0.94) 0%, rgba(10, 21, 35, 0.82) 55%, rgba(12, 27, 44, 0.55) 100%),
+    radial-gradient(ellipse at 85% 50%, rgba(108, 231, 220, 0.14), transparent 60%);
+}
+.fe-auth-promo-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 28px;
+}
+.fe-auth-promo-kicker {
+  flex: 1 1 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #6ce7dc;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin-bottom: -10px;
+}
+.fe-auth-promo-content h3 {
+  flex: 1 1 380px;
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+.fe-auth-promo-content p {
+  flex: 1 1 380px;
+  margin: 0;
+  color: #b8c9d9;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.fe-auth-promo-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.fe-auth-promo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, background 0.2s ease;
+}
+.fe-auth-promo-btn:hover {
+  transform: translateY(-2px);
+}
+.fe-auth-promo-btn.primary {
+  background: linear-gradient(90deg, #a4d007, #75a313);
+  color: #131d07;
+  box-shadow: 0 6px 20px rgba(164, 208, 7, 0.22);
+}
+.fe-auth-promo-btn.primary:hover {
+  filter: brightness(1.08);
+}
+.fe-auth-promo-btn.secondary {
+  background: rgba(102, 192, 244, 0.14);
+  border: 1px solid rgba(102, 192, 244, 0.38);
+  color: #eaf6ff;
+}
+.fe-auth-promo-btn.secondary:hover {
+  background: rgba(102, 192, 244, 0.24);
+  border-color: #66c0f4;
+}
+@media (max-width: 700px) {
+  .fe-auth-promo-banner {
+    padding: 20px 18px;
+  }
+  .fe-auth-promo-actions {
+    width: 100%;
+  }
+  .fe-auth-promo-btn {
+    flex: 1;
+  }
+}
+
+/* DUAL CONTINUOUS STORE & ENTERTAINMENT MARQUEE ROWS */
+.fe-dual-marquee-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0 0 36px;
+  width: 100%;
+}
+.fe-marquee-block {
+  position: relative;
+  width: 100%;
+}
+.fe-marquee-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 10px;
+  padding: 0 2px;
+}
+.fe-marquee-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #66c0f4;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+.fe-marquee-kicker.ent {
+  color: #a4d007;
+}
+.fe-marquee-count {
+  color: #8f98a0;
+  font-size: 10px;
+  font-weight: 700;
+}
+.fe-marquee-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 4px 0;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+}
+.fe-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+.fe-marquee-track {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  width: max-content;
+  will-change: transform;
+}
+.fe-marquee-card {
+  flex: 0 0 235px;
+  width: 235px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, #1b2b3a, #121d29 88%);
+  border: 1px solid rgba(102, 192, 244, 0.18);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.fe-marquee-card:hover {
+  transform: translateY(-3px);
+  border-color: #66c0f4;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+}
+.fe-marquee-card.ent:hover {
+  border-color: #a4d007;
+}
+.fe-marquee-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #09111a;
+  overflow: hidden;
+}
+.fe-marquee-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.fe-marquee-card:hover .fe-marquee-cover img {
+  transform: scale(1.05);
+}
+.fe-marquee-tag {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  padding: 3px 6px;
+  background: rgba(7, 13, 22, 0.82);
+  border: 1px solid rgba(102, 192, 244, 0.28);
+  color: #cfe6f7;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+.fe-marquee-card.ent .fe-marquee-tag {
+  border-color: rgba(164, 208, 7, 0.38);
+  color: #d7ff62;
+}
+.fe-marquee-body {
+  padding: 10px 11px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fe-marquee-title {
+  color: #f1f6fb;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fe-marquee-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #8ca4b7;
+  font-size: 9px;
+}
+.fe-marquee-meta span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fe-marquee-rating {
+  color: #f2c96b;
+  font-weight: 700;
+  flex: none;
+}
+.fe-marquee-arrow {
+  width: 38px !important;
+  height: 82px !important;
+  z-index: 25 !important;
+}
+@media (max-width: 700px) {
+  .fe-marquee-card {
+    flex: 0 0 185px;
+    width: 185px;
+  }
+  .fe-marquee-arrow {
+    width: 30px !important;
+    height: 64px !important;
+  }
+}
+
+
 
 </style>
 
@@ -3662,6 +3945,107 @@ html {
 
       <div class="ae-stage-dots" id="aeFeaturedDots" aria-label="Featured slides" hidden></div>
     </section>
+
+
+        <!-- STEAM-STYLE SIGN IN / CREATE ACCOUNT BANNER -->
+    <section class="fe-auth-promo-banner" id="feAuthPromoBanner" aria-label="Sign in to FistEngine">
+      <div class="fe-auth-promo-bg" aria-hidden="true"></div>
+      <div class="fe-auth-promo-shade" aria-hidden="true"></div>
+      <div class="fe-auth-promo-content">
+        <span class="fe-auth-promo-kicker"><i class="fa-solid fa-sparkles"></i> PERSONALIZE YOUR STORE</span>
+        <h3>Sign in to sync your Wishlist &amp; Library across devices</h3>
+        <p>Create a free FistEngine account or sign in to save games, apps, and entertainment picks to your personal cloud wishlist.</p>
+        <div class="fe-auth-promo-actions">
+          <button type="button" class="fe-auth-promo-btn primary" id="bannerSignInBtn">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+          </button>
+          <button type="button" class="fe-auth-promo-btn secondary" id="bannerSignUpBtn">
+            <i class="fa-solid fa-user-plus"></i> Create Account
+          </button>
+        </div>
+      </div>
+    </section>
+
+        <!-- DUAL CONTINUOUS LIBRARY TICKERS (STORE & ENTERTAINMENT) -->
+        <!-- 4-ROW ALTERNATING CONTINUOUS LIBRARY STREAMS (2 STORE + 2 ENTERTAINMENT) -->
+    <section class="fe-dual-marquee-section" id="feDualMarqueeSection" aria-label="Live Store and Entertainment Streams">
+      <!-- Row 1: Store Stream 1 (Left -> Right) -->
+      <div class="fe-marquee-block">
+        <div class="fe-marquee-head">
+          <span class="fe-marquee-kicker"><i class="fa-solid fa-layer-group"></i> STORE STREAM · LINE 1</span>
+          <span class="fe-marquee-count" id="feStoreMarqueeCount1">Store Items</span>
+        </div>
+        <div class="fe-marquee-stage">
+          <button type="button" class="ae-stage-arrow prev fe-marquee-arrow" id="feStoreMarqueePrev1" aria-label="Scroll store line 1 left">
+            <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M20 2 L4 20 L20 38 L23 34.5 L10.5 20 L23 5.5 Z"/></svg>
+          </button>
+          <div class="fe-marquee-viewport" id="feStoreMarqueeViewport1">
+            <div class="fe-marquee-track" id="feStoreMarqueeTrack1"></div>
+          </div>
+          <button type="button" class="ae-stage-arrow next fe-marquee-arrow" id="feStoreMarqueeNext1" aria-label="Scroll store line 1 right">
+            <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M4 2 L20 20 L4 38 L1 34.5 L13.5 20 L1 5.5 Z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Store Stream 2 (Right -> Left) -->
+      <div class="fe-marquee-block">
+        <div class="fe-marquee-head">
+          <span class="fe-marquee-kicker"><i class="fa-solid fa-gamepad"></i> STORE STREAM · LINE 2</span>
+          <span class="fe-marquee-count" id="feStoreMarqueeCount2">Store Items</span>
+        </div>
+        <div class="fe-marquee-stage">
+          <button type="button" class="ae-stage-arrow prev fe-marquee-arrow" id="feStoreMarqueePrev2" aria-label="Scroll store line 2 left">
+            <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M20 2 L4 20 L20 38 L23 34.5 L10.5 20 L23 5.5 Z"/></svg>
+          </button>
+          <div class="fe-marquee-viewport" id="feStoreMarqueeViewport2">
+            <div class="fe-marquee-track" id="feStoreMarqueeTrack2"></div>
+          </div>
+          <button type="button" class="ae-stage-arrow next fe-marquee-arrow" id="feStoreMarqueeNext2" aria-label="Scroll store line 2 right">
+            <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M4 2 L20 20 L4 38 L1 34.5 L13.5 20 L1 5.5 Z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 3: Entertainment Stream 1 (Left -> Right) -->
+      <div class="fe-marquee-block">
+        <div class="fe-marquee-head">
+          <span class="fe-marquee-kicker ent"><i class="fa-solid fa-clapperboard"></i> ENTERTAINMENT STREAM · LINE 1</span>
+          <span class="fe-marquee-count" id="feEntMarqueeCount1">Entertainment Titles</span>
+        </div>
+        <div class="fe-marquee-stage">
+          <button type="button" class="ae-stage-arrow prev fe-marquee-arrow" id="feEntMarqueePrev1" aria-label="Scroll entertainment line 1 left">
+            <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M20 2 L4 20 L20 38 L23 34.5 L10.5 20 L23 5.5 Z"/></svg>
+          </button>
+          <div class="fe-marquee-viewport" id="feEntMarqueeViewport1">
+            <div class="fe-marquee-track" id="feEntMarqueeTrack1"></div>
+          </div>
+          <button type="button" class="ae-stage-arrow next fe-marquee-arrow" id="feEntMarqueeNext1" aria-label="Scroll entertainment line 1 right">
+            <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M4 2 L20 20 L4 38 L1 34.5 L13.5 20 L1 5.5 Z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 4: Entertainment Stream 2 (Right -> Left) -->
+      <div class="fe-marquee-block">
+        <div class="fe-marquee-head">
+          <span class="fe-marquee-kicker ent"><i class="fa-solid fa-film"></i> ENTERTAINMENT STREAM · LINE 2</span>
+          <span class="fe-marquee-count" id="feEntMarqueeCount2">Entertainment Titles</span>
+        </div>
+        <div class="fe-marquee-stage">
+          <button type="button" class="ae-stage-arrow prev fe-marquee-arrow" id="feEntMarqueePrev2" aria-label="Scroll entertainment line 2 left">
+            <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M20 2 L4 20 L20 38 L23 34.5 L10.5 20 L23 5.5 Z"/></svg>
+          </button>
+          <div class="fe-marquee-viewport" id="feEntMarqueeViewport2">
+            <div class="fe-marquee-track" id="feEntMarqueeTrack2"></div>
+          </div>
+          <button type="button" class="ae-stage-arrow next fe-marquee-arrow" id="feEntMarqueeNext2" aria-label="Scroll entertainment line 2 right">
+            <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M4 2 L20 20 L4 38 L1 34.5 L13.5 20 L1 5.5 Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
 
 
     <section class="section" id="games">
@@ -4023,6 +4407,9 @@ html {
         }
 
         openAuthButton?.addEventListener("click", () => openAuth("signin"));
+document.getElementById("bannerSignInBtn")?.addEventListener("click", () => openAuth("signin"));
+document.getElementById("bannerSignUpBtn")?.addEventListener("click", () => openAuth("signup"));
+
         document.querySelectorAll("[data-auth-mode]").forEach(button => {
             button.addEventListener("click", () => setAuthMode(button.dataset.authMode));
         });
@@ -4399,6 +4786,9 @@ html {
 
         onAuthStateChanged(auth, user => {
             currentUser = user || null;
+                const promoBanner = document.getElementById("feAuthPromoBanner");
+    if (promoBanner) promoBanner.hidden = Boolean(user);
+
             loadWishlistForUser(user || null).catch(error => console.warn("FistEngine wishlist init failed:", error));
             if (user) {
                 const label = user.displayName || user.email || "FistEngine user";
@@ -6596,6 +6986,204 @@ card.dataset.size = String(app.size || "");
         function appShowcaseArtwork(app) {
             return String(app?.detailsBackground || app?.screenshots?.[0] || app?.icon || "logo.png").trim() || "logo.png";
         }
+          
+                        const feMarqueeControllers = { store1: null, store2: null, ent1: null, ent2: null };
+
+        function splitIntoTwoSeries(list) {
+            if (!Array.isArray(list) || !list.length) return [[], []];
+            if (list.length === 1) return [list, list];
+            const mid = Math.ceil(list.length / 2);
+            return [list.slice(0, mid), list.slice(mid)];
+        }
+
+        function buildMarqueeCard(item, isEntertainment = false) {
+            const product = isEntertainment ? entertainmentAsProduct(item) : item;
+            const card = document.createElement("article");
+            card.className = `fe-marquee-card${isEntertainment ? " ent" : ""}`;
+            card.setAttribute("role", "button");
+            card.setAttribute("tabindex", "0");
+            card.setAttribute("aria-label", `Open ${product.name || "item"}`);
+
+            const artUrl = isEntertainment
+                ? String(item.backgroundUrl || item.coverUrl || "logo.png")
+                : appShowcaseArtwork(item);
+            const badgeText = isEntertainment
+                ? feEntCategoryName(item.category)
+                : (item.category || inferContentType(item));
+            const subText = isEntertainment
+                ? ([item.year, item.language].filter(Boolean).join(" · ") || "Entertainment")
+                : (item.developer || "FistEngine");
+            const ratingVal = product.rating ? `★ ${product.rating}` : "New";
+
+            card.innerHTML = `
+                <div class="fe-marquee-cover">
+                    <img src="${escapeHTML(artUrl)}" alt="${escapeHTML(product.name || "")}" loading="lazy" onerror="this.onerror=null;this.src='logo.png';">
+                    <span class="fe-marquee-tag">${escapeHTML(String(badgeText))}</span>
+                </div>
+                <div class="fe-marquee-body">
+                    <div class="fe-marquee-title">${escapeHTML(product.name || "Untitled")}</div>
+                    <div class="fe-marquee-meta">
+                        <span>${escapeHTML(subText)}</span>
+                        <span class="fe-marquee-rating">${escapeHTML(String(ratingVal))}</span>
+                    </div>
+                </div>
+            `;
+
+            card.addEventListener("click", () => openAppDetails(product));
+            card.addEventListener("keydown", e => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openAppDetails(product);
+                }
+            });
+            return card;
+        }
+
+        function initContinuousMarquee(key, config) {
+            const track = document.getElementById(config.trackId);
+            const stage = track?.closest(".fe-marquee-stage");
+            const prevBtn = document.getElementById(config.prevId);
+            const nextBtn = document.getElementById(config.nextId);
+            const countEl = document.getElementById(config.countId);
+            if (!track || !stage) return;
+
+            if (feMarqueeControllers[key]?.rafId) {
+                cancelAnimationFrame(feMarqueeControllers[key].rafId);
+            }
+
+            const items = Array.isArray(config.items) ? config.items : [];
+            if (countEl) {
+                countEl.textContent = `${items.length} of ${config.totalCount} items`;
+            }
+
+            track.replaceChildren();
+            if (!items.length) {
+                track.innerHTML = `<div style="padding:18px;color:#8fa8bb;font-size:11px;">No items available yet.</div>`;
+                return;
+            }
+
+            // Repeat enough times to fill ultra-wide screens seamlessly while looping every card
+            const repeatTimes = items.length < 4 ? 4 : 2;
+            const expanded = [];
+            for (let r = 0; r < repeatTimes; r++) expanded.push(...items);
+
+            expanded.forEach(item => {
+                track.appendChild(buildMarqueeCard(item, config.isEntertainment));
+            });
+
+            const state = {
+                x: 0,
+                paused: false,
+                rafId: null,
+                lastTime: performance.now(),
+                initialized: false
+            };
+
+            const getLoopWidth = () => track.scrollWidth / repeatTimes;
+
+            function step(now) {
+                const dt = Math.min((now - state.lastTime) / 1000, 0.1);
+                state.lastTime = now;
+                const loopW = getLoopWidth();
+
+                if (loopW > 0) {
+                    if (!state.initialized) {
+                        state.x = config.direction === "ltr" ? -loopW : 0;
+                        state.initialized = true;
+                    }
+                    if (!state.paused && !document.hidden && !document.body.classList.contains("details-open")) {
+                        const delta = config.speed * dt;
+                        state.x += config.direction === "ltr" ? delta : -delta;
+
+                        if (config.direction === "ltr" && state.x >= 0) {
+                            state.x -= loopW;
+                        } else if (config.direction === "rtl" && state.x <= -loopW) {
+                            state.x += loopW;
+                        }
+                        track.style.transform = `translate3d(${state.x.toFixed(2)}px, 0, 0)`;
+                    }
+                }
+                state.rafId = requestAnimationFrame(step);
+            }
+
+            const nudge = (deltaPx) => {
+                const loopW = getLoopWidth();
+                if (loopW <= 0) return;
+                state.x += deltaPx;
+                while (state.x > 0) state.x -= loopW;
+                while (state.x <= -loopW) state.x += loopW;
+                track.style.transform = `translate3d(${state.x.toFixed(2)}px, 0, 0)`;
+            };
+
+            if (!stage.dataset.marqueeBound) {
+                stage.dataset.marqueeBound = "true";
+                stage.addEventListener("mouseenter", () => { if (feMarqueeControllers[key]) feMarqueeControllers[key].paused = true; });
+                stage.addEventListener("mouseleave", () => { if (feMarqueeControllers[key]) feMarqueeControllers[key].paused = false; });
+                prevBtn?.addEventListener("click", () => nudge(320));
+                nextBtn?.addEventListener("click", () => nudge(-320));
+            }
+
+            feMarqueeControllers[key] = state;
+            state.rafId = requestAnimationFrame(step);
+        }
+
+        function refreshDualMarquees() {
+            const storeAll = (Array.isArray(manualCatalogApps) ? manualCatalogApps : []).filter(item => !item.external);
+            const [storeFirst, storeSecond] = splitIntoTwoSeries(storeAll);
+
+            initContinuousMarquee("store1", {
+                trackId: "feStoreMarqueeTrack1",
+                prevId: "feStoreMarqueePrev1",
+                nextId: "feStoreMarqueeNext1",
+                countId: "feStoreMarqueeCount1",
+                items: storeFirst,
+                totalCount: storeAll.length,
+                direction: "ltr",
+                speed: 40,
+                isEntertainment: false
+            });
+
+            initContinuousMarquee("store2", {
+                trackId: "feStoreMarqueeTrack2",
+                prevId: "feStoreMarqueePrev2",
+                nextId: "feStoreMarqueeNext2",
+                countId: "feStoreMarqueeCount2",
+                items: storeSecond,
+                totalCount: storeAll.length,
+                direction: "rtl",
+                speed: 40,
+                isEntertainment: false
+            });
+
+            const entAll = Array.isArray(entertainmentItems) ? entertainmentItems : [];
+            const [entFirst, entSecond] = splitIntoTwoSeries(entAll);
+
+            initContinuousMarquee("ent1", {
+                trackId: "feEntMarqueeTrack1",
+                prevId: "feEntMarqueePrev1",
+                nextId: "feEntMarqueeNext1",
+                countId: "feEntMarqueeCount1",
+                items: entFirst,
+                totalCount: entAll.length,
+                direction: "ltr",
+                speed: 40,
+                isEntertainment: true
+            });
+
+            initContinuousMarquee("ent2", {
+                trackId: "feEntMarqueeTrack2",
+                prevId: "feEntMarqueePrev2",
+                nextId: "feEntMarqueeNext2",
+                countId: "feEntMarqueeCount2",
+                items: entSecond,
+                totalCount: entAll.length,
+                direction: "rtl",
+                speed: 40,
+                isEntertainment: true
+            });
+        }
+
+
 
 
                 function renderFeaturedHub() {
@@ -6778,6 +7366,7 @@ card.dataset.size = String(app.size || "");
         function renderCurrentCatalog() {
             if (entertainmentMode) return;
             renderFeaturedHub();
+            refreshDualMarquees();
             const grid = document.getElementById("gamesGrid");
             if (!grid) return;
             const input = document.getElementById("searchInput");
@@ -8016,6 +8605,7 @@ card.dataset.size = String(app.size || "");
                     sortOrder: Number(item.sortOrder) || 0, featured: Boolean(item.featured), recommended: Boolean(item.recommended)
                 })).sort((a, b) => (b.sortOrder - a.sortOrder) || (Number(b.featured) - Number(a.featured)) || (Number(b.recommended) - Number(a.recommended)) || String(a.title).localeCompare(String(b.title)));
                 renderEntertainmentCatalog();
+                refreshDualMarquees();
             }, error => {
                 console.error("FistEngine entertainment library load failed:", error);
                 entertainmentLoadError = error;
