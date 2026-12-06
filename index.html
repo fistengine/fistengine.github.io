@@ -3638,6 +3638,198 @@ html {
   }
 }
 
+/* FULL-BLEED EDGE-TO-EDGE TOP HERO SPOTLIGHT — FISTENGINE PRISM STYLE */
+.fe-top-hero-banner {
+  position: relative;
+  width: 100%;
+  min-height: 460px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #070b13;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 1px solid rgba(108, 231, 220, 0.24);
+  display: flex;
+  align-items: center;
+}
+.fe-top-hero-banner[hidden] {
+  display: none !important;
+}
+.fe-top-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transform-origin: center center;
+  will-change: transform;
+}
+.fe-top-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(7, 11, 19, 0.97) 0%, rgba(8, 14, 24, 0.85) 38%, rgba(8, 16, 28, 0.22) 76%, rgba(8, 16, 28, 0.1) 100%),
+    linear-gradient(0deg, #080c14 0%, transparent 36%);
+}
+.fe-top-hero-inner {
+  width: 100%;
+  max-width: 640px;
+  padding: 46px clamp(20px, 4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.fe-top-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 5px 11px;
+  background: rgba(108, 231, 220, 0.1);
+  border-left: 3px solid #6ce7dc;
+  color: #6ce7dc;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+.fe-hero-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a4d007;
+  box-shadow: 0 0 10px #a4d007;
+}
+.fe-top-hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.fe-top-hero-icon {
+  width: 62px;
+  height: 62px;
+  object-fit: cover;
+  flex: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0;
+  background: #0b111c;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+}
+.fe-top-hero-brand h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 900;
+  letter-spacing: -0.8px;
+  line-height: 1.06;
+}
+.fe-top-hero-desc {
+  margin: 0;
+  color: #c7d5e3;
+  font-size: 13px;
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.fe-top-hero-telemetry {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  background: rgba(11, 18, 30, 0.78);
+  border: 1px solid rgba(206, 225, 255, 0.16);
+  backdrop-filter: blur(14px);
+}
+.fe-tele-cell {
+  padding: 8px 14px;
+  border-right: 1px solid rgba(206, 225, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fe-tele-cell:last-child {
+  border-right: 0;
+}
+.fe-tele-cell span {
+  color: #7d93ab;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+.fe-tele-cell strong {
+  color: #f3f8ff;
+  font-size: 11px;
+  font-weight: 800;
+}
+.fe-top-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+.fe-top-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.fe-top-hero-btn:hover {
+  transform: translateY(-2px);
+}
+.fe-top-hero-btn.primary {
+  background: linear-gradient(105deg, #6ce7dc 0%, #a4d007 100%);
+  color: #071318;
+  border: 0;
+  box-shadow: 0 10px 28px rgba(108, 231, 220, 0.24);
+}
+.fe-top-hero-btn.primary:hover {
+  filter: brightness(1.08);
+}
+.fe-top-hero-btn.secondary {
+  background: rgba(14, 22, 36, 0.82);
+  color: #eaf5ff;
+  border: 1px solid rgba(108, 231, 220, 0.35);
+  backdrop-filter: blur(10px);
+}
+.fe-top-hero-btn.secondary:hover {
+  background: rgba(108, 231, 220, 0.14);
+  border-color: #6ce7dc;
+}
+@media (max-width: 700px) {
+  .fe-top-hero-banner {
+    min-height: 360px;
+  }
+  .fe-top-hero-inner {
+    padding: 28px 16px;
+    gap: 14px;
+  }
+  .fe-top-hero-actions {
+    width: 100%;
+  }
+  .fe-top-hero-btn {
+    flex: 1;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+}
+
+
 
 
 </style>
@@ -3786,6 +3978,41 @@ html {
     </div>
   </div>
 
+    <!-- FULL-BLEED EDGE-TO-EDGE TOP HERO SPOTLIGHT (STORE & ENTERTAINMENT) -->
+    <section class="fe-top-hero-banner" id="feTopHeroBanner" hidden aria-label="Top Spotlight">
+      <img class="fe-top-hero-bg" id="feTopHeroBg" src="logo.png" alt="">
+      <div class="fe-top-hero-shade" aria-hidden="true"></div>
+      <div class="fe-top-hero-inner">
+                <div class="fe-top-hero-kicker">
+          <span id="feTopHeroSub">FISTENGINE SPOTLIGHT</span>
+        </div>
+
+
+        <div class="fe-top-hero-brand">
+          <img class="fe-top-hero-icon" id="feTopHeroIcon" src="logo.png" alt="">
+          <h1 id="feTopHeroTitle">Product Title</h1>
+        </div>
+
+        <p class="fe-top-hero-desc" id="feTopHeroDesc"></p>
+
+        <div class="fe-top-hero-telemetry" id="feTopHeroMeta">
+          <div class="fe-tele-cell"><span>RELEASE</span><strong id="feTopHeroVer">V 1.0</strong></div>
+          <div class="fe-tele-cell"><span>PLATFORM</span><strong id="feTopHeroPlat">PC</strong></div>
+          <div class="fe-tele-cell"><span>PUBLISHER</span><strong id="feTopHeroDev">FistEngine</strong></div>
+          <div class="fe-tele-cell"><span>YEAR</span><strong id="feTopHeroYear">2026</strong></div>
+        </div>
+
+        <div class="fe-top-hero-actions">
+          <a class="fe-top-hero-btn primary" id="feTopHeroDownload" href="#" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-bolt"></i> <span>Get It Now</span>
+          </a>
+          <button type="button" class="fe-top-hero-btn secondary" id="feTopHeroDetails">
+            <i class="fa-solid fa-circle-info"></i> <span>Explore Details</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
 
 <div class="store-layout">
   <aside class="store-sidebar" id="storeSidebar" aria-label="Store navigation" aria-hidden="true">
@@ -3914,6 +4141,7 @@ html {
       <div class="fe-ent-card-grid" id="entertainmentGrid" aria-live="polite"></div>
     </section>
     <span id="appCount" class="fe-visually-hidden">0+</span>
+    
 
         <section class="ae-home-showcase" id="aeHomeShowcase" aria-label="Featured and recommended products">
       <div class="ae-showcase-heading">
@@ -4972,6 +5200,7 @@ document.getElementById("bannerSignUpBtn")?.addEventListener("click", () => open
                                         : (data.video || data.trailerUrl)
                                             ? [data.video || data.trailerUrl]
                                             : [],
+topHeroBanner: Boolean(data.topHeroBanner),
 
                             featured:
                                 Boolean(
@@ -7108,7 +7337,107 @@ card.dataset.size = String(app.size || "");
             });
         }
 
+        (function startTopHeroBreathingZoom() {
+            let phase = 0;
+            let last = performance.now();
+            function tick(now) {
+                const dt = Math.min((now - last) / 1000, 0.1);
+                last = now;
+                const banner = document.getElementById("feTopHeroBanner");
+                const bg = document.getElementById("feTopHeroBg");
+                if (banner && !banner.hidden && bg && !document.hidden) {
+                                        // Smooth sine wave: 1.00 -> 1.12 -> 1.00 over ~8 seconds
+                    phase += dt * ((Math.PI * 2) / 8);
+                    const scale = 1.06 - 0.06 * Math.cos(phase);
+                    const shiftX = Math.sin(phase * 0.5) * 8;
+                    bg.style.setProperty("transform", `scale(${scale.toFixed(4)}) translate3d(${shiftX.toFixed(2)}px, 0, 0)`, "important");
 
+                }
+                requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        })();
+
+
+                function renderTopHeroBanner() {
+            const banner = document.getElementById("feTopHeroBanner");
+            if (!banner) return;
+
+            let heroProduct = null;
+
+            if (entertainmentMode) {
+                const entHero = (Array.isArray(entertainmentItems) ? entertainmentItems : []).find(item => item.topHeroBanner === true);
+                if (entHero) heroProduct = entertainmentAsProduct(entHero);
+            } else {
+                const allApps = (Array.isArray(manualCatalogApps) ? manualCatalogApps : []).filter(item => !item.external);
+                heroProduct = allApps.find(item => item.topHeroBanner === true) || null;
+            }
+
+            if (!heroProduct) {
+                banner.hidden = true;
+                return;
+            }
+
+            const bgImg = document.getElementById("feTopHeroBg");
+            const iconImg = document.getElementById("feTopHeroIcon");
+            const titleEl = document.getElementById("feTopHeroTitle");
+            const subEl = document.getElementById("feTopHeroSub");
+            const verEl = document.getElementById("feTopHeroVer");
+            const platEl = document.getElementById("feTopHeroPlat");
+            const devEl = document.getElementById("feTopHeroDev");
+            const yearEl = document.getElementById("feTopHeroYear");
+            const descEl = document.getElementById("feTopHeroDesc");
+            const dlBtn = document.getElementById("feTopHeroDownload");
+            const detailsBtn = document.getElementById("feTopHeroDetails");
+
+            const bgSrc = heroProduct.isEntertainment
+                ? String(heroProduct.detailsBackground || heroProduct.icon || "logo.png")
+                : appShowcaseArtwork(heroProduct);
+
+            if (bgImg) {
+                bgImg.src = bgSrc;
+                bgImg.onerror = function () { this.onerror = null; this.src = "logo.png"; };
+            }
+            if (iconImg) {
+                iconImg.src = heroProduct.icon || bgSrc;
+                iconImg.onerror = function () { this.onerror = null; this.src = "logo.png"; };
+            }
+            if (titleEl) titleEl.textContent = heroProduct.name || "FistEngine Spotlight";
+            if (subEl) subEl.textContent = `${heroProduct.category || "SPOTLIGHT"} · FISTENGINE PICK`;
+            if (verEl) {
+                verEl.textContent = heroProduct.isEntertainment
+                    ? (heroProduct.size || heroProduct.rating || "HD")
+                    : (heroProduct.version ? `V ${heroProduct.version}` : "LATEST");
+            }
+            if (platEl) {
+                platEl.textContent = heroProduct.android || inferContentType(heroProduct);
+            }
+            if (devEl) devEl.textContent = heroProduct.developer || "FistEngine";
+            if (yearEl) {
+                if (heroProduct.isEntertainment && heroProduct.year) {
+                    yearEl.textContent = heroProduct.year;
+                } else {
+                    const ms = createdAtMillis(heroProduct);
+                    yearEl.textContent = ms ? String(new Date(ms).getFullYear()) : "2026";
+                }
+            }
+            if (descEl) {
+                descEl.textContent = heroProduct.description || "Discover full details, media previews, and download links on FistEngine.";
+            }
+            if (dlBtn) {
+                if (heroProduct.apk && heroProduct.apk !== "#") {
+                    dlBtn.href = heroProduct.apk;
+                    dlBtn.style.display = "inline-flex";
+                } else {
+                    dlBtn.style.display = "none";
+                }
+            }
+            if (detailsBtn) {
+                detailsBtn.onclick = () => openAppDetails(heroProduct);
+            }
+
+            banner.hidden = false;
+        }
 
 
 
@@ -7291,7 +7620,9 @@ card.dataset.size = String(app.size || "");
 
         function renderCurrentCatalog() {
             if (entertainmentMode) return;
+            renderTopHeroBanner();
             renderFeaturedHub();
+
             refreshDualMarquees();
             const grid = document.getElementById("gamesGrid");
             if (!grid) return;
@@ -8362,6 +8693,7 @@ card.dataset.size = String(app.size || "");
             const visible = categoryItems.filter(item => !query || feEntSearchText(item).includes(query));
             // The hero shelf is global: featured/recommended titles from every category remain visible.
             renderEntertainmentSpotlight(entertainmentItems);
+            renderTopHeroBanner();
             if (count) count.textContent = `${visible.length} ${visible.length === 1 ? "title" : "titles"}`;
             if (resultCount) resultCount.textContent = query ? `${visible.length} result${visible.length === 1 ? "" : "s"}` : `${categoryItems.length} title${categoryItems.length === 1 ? "" : "s"}`;
             grid.innerHTML = "";
@@ -8395,7 +8727,9 @@ card.dataset.size = String(app.size || "");
             activeEntertainmentCategory = category;
             document.body.classList.add("entertainment-mode");
             const setHidden = (id, hidden) => { const node = document.getElementById(id); if (node) node.hidden = hidden; };
+            renderTopHeroBanner();
             setHidden("aeHomeShowcase", true);
+
             setHidden("games", true);
             setHidden("storeDiscoveryPanel", true);
             setHidden("entertainmentHub", false);
@@ -8423,6 +8757,8 @@ card.dataset.size = String(app.size || "");
             document.body.classList.remove("entertainment-mode");
             const setHidden = (id, hidden) => { const node = document.getElementById(id); if (node) node.hidden = hidden; };
             setHidden("aeHomeShowcase", false);
+renderTopHeroBanner();
+
             setHidden("games", false);
             setHidden("storeDiscoveryPanel", false);
             setHidden("entertainmentHub", true);
@@ -8574,11 +8910,12 @@ card.dataset.size = String(app.size || "");
             }
         }
 
-        let resizeTimer = null;
+                let resizeTimer = null;
         window.addEventListener("resize", () => {
             syncMobileHeaderSearch();
             clearTimeout(resizeTimer);
             resizeTimer = setTimeout(() => {
+                renderTopHeroBanner();
                 if (entertainmentMode) renderEntertainmentSpotlight(entertainmentItems);
                 else renderFeaturedHub();
             }, 150);
