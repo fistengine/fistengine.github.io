@@ -8740,7 +8740,8 @@ card.dataset.size = String(app.size || "");
             document.querySelectorAll(".sidebar-link[data-catalog-view], .top-nav-link[data-catalog-view], .category[data-catalog-view]").forEach(link => { link.classList.remove("active", "selected"); });
             document.body.classList.remove("sidebar-open");
             renderEntertainmentCatalog();
-            window.requestAnimationFrame(() => document.getElementById("entertainmentHub")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
+           window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+
         }
 
         function exitEntertainmentMode() {
