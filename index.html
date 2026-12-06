@@ -3966,85 +3966,48 @@ html {
       </div>
     </section>
 
-        <!-- DUAL CONTINUOUS LIBRARY TICKERS (STORE & ENTERTAINMENT) -->
-        <!-- 4-ROW ALTERNATING CONTINUOUS LIBRARY STREAMS (2 STORE + 2 ENTERTAINMENT) -->
+       
+        <!-- DUAL CONTINUOUS LIBRARY STREAMS (1 STORE + 1 ENTERTAINMENT) -->
     <section class="fe-dual-marquee-section" id="feDualMarqueeSection" aria-label="Live Store and Entertainment Streams">
-      <!-- Row 1: Store Stream 1 (Left -> Right) -->
+      <!-- Row 1: All Store Items (Left -> Right) -->
       <div class="fe-marquee-block">
         <div class="fe-marquee-head">
-          <span class="fe-marquee-kicker"><i class="fa-solid fa-layer-group"></i> STORE STREAM · LINE 1</span>
-          <span class="fe-marquee-count" id="feStoreMarqueeCount1">Store Items</span>
+          <span class="fe-marquee-kicker"><i class="fa-solid fa-layer-group"></i> COMPLETE STORE STREAM</span>
+          <span class="fe-marquee-count" id="feStoreMarqueeCount">All Store Items</span>
         </div>
         <div class="fe-marquee-stage">
-          <button type="button" class="ae-stage-arrow prev fe-marquee-arrow" id="feStoreMarqueePrev1" aria-label="Scroll store line 1 left">
+          <button type="button" class="ae-stage-arrow prev fe-marquee-arrow" id="feStoreMarqueePrev" aria-label="Scroll store items left">
             <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M20 2 L4 20 L20 38 L23 34.5 L10.5 20 L23 5.5 Z"/></svg>
           </button>
-          <div class="fe-marquee-viewport" id="feStoreMarqueeViewport1">
-            <div class="fe-marquee-track" id="feStoreMarqueeTrack1"></div>
+          <div class="fe-marquee-viewport" id="feStoreMarqueeViewport">
+            <div class="fe-marquee-track" id="feStoreMarqueeTrack"></div>
           </div>
-          <button type="button" class="ae-stage-arrow next fe-marquee-arrow" id="feStoreMarqueeNext1" aria-label="Scroll store line 1 right">
+          <button type="button" class="ae-stage-arrow next fe-marquee-arrow" id="feStoreMarqueeNext" aria-label="Scroll store items right">
             <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M4 2 L20 20 L4 38 L1 34.5 L13.5 20 L1 5.5 Z"/></svg>
           </button>
         </div>
       </div>
 
-      <!-- Row 2: Store Stream 2 (Right -> Left) -->
+      <!-- Row 2: All Entertainment Items (Right -> Left) -->
       <div class="fe-marquee-block">
         <div class="fe-marquee-head">
-          <span class="fe-marquee-kicker"><i class="fa-solid fa-gamepad"></i> STORE STREAM · LINE 2</span>
-          <span class="fe-marquee-count" id="feStoreMarqueeCount2">Store Items</span>
+          <span class="fe-marquee-kicker ent"><i class="fa-solid fa-clapperboard"></i> ENTERTAINMENT STREAM</span>
+          <span class="fe-marquee-count" id="feEntMarqueeCount">All Entertainment Titles</span>
         </div>
         <div class="fe-marquee-stage">
-          <button type="button" class="ae-stage-arrow prev fe-marquee-arrow" id="feStoreMarqueePrev2" aria-label="Scroll store line 2 left">
+          <button type="button" class="ae-stage-arrow prev fe-marquee-arrow" id="feEntMarqueePrev" aria-label="Scroll entertainment items left">
             <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M20 2 L4 20 L20 38 L23 34.5 L10.5 20 L23 5.5 Z"/></svg>
           </button>
-          <div class="fe-marquee-viewport" id="feStoreMarqueeViewport2">
-            <div class="fe-marquee-track" id="feStoreMarqueeTrack2"></div>
+          <div class="fe-marquee-viewport" id="feEntMarqueeViewport">
+            <div class="fe-marquee-track" id="feEntMarqueeTrack"></div>
           </div>
-          <button type="button" class="ae-stage-arrow next fe-marquee-arrow" id="feStoreMarqueeNext2" aria-label="Scroll store line 2 right">
-            <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M4 2 L20 20 L4 38 L1 34.5 L13.5 20 L1 5.5 Z"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Row 3: Entertainment Stream 1 (Left -> Right) -->
-      <div class="fe-marquee-block">
-        <div class="fe-marquee-head">
-          <span class="fe-marquee-kicker ent"><i class="fa-solid fa-clapperboard"></i> ENTERTAINMENT STREAM · LINE 1</span>
-          <span class="fe-marquee-count" id="feEntMarqueeCount1">Entertainment Titles</span>
-        </div>
-        <div class="fe-marquee-stage">
-          <button type="button" class="ae-stage-arrow prev fe-marquee-arrow" id="feEntMarqueePrev1" aria-label="Scroll entertainment line 1 left">
-            <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M20 2 L4 20 L20 38 L23 34.5 L10.5 20 L23 5.5 Z"/></svg>
-          </button>
-          <div class="fe-marquee-viewport" id="feEntMarqueeViewport1">
-            <div class="fe-marquee-track" id="feEntMarqueeTrack1"></div>
-          </div>
-          <button type="button" class="ae-stage-arrow next fe-marquee-arrow" id="feEntMarqueeNext1" aria-label="Scroll entertainment line 1 right">
-            <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M4 2 L20 20 L4 38 L1 34.5 L13.5 20 L1 5.5 Z"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Row 4: Entertainment Stream 2 (Right -> Left) -->
-      <div class="fe-marquee-block">
-        <div class="fe-marquee-head">
-          <span class="fe-marquee-kicker ent"><i class="fa-solid fa-film"></i> ENTERTAINMENT STREAM · LINE 2</span>
-          <span class="fe-marquee-count" id="feEntMarqueeCount2">Entertainment Titles</span>
-        </div>
-        <div class="fe-marquee-stage">
-          <button type="button" class="ae-stage-arrow prev fe-marquee-arrow" id="feEntMarqueePrev2" aria-label="Scroll entertainment line 2 left">
-            <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M20 2 L4 20 L20 38 L23 34.5 L10.5 20 L23 5.5 Z"/></svg>
-          </button>
-          <div class="fe-marquee-viewport" id="feEntMarqueeViewport2">
-            <div class="fe-marquee-track" id="feEntMarqueeTrack2"></div>
-          </div>
-          <button type="button" class="ae-stage-arrow next fe-marquee-arrow" id="feEntMarqueeNext2" aria-label="Scroll entertainment line 2 right">
+          <button type="button" class="ae-stage-arrow next fe-marquee-arrow" id="feEntMarqueeNext" aria-label="Scroll entertainment items right">
             <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M4 2 L20 20 L4 38 L1 34.5 L13.5 20 L1 5.5 Z"/></svg>
           </button>
         </div>
       </div>
     </section>
+
 
 
 
@@ -6987,14 +6950,7 @@ card.dataset.size = String(app.size || "");
             return String(app?.detailsBackground || app?.screenshots?.[0] || app?.icon || "logo.png").trim() || "logo.png";
         }
           
-                        const feMarqueeControllers = { store1: null, store2: null, ent1: null, ent2: null };
-
-        function splitIntoTwoSeries(list) {
-            if (!Array.isArray(list) || !list.length) return [[], []];
-            if (list.length === 1) return [list, list];
-            const mid = Math.ceil(list.length / 2);
-            return [list.slice(0, mid), list.slice(mid)];
-        }
+                                const feMarqueeControllers = { store: null, ent: null };
 
         function buildMarqueeCard(item, isEntertainment = false) {
             const product = isEntertainment ? entertainmentAsProduct(item) : item;
@@ -7053,7 +7009,7 @@ card.dataset.size = String(app.size || "");
 
             const items = Array.isArray(config.items) ? config.items : [];
             if (countEl) {
-                countEl.textContent = `${items.length} of ${config.totalCount} items`;
+                countEl.textContent = `${items.length} ${items.length === 1 ? "item" : "items"}`;
             }
 
             track.replaceChildren();
@@ -7062,8 +7018,7 @@ card.dataset.size = String(app.size || "");
                 return;
             }
 
-            // Repeat enough times to fill ultra-wide screens seamlessly while looping every card
-            const repeatTimes = items.length < 4 ? 4 : 2;
+            const repeatTimes = items.length < 5 ? 4 : 2;
             const expanded = [];
             for (let r = 0; r < repeatTimes; r++) expanded.push(...items);
 
@@ -7129,59 +7084,30 @@ card.dataset.size = String(app.size || "");
 
         function refreshDualMarquees() {
             const storeAll = (Array.isArray(manualCatalogApps) ? manualCatalogApps : []).filter(item => !item.external);
-            const [storeFirst, storeSecond] = splitIntoTwoSeries(storeAll);
-
-            initContinuousMarquee("store1", {
-                trackId: "feStoreMarqueeTrack1",
-                prevId: "feStoreMarqueePrev1",
-                nextId: "feStoreMarqueeNext1",
-                countId: "feStoreMarqueeCount1",
-                items: storeFirst,
-                totalCount: storeAll.length,
+            initContinuousMarquee("store", {
+                trackId: "feStoreMarqueeTrack",
+                prevId: "feStoreMarqueePrev",
+                nextId: "feStoreMarqueeNext",
+                countId: "feStoreMarqueeCount",
+                items: storeAll,
                 direction: "ltr",
-                speed: 40,
-                isEntertainment: false
-            });
-
-            initContinuousMarquee("store2", {
-                trackId: "feStoreMarqueeTrack2",
-                prevId: "feStoreMarqueePrev2",
-                nextId: "feStoreMarqueeNext2",
-                countId: "feStoreMarqueeCount2",
-                items: storeSecond,
-                totalCount: storeAll.length,
-                direction: "rtl",
-                speed: 40,
+                speed: 42,
                 isEntertainment: false
             });
 
             const entAll = Array.isArray(entertainmentItems) ? entertainmentItems : [];
-            const [entFirst, entSecond] = splitIntoTwoSeries(entAll);
-
-            initContinuousMarquee("ent1", {
-                trackId: "feEntMarqueeTrack1",
-                prevId: "feEntMarqueePrev1",
-                nextId: "feEntMarqueeNext1",
-                countId: "feEntMarqueeCount1",
-                items: entFirst,
-                totalCount: entAll.length,
-                direction: "ltr",
-                speed: 40,
-                isEntertainment: true
-            });
-
-            initContinuousMarquee("ent2", {
-                trackId: "feEntMarqueeTrack2",
-                prevId: "feEntMarqueePrev2",
-                nextId: "feEntMarqueeNext2",
-                countId: "feEntMarqueeCount2",
-                items: entSecond,
-                totalCount: entAll.length,
+            initContinuousMarquee("ent", {
+                trackId: "feEntMarqueeTrack",
+                prevId: "feEntMarqueePrev",
+                nextId: "feEntMarqueeNext",
+                countId: "feEntMarqueeCount",
+                items: entAll,
                 direction: "rtl",
-                speed: 40,
+                speed: 42,
                 isEntertainment: true
             });
         }
+
 
 
 
