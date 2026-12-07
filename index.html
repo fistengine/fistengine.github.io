@@ -2033,22 +2033,173 @@ html {
 
 
 <style id="fistengine-card-density-and-delayed-hover-fix">
-/* Keep the wide desktop catalog compact: five cards per row like the original store. */
+/* 6 vertical portrait poster cards per row on desktop */
 @media (min-width:1251px) {
   .apps-grid,
-  .fe-ent-card-grid { grid-template-columns:repeat(5,minmax(0,1fr)) !important; }
+  .fe-ent-card-grid { grid-template-columns:repeat(6,minmax(0,1fr)) !important; gap:16px 14px !important; }
 }
 @media (min-width:1001px) and (max-width:1250px) {
   .apps-grid,
-  .fe-ent-card-grid { grid-template-columns:repeat(4,minmax(0,1fr)) !important; }
+  .fe-ent-card-grid { grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:14px 12px !important; }
 }
 @media (min-width:701px) and (max-width:1000px) {
   .apps-grid,
-  .fe-ent-card-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+  .fe-ent-card-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:14px 12px !important; }
 }
 @media (max-width:700px) {
   .apps-grid,
-  .fe-ent-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .fe-ent-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:12px 10px !important; }
+}
+
+/* Portrait Poster Card Styling for BOTH Store & Entertainment */
+.apps-grid .app-card,
+.fe-ent-card-grid .fe-ent-card {
+  position: relative !important;
+  aspect-ratio: 3 / 4.2 !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(208, 225, 255, 0.14) !important;
+  background: #0d1421 !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.38s ease !important;
+}
+
+.apps-grid .app-card:hover,
+.fe-ent-card-grid .fe-ent-card:hover {
+  transform: translateY(-5px) scale(1.025) !important;
+  border-color: rgba(108, 231, 220, 0.65) !important;
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.58), 0 0 18px rgba(108, 231, 220, 0.16) !important;
+  z-index: 25 !important;
+}
+
+/* Full-bleed vertical cover image */
+.apps-grid .app-cover-art,
+.fe-ent-card-grid .fe-ent-poster-wrap,
+.fe-ent-card-grid .fe-ent-poster {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  object-fit: cover !important;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease !important;
+}
+
+.apps-grid .app-card:hover .app-cover-art,
+.fe-ent-card-grid .fe-ent-card:hover .fe-ent-poster {
+  transform: scale(1.08) !important;
+  filter: brightness(0.92) saturate(1.1) !important;
+}
+
+/* Hide bulky overlapping square icons & extra tags so poster artwork shines */
+.apps-grid .app-icon,
+.apps-grid .verified,
+.apps-grid .app-source-badge,
+.apps-grid .app-developer,
+.fe-ent-card-grid .fe-ent-card-icon,
+.fe-ent-card-grid .fe-ent-card-badge,
+.fe-ent-card-grid .fe-ent-card-developer {
+  display: none !important;
+}
+
+/* Keep Wishlist Heart visible in top-left */
+.apps-grid .app-wishlist-toggle,
+.fe-ent-card-grid .fe-ent-wishlist-toggle,
+.fe-ent-card-grid .app-wishlist-toggle {
+  top: 9px !important;
+  left: 9px !important;
+  z-index: 30 !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 9px !important;
+  background: rgba(8, 12, 22, 0.72) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* Bottom gradient & basic info (Name + Rating/Size) stacked cleanly at bottom */
+.apps-grid .app-card::after,
+.fe-ent-card-grid .fe-ent-poster-shade {
+  content: "" !important;
+  position: absolute !important;
+  inset: 38% 0 0 0 !important;
+  background: linear-gradient(180deg, transparent 0%, rgba(6, 10, 18, 0.85) 55%, rgba(6, 10, 18, 0.98) 100%) !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+.fe-ent-card-grid .fe-ent-card-copy {
+  position: relative !important;
+  z-index: 4 !important;
+  flex: 0 0 auto !important;
+  padding: 0 11px 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+}
+
+.apps-grid .app-name,
+.fe-ent-card-grid .fe-ent-card-title {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: 4 !important;
+  padding: 0 11px !important;
+  margin: 0 0 5px !important;
+  min-height: 0 !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95) !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  transition: opacity 0.25s ease, transform 0.3s ease !important;
+}
+
+.fe-ent-card-grid .fe-ent-card-title {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.apps-grid .app-meta,
+.fe-ent-card-grid .fe-ent-card-meta {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: 4 !important;
+  padding: 0 11px 10px !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 4px 8px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: #9fb8ce !important;
+  transition: opacity 0.25s ease !important;
+}
+
+.fe-ent-card-grid .fe-ent-card-meta {
+  padding: 0 !important;
+}
+
+/* Fade base title/meta out when hover details slide up */
+.apps-grid .app-card:hover .app-name,
+.apps-grid .app-card:hover .app-meta,
+.fe-ent-card-grid .fe-ent-card:hover .fe-ent-card-title,
+.fe-ent-card-grid .fe-ent-card:hover .fe-ent-card-meta {
+  opacity: 0 !important;
+  transform: translateY(-6px) !important;
 }
 
 /* App cards: a short, constrained popover instead of a large extra panel in the card. */
@@ -2437,15 +2588,15 @@ html {
     transform-origin:center center;
     transition:transform .22s cubic-bezier(.2,.7,.2,1),border-color .22s ease,box-shadow .22s ease,background .22s ease !important;
   }
-  .app-card:hover,
+    .app-card:hover,
   .app-card:focus-visible,
   .fe-ent-card:hover,
   .fe-ent-card:focus-visible {
-    z-index:12 !important;
-    transform:translateY(-3px) scale(1.018) !important;
-    border-color:rgba(108,231,220,.48) !important;
-    box-shadow:0 18px 38px rgba(0,0,0,.34),0 0 0 1px rgba(108,231,220,.08) !important;
-    transition-delay:1s !important;
+    z-index: 25 !important;
+    transform: translateY(-5px) scale(1.025) !important;
+    border-color: rgba(108, 231, 220, 0.65) !important;
+    box-shadow: 0 20px 42px rgba(0, 0, 0, 0.58), 0 0 18px rgba(108, 231, 220, 0.16) !important;
+    transition-delay: 0s !important;
   }
   .app-card:not(:hover):not(:focus-visible),
   .fe-ent-card:not(:hover):not(:focus-visible) { transition-delay:0s !important; }
@@ -2475,10 +2626,46 @@ html {
   .app-card-hover-heading>img { width:42px !important; height:42px !important; }
   .app-card-hover-body { flex:1 1 auto !important; min-height:0 !important; overflow:hidden !important; padding:10px 11px 11px !important; }
   .app-card-description { -webkit-line-clamp:3 !important; font-size:8px !important; line-height:1.45 !important; }
+    .app-card-extra-info,
+  .fe-ent-card-hover-info,
+  #entertainmentHub .fe-ent-card-hover-info {
+    position: absolute !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    inset: auto 0 0 0 !important;
+    height: auto !important;
+    max-height: 75% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    background: linear-gradient(180deg, transparent 0%, rgba(6, 10, 18, 0.88) 26%, rgba(6, 10, 18, 0.98) 100%) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 26px 12px 12px !important;
+    transform: translateY(10px) !important;
+    transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s !important;
+  }
+  .app-card-hover-visual,
+  .fe-ent-hover-visual {
+    display: none !important;
+  }
+  .app-card-hover-body,
+  .fe-ent-hover-body {
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+  }
   .app-card:hover .app-card-extra-info,
-  .app-card:focus-visible .app-card-extra-info {
-    visibility:visible !important; opacity:1 !important; transform:scale(1) !important;
-    transition-delay:1s,1s,1s !important;
+  .app-card:focus-visible .app-card-extra-info,
+  .fe-ent-card:hover .fe-ent-card-hover-info,
+  .fe-ent-card:focus-visible .fe-ent-card-hover-info {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    transition-delay: 0s !important;
   }
   .app-card:focus-visible .app-card-extra-info { transition-delay:0s,0s,0s !important; }
 
@@ -5474,16 +5661,14 @@ topHeroBanner: Boolean(data.topHeroBanner),
                 );
 
 
+                        /* Show Size on the card next to rating */
+            const sizeBadge = document.createElement("div");
+            sizeBadge.className = "downloads";
+            sizeBadge.textContent = app.size ? String(app.size) : formatDownloads(app.downloads);
+
             /* Add meta */
-
-            meta.appendChild(
-                rating
-            );
-
-
-            meta.appendChild(
-                downloads
-            );
+            meta.appendChild(rating);
+            meta.appendChild(sizeBadge);
 
 
             /* =================================================
@@ -5560,17 +5745,10 @@ const hoverBackdrop = app.detailsBackground || (Array.isArray(app.screenshots) ?
 const hoverIcon = app.icon || hoverBackdrop || "logo.png";
 const hoverMeta = [app.developer, app.category || inferContentType(app), app.version ? `v${app.version}` : "", app.rating ? `★ ${app.rating}` : ""].filter(Boolean).slice(0, 3).map(value => escapeHTML(String(value))).join(" · ");
 cardInfo.innerHTML = `
-    <div class="app-card-hover-visual">
-      <img class="app-card-hover-backdrop" src="${escapeHTML(String(hoverBackdrop))}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${escapeHTML(String(hoverIcon))}'">
-      <span class="app-card-hover-shade"></span>
-      <div class="app-card-hover-heading">
-        <img src="${escapeHTML(String(hoverIcon))}" alt="" loading="lazy" onerror="this.onerror=null;this.src='logo.png'">
-        <span><strong>${escapeHTML(String(app.name || "FistEngine title"))}</strong><small>${hoverMeta || "Available on FistEngine"}</small></span>
-      </div>
-    </div>
     <div class="app-card-hover-body">
-      <div class="app-card-size"><i class="fa-solid fa-database"></i><span>Size</span><strong>${escapeHTML(String(size))}</strong></div>
-      <p class="app-card-description">${escapeHTML(String(description))}</p>
+      <strong style="color:#fff;font-size:13px;line-height:1.25;">${escapeHTML(String(app.name || "FistEngine title"))}</strong>
+      <small style="color:#6ce7dc;font-size:10px;font-weight:700;">${escapeHTML(String(app.developer || "FistEngine"))} · ${escapeHTML(String(size))}</small>
+      <p class="app-card-description" style="-webkit-line-clamp:4;margin-top:4px;color:#d6e2f0;">${escapeHTML(String(description))}</p>
     </div>
 `;
 card.appendChild(cardInfo);
@@ -8280,12 +8458,19 @@ card.dataset.size = String(app.size || "");
             hoverHead.append(hoverPoster, hoverHeadCopy);
             hoverVisual.appendChild(hoverHead);
             hoverInfo.appendChild(hoverVisual);
-            const hoverBody = document.createElement("div");
+                        const hoverBody = document.createElement("div");
             hoverBody.className = "fe-ent-hover-body";
+            const hoverSummary = [feEntCategoryName(item.category), item.year, item.quality].filter(Boolean).join(" · ");
+            hoverBody.innerHTML = `
+              <strong style="color:#fff;font-size:13px;line-height:1.25;">${escapeHTML(String(product.name))}</strong>
+              <small style="color:#6ce7dc;font-size:10px;font-weight:700;">${escapeHTML(hoverSummary || "Entertainment")}</small>
+            `;
             const hoverDescription = document.createElement("p");
             hoverDescription.className = "fe-ent-hover-description";
+            hoverDescription.style.cssText = "-webkit-line-clamp:4;margin-top:4px;color:#d6e2f0;";
             hoverDescription.textContent = String(item.description || item.synopsis || item.overview || "Open to view the full description, trailer, screenshots, and download options.");
             hoverBody.appendChild(hoverDescription);
+
             const hoverBadges = document.createElement("div");
             hoverBadges.className = "fe-ent-hover-badges";
             if (item.trailerUrl || (Array.isArray(item.videos) && item.videos.length)) {
