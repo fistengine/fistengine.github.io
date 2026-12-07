@@ -2792,120 +2792,6 @@ html {
   @media(max-width:380px){.fe-ent-global-grid{gap:9px 7px}.fe-ent-global-results-heading{flex-direction:column}.fe-ent-global-clear{align-self:flex-start}}
 </style>
 
-
-<style id="fistengine-welcome-video-style">
-  #fistengineWelcomeIntro {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    height: 100dvh;
-    z-index: 2147483647;
-    overflow: hidden;
-    background: #070b14;
-    display: grid;
-    place-items: center;
-    transition: opacity 0.65s ease, visibility 0.65s ease;
-  }
-  #fistengineWelcomeIntro.fe-intro-done {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-        .fe-intro-bg {
-    position: absolute;
-    inset: -25%;
-    background: url('./welcome.png') center/cover no-repeat;
-    filter: blur(2px) brightness(0.85) saturate(1.1);
-    animation: feBgOrbit 110s linear infinite !important;
-    will-change: transform;
-  }
-  .fe-intro-vignette {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at center, rgba(5, 8, 15, 0.15) 0%, rgba(5, 8, 15, 0.55) 100%);
-  }
-  .fe-intro-center {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 22px;
-  }
-  /* Dual counter-rotating rings hugging the logo */
-  .fe-loader-ring-wrap {
-    position: relative;
-    width: 118px;
-    height: 118px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #0b1322;
-    box-shadow: 0 0 45px rgba(0, 0, 0, 0.9), 0 0 28px rgba(102, 192, 244, 0.22);
-  }
-  .fe-loader-ring-track {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 2px solid rgba(102, 192, 244, 0.12);
-  }
-  /* Outer ring: fast clockwise */
-  .fe-loader-ring-cw {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 3px solid transparent;
-    border-top-color: #66c0f4;
-    border-right-color: #6ce7dc;
-    filter: drop-shadow(0 0 7px rgba(102, 192, 244, 0.9));
-    animation: feSpinCW 0.5s linear infinite !important;
-    will-change: transform;
-  }
-  /* Inner ring: fast counter-clockwise */
-  .fe-loader-ring-ccw {
-    position: absolute;
-    inset: 6px;
-    border-radius: 50%;
-    border: 2.5px solid transparent;
-    border-bottom-color: #a995ff;
-    border-left-color: #6ce7dc;
-    filter: drop-shadow(0 0 6px rgba(169, 149, 255, 0.85));
-    animation: feSpinCCW 0.65s linear infinite !important;
-    will-change: transform;
-  }
-  .fe-loader-logo {
-    width: 92px;
-    height: 92px;
-    border-radius: 50%;
-    object-fit: contain;
-    display: block;
-    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.6));
-  }
-  .fe-intro-status {
-    min-height: 20px;
-    color: #dbeafe;
-    font-family: Inter, system-ui, sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
-    transition: opacity 0.25s ease;
-  }
-  @keyframes feSpinCW {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-  @keyframes feSpinCCW {
-    from { transform: rotate(360deg); }
-    to { transform: rotate(0deg); }
-  }
-  @keyframes feBgOrbit {
-    from { transform: rotate(0deg) scale(1.15); }
-    to { transform: rotate(360deg) scale(1.15); }
-  }
-</style>
 <style id="sidebar-sharp-corners-override">
   .store-sidebar {
     border-radius: 0 !important;
@@ -4030,55 +3916,11 @@ html {
 }
 
 
-
-
 </style>
 
 </head>
 <body>
-<div id="fistengineWelcomeIntro" aria-label="FistENGINE welcome animation">
-  <div class="fe-intro-bg"></div>
-  <div class="fe-intro-vignette"></div>
-  <div class="fe-intro-center">
-        <div class="fe-loader-ring-wrap">
-      <div class="fe-loader-ring-track"></div>
-      <div class="fe-loader-ring-cw"></div>
-      <div class="fe-loader-ring-ccw"></div>
-      <img class="fe-loader-logo" src="loader.png" alt="FistEngine" onerror="this.onerror=null;this.src='loader.png';">
-    </div>
-    <div class="fe-intro-status" id="feIntroStatus">LOADING CORES...</div>
-  </div>
-</div>
-<script id="fistengineWelcomeVideoScript">
-(function () {
-  const intro = document.getElementById('fistengineWelcomeIntro');
-  const status = document.getElementById('feIntroStatus');
-  if (!intro || !status) return;
-
-  const steps = [
-    { text: 'LOADING CORES...', delay: 0 },
-    { text: 'VERIFYING LIBRARY...', delay: 1800 },
-    { text: 'OPENING FISTENGINE...', delay: 3600 }
-  ];
-
-  steps.forEach(function (step) {
-    setTimeout(function () {
-      status.style.opacity = '0';
-      setTimeout(function () {
-        status.textContent = step.text;
-        status.style.opacity = '1';
-      }, 200);
-    }, step.delay);
-  });
-
-  // Smoothly fade out after ~5.5 seconds
-  setTimeout(function () {
-    intro.classList.add('fe-intro-done');
-    setTimeout(function () { intro.remove(); }, 700);
-  }, 5400);
-})();
-</script>
-
+  
 <header class="header">
   <nav class="nav" aria-label="Main navigation">
     <button class="top-menu-btn" id="topMenuBtn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="storeSidebar">
