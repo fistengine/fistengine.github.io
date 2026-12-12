@@ -1,5 +1,6 @@
-import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
-import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+const fbBase = "https://www." + "gstatic.com" + "/firebasejs/12.18.0/";
+const { initializeApp, getApps } = await import(fbBase + "firebase-app.js");
+const { getFirestore, doc, onSnapshot } = await import(fbBase + "firebase-firestore.js");
 
 const firebaseConfig = {
 
