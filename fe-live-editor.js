@@ -1,13 +1,24 @@
-import { initializeApp, getApps } from "https://gstatic.com";
-import { getFirestore, doc, onSnapshot } from "https://gstatic.com";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyABU60kwZik2S1_8Dx7sfT6HfGBIr935Bw",
-  authDomain: "https://firebaseapp.com",
-  projectId: "apkcity-30fa1",
-  storageBucket: "apkcity-30fa1.firebasestorage.app",
-  messagingSenderId: "965202080311",
-  appId: "1:965202080311:web:6419bf702de3dcf024c5b2"
+
+            apiKey: "AIzaSyABU60kwZik2S1_8Dx7sfT6HfGBIr935Bw",
+
+            authDomain:
+                "apkcity-30fa1.firebaseapp.com",
+
+            projectId:
+                "apkcity-30fa1",
+
+            storageBucket:
+                "apkcity-30fa1.firebasestorage.app",
+
+            messagingSenderId:
+                "965202080311",
+
+            appId:
+                "1:965202080311:web:6419bf702de3dcf024c5b2"
 };
 
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
