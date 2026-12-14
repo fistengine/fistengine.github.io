@@ -195,6 +195,28 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
+
+    .store-description {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+}
+
+.store-description p {
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.store-description a {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.store-description a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
   </style>
 </head>
 <body>
@@ -247,7 +269,7 @@
 
           <section class="preview" aria-label="FistEngine preview video">
             <div class="preview-chrome">
-              <span class="preview-left"><span class="traffic-lights" aria-hidden="true"><i></i><i></i><i></i></span> FistEngine Desktop</span>
+              <span class="preview-left">FistEngine Desktop</span>
               <span class="preview-state">Preview</span>
             </div>
             <div class="video-wrap">
@@ -272,6 +294,11 @@
             <a class="text-download" href="https://archive.org/download/fist-engine-setup-13.2.3/FistEngine%20Setup%2013.2.3.exe">Download ↗</a>
           </div>
           <p class="install-note">Download the installer, then open it to install FistEngine on your PC.</p>
+        </section>
+
+        <section class="store-description">
+          <p>FistEngine brings games, apps, and entertainment together in one place, making it easy to discover your next favourite experience.</p>
+          <p>Explore the latest additions and discover more on the<a href="index.html">Store</a></p>
         </section>
 
         <section class="about-download" aria-label="FistEngine information">
