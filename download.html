@@ -66,8 +66,29 @@
     /* Restrained top navigation, inspired by the Node.js downloads site. */
     .site-header { height: 68px; background: var(--header); border-bottom: 1px solid #25323d; }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 28px; }
-    .brand { display: inline-flex; align-items: center; flex: 0 0 auto; }
-    .brand img { display: block; width: auto; height: 34px; max-width: 190px; object-fit: contain; object-position: left center; }
+    .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    text-decoration: none;
+    color: #f3f6f8;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.brand img {
+    display: block;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.brand span {
+    display: inline-block;
+}
     .nav-links { display: flex; align-items: center; gap: 30px; color: #c2ccd4; font-size: .9rem; }
     .nav-links a { transition: color .15s ease; }
     .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
@@ -75,8 +96,8 @@
     .menu-toggle { display: none; padding: 7px 11px; border: 1px solid var(--line); border-radius: 4px; color: var(--text); background: transparent; font: inherit; }
 
     main { min-height: calc(100vh - 68px); }
-    .download-page { padding: 48px 0 58px; }
-    .page-heading { margin: 0 0 30px; }
+    .download-page { padding: 12px 0 58px; }
+    
     h1 { margin: 0 0 8px; font-size: clamp(2rem, 3.8vw, 2.65rem); line-height: 1.15; letter-spacing: -.045em; font-weight: 760; }
     .page-heading p { margin: 0; max-width: 720px; color: var(--muted); font-size: 1.02rem; }
 
@@ -155,7 +176,7 @@
       .nav-links.is-open { display: flex; }
       .nav-links a { padding: 10px 0; }
       .download-page { padding: 35px 0 42px; }
-      .page-heading { margin-bottom: 23px; }
+      
       .main-grid { grid-template-columns: 1fr; }
       .download-details { padding: 27px 22px 29px; }
       .preview { border-left: 0; border-top: 1px solid var(--line); min-height: 0; }
@@ -179,8 +200,9 @@
 <body>
   <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="index.html" aria-label="FistEngine home">
-        <img src="logo.png" alt="FistEngine">
+            <a class="brand" href="index.html" aria-label="FistEngine home">
+        <img src="logo.png" alt="FistEngine Logo">
+        <span>FistEngine</span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <nav class="nav-links" id="nav-links" aria-label="Main navigation">
@@ -195,10 +217,6 @@
   <main>
     <section class="download-page" id="download">
       <div class="container">
-        <div class="page-heading">
-          <h1>Download FistEngine</h1>
-          <p>Get FistEngine Desktop for your Windows PC.</p>
-        </div>
 
         <div class="release-strip">
           <div class="release-meta">
