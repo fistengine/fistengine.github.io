@@ -4429,7 +4429,8 @@ html {
               <span class="ae-hero-video-count" id="detailsHeroVideoIndex">01 / 01</span>
             </div>
             <div class="ae-hero-video-frame">
-              <video id="detailsHeroVideo" muted autoplay loop playsinline preload="metadata" aria-label="Muted product video preview"></video>
+              <video id="detailsHeroVideo" controlsList="nodownload" disablePictureInPicture muted autoplay loop playsinline preload="metadata" aria-label="Muted product video preview"></video>
+
               <span class="ae-hero-video-watermark"><i class="fa-solid fa-sparkles"></i> LIVE PREVIEW</span>
             </div>
           </section>
@@ -4460,7 +4461,8 @@ html {
         <div class="ae-product-media-column">
           <div class="ae-media-label"><span>MEDIA &amp; GAMEPLAY</span><span id="detailsMediaCount">MEDIA PREVIEW</span></div>
           <div class="ae-video-stage" id="detailsVideoStage">
-            <video id="detailsVideo" class="ae-product-video" controls autoplay muted playsinline preload="metadata"></video>
+            <video id="detailsVideo" class="ae-product-video" controls controlsList="nodownload" disablePictureInPicture autoplay muted playsinline preload="metadata"></video>
+
             <div id="detailsMediaFallback" class="ae-media-fallback" hidden><img id="detailsMediaFallbackImage" alt=""><span><i class="fa-regular fa-images"></i> Product preview</span></div>
             <div id="detailsVideoEmpty" class="ae-video-empty" hidden><i class="fa-solid fa-clapperboard"></i><strong>Media coming soon</strong><span>Add YouTube, Vimeo or direct MP4/WebM preview links from the FistEngine admin panel.</span></div>
           </div>
@@ -6189,36 +6191,42 @@ card.dataset.size = String(app.size || "");
                         const parsed = new URL(rawUrl, window.location.href);
                         if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return;
                         if (app.apk && String(app.apk) === parsed.href) return;
-                        const link = document.createElement("a");
+                                                const link = document.createElement("button");
+                        link.type = "button";
                         link.className = "details-download-mirror";
-                        link.href = parsed.href;
-                        link.target = "_blank";
-                        link.rel = "noopener noreferrer";
+                        link.style.cursor = "pointer";
+                        link.addEventListener("click", () => window.open(parsed.href, "_blank", "noopener,noreferrer"));
                         const label = customLabel || `Mirror ${index + 1}`;
                         link.innerHTML = `<i class="fa-solid fa-arrow-up-right-from-square"></i> ${escapeHTML(label)}`;
                         mirrorWrap.appendChild(link);
+
                     } catch (_) { /* Ignore invalid external links. */ }
                 });
                 mirrorWrap.hidden = mirrorWrap.children.length === 0;
             }
 
-            if (
+                        if (
                 app.apk &&
                 app.apk !== "#"
             ) {
 
-                downloadButton.href = app.apk;
+                downloadButton.removeAttribute("href");
                 downloadButton.style.display = "inline-flex";
-                downloadButton.target = "_blank";
-                downloadButton.rel = "noopener noreferrer";
+                downloadButton.style.cursor = "pointer";
+                downloadButton.onclick = (e) => {
+                    e.preventDefault();
+                    window.open(app.apk, "_blank", "noopener,noreferrer");
+                };
                 downloadButton.innerHTML = `<i class="fa-solid fa-download"></i> ${escapeHTML(app.downloadLabel || "Download")}`;
 
             } else {
 
                 downloadButton.removeAttribute("href");
+                downloadButton.onclick = null;
                 downloadButton.style.display = "none";
 
             }
+
 
             modal.scrollTop = 0;
             const productPage = modal.querySelector(".ae-product-page");
@@ -7452,14 +7460,21 @@ card.dataset.size = String(app.size || "");
             if (descEl) {
                 descEl.textContent = heroProduct.description || "Discover full details, media previews, and download links on FistEngine.";
             }
-            if (dlBtn) {
+                        if (dlBtn) {
                 if (heroProduct.apk && heroProduct.apk !== "#") {
-                    dlBtn.href = heroProduct.apk;
+                    dlBtn.removeAttribute("href");
                     dlBtn.style.display = "inline-flex";
+                    dlBtn.style.cursor = "pointer";
+                    dlBtn.onclick = (e) => {
+                        e.preventDefault();
+                        window.open(heroProduct.apk, "_blank", "noopener,noreferrer");
+                    };
                 } else {
+                    dlBtn.onclick = null;
                     dlBtn.style.display = "none";
                 }
             }
+
             if (detailsBtn) {
                 detailsBtn.onclick = () => openAppDetails(heroProduct);
             }
@@ -9186,6 +9201,24 @@ renderTopHeroBanner();
     });
   })();
 </script>
+  <style>
+  img, video, a, button, .app-card, .fe-ent-card, .fe-marquee-card {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+</style>
+<script>
+  document.addEventListener("contextmenu", function (e) {
+    if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") {
+      e.preventDefault();
+    }
+  });
+  document.addEventListener("dragstart", function (e) {
+    e.preventDefault();
+  });
+</script>
+
 <script type="module" src="fe-live-editor.js"></script>
 </body>
 </html>
