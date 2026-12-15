@@ -6025,10 +6025,21 @@ card.dataset.size = String(app.size || "");
                     }
                 } else {
                     if (embedFrame) { embedFrame.hidden = true; embedFrame.src = "about:blank"; }
-                    video.hidden = false;
-                    video.src = selectedVideo.url;
-                    video.load();
-                    const playAttempt = video.play();
+                                        video.hidden = false;
+                    fetch(selectedVideo.url)
+                        .then(res => res.blob())
+                        .then(blob => {
+                            const blobUrl = URL.createObjectURL(blob);
+                            video.src = blobUrl;
+                            video.load();
+                            const playAttempt = video.play();
+                            if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(() => {});
+                        })
+                        .catch(() => {
+                            video.src = selectedVideo.url;
+                            video.load();
+                        });
+
                     if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(() => {});
                     // The upper-right looping preview is only used for direct media files.
                     if (heroVideo && heroVideoCard) {
@@ -9209,15 +9220,50 @@ renderTopHeroBanner();
   }
 </style>
 <script>
+  // 1. Block Right-Click (except inside text inputs)
   document.addEventListener("contextmenu", function (e) {
     if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") {
       e.preventDefault();
     }
   });
+
+  // 2. Block Dragging
   document.addEventListener("dragstart", function (e) {
     e.preventDefault();
   });
+
+  // 3. Block DevTools, View Source, and Save Page Keyboard Shortcuts
+  document.addEventListener("keydown", function (e) {
+    const key = e.key.toLowerCase();
+    const ctrlOrCmd = e.ctrlKey || e.metaKey;
+
+    if (
+      e.key === "F12" ||
+      (ctrlOrCmd && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+      (ctrlOrCmd && ["u", "s"].includes(key))
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+  });
+
+  // 4. Basic DevTools Window Size & Debugger Deterrent
+  (function () {
+    const threshold = 170;
+    setInterval(function () {
+      const widthDiff = window.outerWidth - window.innerWidth > threshold;
+      const heightDiff = window.outerHeight - window.innerHeight > threshold;
+      if (widthDiff || heightDiff) {
+        document.body.innerHTML =
+          '<div style="display:grid;place-items:center;height:100vh;background:#080c14;color:#6ce7dc;font-family:sans-serif;text-align:center;padding:20px;">' +
+          '<div><h2 style="margin:0 0 8px;">Inspection Disabled</h2>' +
+          '<p style="color:#8f98a0;margin:0;">Please close Developer Tools and refresh the page to continue browsing FistEngine.</p></div></div>';
+      }
+    }, 1000);
+  })();
 </script>
+
 
 <script type="module" src="fe-live-editor.js"></script>
 </body>
