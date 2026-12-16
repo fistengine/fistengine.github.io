@@ -72,11 +72,12 @@
     .kicker::before { content: ""; width: 22px; height: 2px; background: currentColor; box-shadow: 0 0 12px currentColor; }
     h1, h2, h3 { text-wrap: balance; }
 
-    /* Full-width, cinematic hero rather than a centered card. */
-    .hero-stage { position: relative; isolation: isolate; min-height: min(770px, calc(100svh - 50px)); overflow: hidden; display: flex; align-items: center; background: radial-gradient(ellipse at 78% 40%, rgba(32,108,153,.22), transparent 36%), radial-gradient(ellipse at 9% 10%, rgba(65,87,175,.16), transparent 31%), linear-gradient(180deg, #0c1c2a 0%, #09131e 74%, var(--bg) 100%); }
+        /* Full-width, cinematic hero without excess top gap */
+    .hero-stage { position: relative; isolation: isolate; min-height: auto; overflow: hidden; display: flex; align-items: flex-start; background: radial-gradient(ellipse at 78% 40%, rgba(32,108,153,.22), transparent 36%), radial-gradient(ellipse at 9% 10%, rgba(65,87,175,.16), transparent 31%), linear-gradient(180deg, #0c1c2a 0%, #09131e 74%, var(--bg) 100%); }
     .hero-stage::before { content: ""; position: absolute; z-index: -1; inset: 0; opacity: .2; pointer-events: none; background-image: linear-gradient(rgba(120,177,211,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(120,177,211,.07) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(90deg, transparent, black 55%, black); }
-    .hero-stage::after { content: "FISTENGINE / DISCOVERY SYSTEM"; position: absolute; top: 32px; right: 3vw; color: rgba(178,214,235,.24); font-size: 8px; font-weight: 800; letter-spacing: 2.4px; writing-mode: vertical-rl; }
-    .hero-inner { position: relative; display: grid; grid-template-columns: minmax(330px,.82fr) minmax(0,1.18fr); align-items: center; gap: clamp(34px, 5.3vw, 92px); padding-block: clamp(44px, 6.8vw, 100px) 86px; }
+    .hero-stage::after { content: "FISTENGINE / DISCOVERY SYSTEM"; position: absolute; top: 18px; right: 3vw; color: rgba(178,214,235,.24); font-size: 8px; font-weight: 800; letter-spacing: 2.4px; writing-mode: vertical-rl; }
+    .hero-inner { position: relative; display: grid; grid-template-columns: minmax(330px,.82fr) minmax(0,1.18fr); align-items: center; gap: clamp(34px, 5.3vw, 92px); padding-block: 26px 76px; }
+
     .hero-copy { position: relative; z-index: 3; padding-block: 14px; }
     .hero-copy h1 { max-width: 710px; margin-top: 22px; color: #f5f8fc; font-size: clamp(48px, 6.3vw, 94px); line-height: .97; font-weight: 900; letter-spacing: -.075em; }
     .hero-copy h1 span { display: block; color: transparent; background: linear-gradient(100deg, #8edcff 0%, #66c0f4 38%, #b4b3ff 88%); -webkit-background-clip: text; background-clip: text; }
@@ -362,26 +363,109 @@ html {
 ::-webkit-scrollbar-corner {
   background: #080c14;
 }
+/* Unified Index Navbar & Footer */
+body { padding-top: 52px; }
+.header {
+  position: fixed; inset: 0 0 auto; z-index: 1000; height: 52px;
+  background: #0d1620; border-bottom: 1px solid rgba(102,192,244,.16);
+  box-shadow: 0 4px 18px rgba(0,0,0,.35);
+}
+.nav {
+  width: 100%; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px;
+}
+.menu-btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px;
+  background: #13202e; border: 1px solid #25384b; border-radius: 3px;
+  color: #dce8f2; font-size: 11px; font-weight: 800; letter-spacing: .6px; cursor: pointer;
+}
+.menu-btn:hover { border-color: #66c0f4; color: #fff; }
+.stacked-brand {
+  display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto; margin-right: 6px;
+}
+.stacked-brand img { width: 32px; height: 32px; object-fit: contain; }
+.stacked-word { display: flex; flex-direction: column; line-height: 1; }
+.stacked-word small { font-size: 8px; font-weight: 800; letter-spacing: 2.2px; color: #c7d5e0; }
+.stacked-word strong { font-size: 15px; font-weight: 900; letter-spacing: .4px; color: #66e3ea; }
+.idx-links { display: flex; align-items: center; gap: 6px; }
+.idx-link {
+  padding: 7px 11px; border-radius: 3px; color: #b8c6d4;
+  font-size: 11px; font-weight: 800; letter-spacing: .5px; transition: .15s;
+}
+.idx-link:hover { color: #fff; background: rgba(255,255,255,.05); }
+.idx-link.active { background: #1d2c3d; color: #fff; }
+.idx-link.ent { color: #a4d007; }
+.idx-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.install-fe-btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px;
+  background: #233329; border: 1px solid #8eb897; border-radius: 3px;
+  color: #eef8f0; font-size: 11px; font-weight: 700; transition: .15s;
+}
+.install-fe-btn:hover { background: #2e4436; }
+.wish-link {
+  display: inline-flex; align-items: center; gap: 6px; color: #66c0f4;
+  font-size: 11px; font-weight: 700; padding-right: 12px; border-right: 1px solid #263646;
+}
+.wish-link span { color: #dce8f2; }
+.upload-txt-link { color: #66c0f4; font-size: 11px; font-weight: 800; letter-spacing: .5px; }
+.upload-txt-link:hover { color: #9be0ff; }
+.nav-avatar {
+  width: 30px; height: 30px; border-radius: 50%; overflow: hidden;
+  border: 1.5px solid #49657d; flex: 0 0 auto;
+}
+.nav-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1020px) { .idx-links, .wish-link, .install-fe-btn { display: none; } }
+
+/* Unified 5-Column Index Footer */
+.fe-footer {
+  margin-top: auto; background: #0a1118; border-top: 1px solid #1b2836;
+  color: #8b9bb0; font-size: 12px;
+}
+.fe-footer-inner {
+  width: min(1480px, calc(100% - 48px)); margin: 0 auto; padding: 42px 0 46px;
+  display: grid; grid-template-columns: 1.8fr repeat(4, 1fr); gap: 36px;
+}
+.fe-foot-brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.fe-foot-brand-row img { width: 26px; height: 26px; object-fit: contain; }
+.fe-foot-title { font-size: 14px; font-weight: 900; letter-spacing: .5px; color: #fff; }
+.fe-foot-title span { color: #66c0f4; }
+.fe-foot-pill {
+  padding: 4px 10px; background: #141f2b; border: 1px solid #273749;
+  border-radius: 3px; color: #dce8f2; font-size: 10px; font-weight: 800; letter-spacing: .8px;
+}
+.fe-foot-copy { max-width: 340px; line-height: 1.65; color: #7e90a4; font-size: 11.5px; }
+.fe-foot-socials { display: flex; align-items: center; gap: 16px; margin-top: 18px; font-size: 16px; color: #9fb1c4; }
+.fe-foot-socials a:hover { color: #66c0f4; }
+.fe-foot-col h4 { color: #eef5fc; font-size: 11px; font-weight: 800; letter-spacing: .9px; margin-bottom: 14px; }
+.fe-foot-col a { display: block; width: fit-content; margin: 9px 0; color: #8c9eb2; font-size: 12px; transition: .15s; }
+.fe-foot-col a:hover { color: #66c0f4; }
+@media (max-width: 900px) { .fe-footer-inner { grid-template-columns: repeat(2, 1fr); } .fe-foot-brand { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .fe-footer-inner { grid-template-columns: 1fr; } }
+
 
   </style>
 </head>
 <body>
-  <header class="header" id="siteHeader">
+    <header class="header" id="siteHeader">
     <nav class="nav" aria-label="Main navigation">
-      <a href="index.html" class="logo" aria-label="FistENGINE home"><span class="logo-icon"><img src="favicon.png" alt=""></span><span class="logo-word">Fist<span>ENGINE</span></span></a>
-      <div class="top-store-nav" aria-label="Quick links">
-        <a class="top-nav-link" href="index.html">HOME</a>
-        <a class="top-nav-link" href="contact.html">CONTACT</a>
-        <a class="top-nav-link active" href="about-us.html" aria-current="page">ABOUT</a>
-        <a class="top-nav-link" href="index.html#games">LATEST RELEASES</a>
+      
+      <a href="index.html" class="stacked-brand" aria-label="FistENGINE home">
+        <img src="favicon.png" alt="FistENGINE">
+        <span class="stacked-word"><small>FIST</small><strong>ENGINE</strong></span>
+      </a>
+      <div class="idx-links">
+        <a class="idx-link" href="index.html">STORE</a>
+      
+        <a class="idx-link" href="contact.html">CONTACT</a>
+        <a class="idx-link" href="terms.html">TERMS</a>
       </div>
-      <div class="search-wrapper" id="searchWrapper">
-        <label class="nav-search" id="navSearch" for="siteSearch" role="search" aria-label="Search the FistENGINE store" tabindex="0"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="siteSearch" type="search" autocomplete="off" placeholder="Search the store..."></label>
+      <div class="idx-right">
+        <a class="install-fe-btn" href="/en/download/"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Install FistEngine</span></a>
+        
       </div>
-      <a href="User-Console.html" class="archive-upload-btn" aria-label="Upload a new app or game"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i><span>UPLOAD</span></a>
     </nav>
   </header>
-  <button class="mobile-menu" id="mobileMenuButton" type="button" aria-label="Open navigation menu" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+
   <div class="mobile-drawer-shade" id="mobileDrawerShade" aria-hidden="true"></div>
   <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
     <a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> HOME / STORE</a>
@@ -544,19 +628,48 @@ html {
     </section>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="footer-logo" aria-label="FistENGINE home"><span class="footer-logo-icon"><img src="favicon.png" alt=""></span><span class="footer-logo-word">Fist<span>ENGINE</span></span></a>
-          <p>FistENGINE is a modern marketplace for discovering Android apps, PC software, games and useful tools.</p>
+    <footer class="fe-footer">
+    <div class="fe-footer-inner">
+      <div class="fe-foot-brand">
+        <div class="fe-foot-brand-row">
+          <img src="favicon.png" alt="FistENGINE">
+          <span class="fe-foot-title">FIST<span>ENGINE</span></span>
+          <span class="fe-foot-pill">FISTENGINE</span>
         </div>
-        <div class="footer-column"><h4>FistENGINE</h4><a href="about-us.html" aria-current="page">About us</a><a href="privacy-policy.html">Privacy policy</a><a href="terms.html">Terms</a><a href="contact.html">Contact Us</a></div>
-        <div class="footer-column"><h4>FOLLOW</h4><a href="https://x.com/appexiodev" target="_blank" rel="noopener noreferrer">X / Twitter</a><a href="https://www.instagram.com/appexiodev" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+        <p class="fe-foot-copy">© 2026 FistEngine. All rights reserved. All trademarks and software listings belong to their respective publishers and owners.</p>
+        <div class="fe-foot-socials">
+          <a href="https://instagram.com/fistengine" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://x.com/fistenginepak" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="contact.html" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+        </div>
       </div>
-      <div class="copyright"><span>© 2026 FistENGINE. All rights reserved.</span><span>Android • PC • Games</span></div>
+      <div class="fe-foot-col">
+        <h4>FISTENGINE</h4>
+        
+        <a href="index.html">All Products</a>
+        
+        <a href="User-Console.html">Creator Upload</a>
+      </div>
+      <div class="fe-foot-col">
+        <h4>ECOSYSTEM</h4>
+        <a href="/en/download/">FistEngine Client</a>
+        <a href="ledgerOS-fistengine.html">LedgerOS</a>
+      </div>
+      <div class="fe-foot-col">
+        <h4>LEGAL</h4>
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy-policy.html#privacy-cookies">Cookies</a>
+        
+      </div>
+      <div class="fe-foot-col">
+        <h4>MORE</h4>
+        <a href="/en/download/">Get FistEngine</a>
+        <a href="contact.html">Get Support</a>
+      </div>
     </div>
   </footer>
+
 
   <script>
     (() => {
