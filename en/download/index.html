@@ -36,29 +36,31 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
   <style>
-    :root {
+        :root {
       color-scheme: dark;
-      --bg: #101820;
-      --header: #0b1219;
-      --panel: #151f29;
-      --panel-soft: #192530;
-      --line: #2a3946;
+      --bg: #1b2838;
+      --header: #171d25;
+      --panel: #16202d;
+      --panel-soft: #1e2c3d;
+      --line: #2a475e;
       --text: #f3f6f8;
-      --muted: #aab6c0;
-      --quiet: #82919e;
-      --accent: #66b5ff;
-      --accent-hover: #8bc8ff;
-      --green: #8bd9ad;
+      --muted: #b8c6d4;
+      --quiet: #8f98a0;
+      --accent: #66c0f4;
+      --accent-hover: #8fd3fa;
+      --green: #a4d007;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--bg);
+      background: radial-gradient(circle at top center, #2a475e 0%, #1b2838 45%, #121a24 100%);
+      background-attachment: fixed;
       color: var(--text);
       font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
+
     a { color: inherit; text-decoration: none; }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 4px; }
     .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
@@ -119,8 +121,10 @@
     .platform-label { display: inline-flex; align-items: center; gap: 8px; color: #d5dfe6; font-size: .88rem; white-space: nowrap; }
     .platform-label svg { width: 18px; height: 18px; color: var(--accent); }
 
-    .main-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); border: 1px solid var(--line); border-top: 0; background: #111a22; }
-    .download-details { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(25px, 4vw, 45px); min-width: 0; }
+            .main-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); border: 1px solid var(--line); border-top: 0; background: linear-gradient(135deg, rgba(22, 32, 45, 0.96) 0%, rgba(15, 22, 31, 0.98) 100%); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
+    .download-details { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 24px clamp(25px, 4vw, 40px) 32px; min-width: 0; }
+
+
     .eyebrow { margin: 0 0 11px; color: var(--accent); font-size: .73rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
     h2 { margin: 0 0 11px; font-size: clamp(1.55rem, 2.5vw, 2.05rem); line-height: 1.18; letter-spacing: -.035em; }
     .description { max-width: 420px; margin: 0 0 22px; color: var(--muted); font-size: .96rem; }
@@ -218,11 +222,104 @@
     text-decoration: underline;
 }
 
+    /* Clean Steam-style top link */
+  .move-to-fe {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #b8c6d4;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 6px 2px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .move-to-fe:hover {
+    color: #66c0f4;
+    border-bottom-color: #66c0f4;
+  }
+  .move-to-fe i {
+    font-size: 0.8rem;
+    transition: transform 0.2s ease;
+  }
+  .move-to-fe:hover i {
+    transform: translateX(3px);
+  }
+
+    /* Note box placed inside download-details above WINDOWS · DESKTOP */
+  .release-note {
+    width: 100%;
+    margin: 0 0 22px;
+    padding: 11px 14px;
+    border-left: 3px solid var(--accent);
+    background: rgba(102, 192, 244, 0.08);
+    border-radius: 0 4px 4px 0;
+    color: var(--muted);
+    font-size: 0.83rem;
+    line-height: 1.5;
+  }
+
+  .release-note strong {
+    color: #fff;
+    font-weight: 800;
+  }
+  .release-note a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  .release-note a:hover {
+    color: var(--accent-hover);
+  }
+  @media (max-width: 960px) {
+    .release-strip { flex-wrap: wrap; }
+    .release-note { order: 3; flex: 1 1 100%; max-width: 100%; margin: 4px 0 0; }
+  }
+
+    /* Steam-style inline "FistEngine is available on:" with clean borderless icon */
+  .available-on-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .available-on-text {
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .platform-icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .platform-icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #c7d5e0;
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+  .platform-icon-link:hover {
+    background: transparent;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+  .platform-icon-link svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+  }
+
   .intro-strip {
     padding: 15px 0;
-    background: var(--bg);
+    background: rgba(23, 29, 37, 0.7);
     border-bottom: 1px solid var(--line);
 }
+
 
 .intro-strip p {
     margin: 2px 0;
@@ -250,14 +347,13 @@
         <img src="https://fistengine.github.io/logo.png" alt="FistEngine Logo">
         <span>FistEngine</span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
-        <a href="https://fistengine.github.io/index.html">STORE</a>
-        <a href="https://fistengine.github.io/about-us.html">About</a>
-        <a href="#download" aria-current="page" onclick="event.preventDefault(); window.open('https://archive.org/download/fist-engine-setup-13.2.3/FistEngine%20Setup%2013.2.3.exe', '_blank', 'noopener,noreferrer');">Download</a>
-
-        <a href="https://fistengine.github.io/contact.html">Contact</a>
+            <nav aria-label="Main navigation">
+        <a class="move-to-fe" href="https://fistengine.github.io">
+          <span>Move to FistEngine</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
       </nav>
+
     </div>
   </header>
 
@@ -272,27 +368,38 @@
     <section class="download-page" id="download">
       <div class="container">
 
-        <div class="release-strip">
+                        <div class="release-strip">
           <div class="release-meta">
             <strong>Get FistEngine Desktop</strong>
             <span class="version">v13.2.3</span>
             <span class="badge">Latest release</span>
           </div>
           <div class="platform-label" aria-label="Platform: Windows PC">
+
+
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.3 10.8 4v7.4H3V5.3Zm9.2-1.6L21 2.5v8.9h-8.8V3.7ZM3 12.9h7.8v7.4L3 19v-6.1Zm9.2 0H21v8.6l-8.8-1.2v-7.4Z"/></svg>
             <span>Windows PC</span>
           </div>
         </div>
 
-        <div class="main-grid">
+                <div class="main-grid">
           <section class="download-details" aria-labelledby="download-title">
+            <div class="release-note">
+              <strong>NOTE:</strong> Our PC application of FistEngine is much more lightweight and system-responsive than the website, as the website involves more security DRMs. If you want smooth and responsive use of FistEngine as a PC application click <a href="https://archive.org/download/fist-engine-setup-13.2.3/FistEngine%20Setup%2013.2.3.exe">here</a>.
+            </div>
             <p class="eyebrow">Windows · Desktop</p>
+
             <h2 id="download-title">Get FistEngine for Windows</h2>
             <p class="description">Install FistEngine Desktop and launch it from your PC.</p>
-            <a class="primary-download" href="https://archive.org/download/fist-engine-setup-13.2.3/FistEngine%20Setup%2013.2.3.exe" aria-label="Download FistEngine Setup for Windows">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16.5v2A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Download Setup (.exe)
-            </a>
+                        <div class="available-on-box">
+              <span class="available-on-text">FistEngine is available on:</span>
+              <div class="platform-icons">
+                <a class="platform-icon-link" href="https://archive.org/download/fist-engine-setup-13.2.3/FistEngine%20Setup%2013.2.3.exe" title="Download FistEngine for Windows" aria-label="Download FistEngine for Windows">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.3 10.8 4v7.4H3V5.3Zm9.2-1.6L21 2.5v8.9h-8.8V3.7ZM3 12.9h7.8v7.4L3 19v-6.1Zm9.2 0H21v8.6l-8.8-1.2v-7.4Z"/></svg>
+                </a>
+              </div>
+            </div>
+
             <div class="file-meta" aria-label="Installer details">
               <span>Version <strong>13.2.3</strong></span>
               <span>File size <strong>119.1 MB</strong></span>
@@ -341,14 +448,7 @@
     </section>
   </main>
 
-  <script>
-    const menuButton = document.querySelector('.menu-toggle');
-    const navLinks = document.querySelector('#nav-links');
-    menuButton?.addEventListener('click', () => {
-      const expanded = navLinks.classList.toggle('is-open');
-      menuButton.setAttribute('aria-expanded', String(expanded));
-    });
-  </script>
+  
   <script src="https://fistengine.github.io/fe-protect.js"></script>
 </body>
 </html>
