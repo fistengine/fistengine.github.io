@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fistengine - Download</title>
+<title>Download | FistEngine</title>
 <link rel="canonical" href="https://fistengine.github.io/en/download">
 <link rel="icon" type="image/png" sizes="42x42" href="https://fistengine.github.io/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://fistengine.github.io/favicon.png">
@@ -304,7 +304,7 @@
     .release-note { order: 3; flex: 1 1 100%; max-width: 100%; margin: 4px 0 0; }
   }
 
-    /* Steam-style inline "FistEngine is available on:" with clean borderless icon */
+      /* Steam-style inline "FistEngine is available on:" + animated arrow + blue Windows icon */
   .available-on-box {
     display: flex;
     align-items: center;
@@ -316,10 +316,26 @@
     font-size: 0.95rem;
     font-weight: 500;
   }
+  .pointing-arrow {
+    display: inline-flex;
+    align-items: center;
+    color: var(--accent);
+    animation: nudgeRight 1.2s ease-in-out infinite;
+  }
+  .pointing-arrow svg {
+    width: 28px;
+    height: 16px;
+    display: block;
+  }
+  @keyframes nudgeRight {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(6px); }
+  }
   .platform-icons {
     display: inline-flex;
     align-items: center;
     gap: 12px;
+    margin-left: 4px;
   }
   .platform-icon-link {
     display: inline-flex;
@@ -328,19 +344,21 @@
     padding: 0;
     background: transparent;
     border: none;
-    color: #c7d5e0;
-    transition: color 0.15s ease, transform 0.15s ease;
+    color: var(--accent);
+    transition: color 0.15s ease, transform 0.15s ease, filter 0.15s ease;
   }
   .platform-icon-link:hover {
     background: transparent;
-    color: #ffffff;
-    transform: translateY(-1px);
+    color: var(--accent-hover);
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px rgba(102, 192, 244, 0.5));
   }
   .platform-icon-link svg {
-    width: 22px;
-    height: 22px;
+    width: 23px;
+    height: 23px;
     display: block;
   }
+
 
   .intro-strip {
     padding: 15px 0;
@@ -366,24 +384,109 @@
     color: var(--accent-hover);
     text-decoration: underline;
 }
+
+/* Unified Index Navbar & Footer */
+body { padding-top: 52px; }
+.header {
+  position: fixed; inset: 0 0 auto; z-index: 1000; height: 52px;
+  background: #0d1620; border-bottom: 1px solid rgba(102,192,244,.16);
+  box-shadow: 0 4px 18px rgba(0,0,0,.35);
+}
+.header .nav {
+  width: 100%; height: 52px; display: flex; align-items: center;
+  justify-content: flex-start; gap: 14px; padding: 0 18px;
+}
+.menu-btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px;
+  background: #13202e; border: 1px solid #25384b; border-radius: 3px;
+  color: #dce8f2; font-size: 11px; font-weight: 800; letter-spacing: .6px; cursor: pointer;
+}
+.menu-btn:hover { border-color: #66c0f4; color: #fff; }
+.stacked-brand {
+  display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto; margin-right: 6px;
+}
+.stacked-brand img { width: 32px; height: 32px; object-fit: contain; }
+.stacked-word { display: flex; flex-direction: column; line-height: 1; }
+.stacked-word small { font-size: 8px; font-weight: 800; letter-spacing: 2.2px; color: #c7d5e0; }
+.stacked-word strong { font-size: 15px; font-weight: 900; letter-spacing: .4px; color: #66e3ea; }
+.idx-links { display: flex; align-items: center; gap: 6px; }
+.idx-link {
+  padding: 7px 11px; border-radius: 3px; color: #b8c6d4;
+  font-size: 11px; font-weight: 800; letter-spacing: .5px; transition: .15s;
+}
+.idx-link:hover { color: #fff; background: rgba(255,255,255,.05); }
+.idx-link.active { background: #1d2c3d; color: #fff; }
+.idx-link.ent { color: #a4d007; }
+.idx-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.install-fe-btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px;
+  background: #233329; border: 1px solid #8eb897; border-radius: 3px;
+  color: #eef8f0; font-size: 11px; font-weight: 700; transition: .15s;
+}
+.install-fe-btn:hover { background: #2e4436; }
+.wish-link {
+  display: inline-flex; align-items: center; gap: 6px; color: #66c0f4;
+  font-size: 11px; font-weight: 700; padding-right: 12px; border-right: 1px solid #263646;
+}
+.wish-link span { color: #dce8f2; }
+.upload-txt-link { color: #66c0f4; font-size: 11px; font-weight: 800; letter-spacing: .5px; }
+.upload-txt-link:hover { color: #9be0ff; }
+.nav-avatar {
+  width: 30px; height: 30px; border-radius: 50%; overflow: hidden;
+  border: 1.5px solid #49657d; flex: 0 0 auto;
+}
+.nav-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1020px) { .idx-links, .wish-link, .install-fe-btn { display: none; } }
+
+/* Unified 5-Column Index Footer */
+.fe-footer {
+  margin-top: auto; background: #0a1118; border-top: 1px solid #1b2836;
+  color: #8b9bb0; font-size: 12px;
+}
+.fe-footer-inner {
+  width: min(1480px, calc(100% - 48px)); margin: 0 auto; padding: 42px 0 46px;
+  display: grid; grid-template-columns: 1.8fr repeat(4, 1fr); gap: 36px;
+}
+.fe-foot-brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.fe-foot-brand-row img { width: 26px; height: 26px; object-fit: contain; }
+.fe-foot-title { font-size: 14px; font-weight: 900; letter-spacing: .5px; color: #fff; }
+.fe-foot-title span { color: #66c0f4; }
+.fe-foot-pill {
+  padding: 4px 10px; background: #141f2b; border: 1px solid #273749;
+  border-radius: 3px; color: #dce8f2; font-size: 10px; font-weight: 800; letter-spacing: .8px;
+}
+.fe-foot-copy { max-width: 340px; line-height: 1.65; color: #7e90a4; font-size: 11.5px; }
+.fe-foot-socials { display: flex; align-items: center; gap: 16px; margin-top: 18px; font-size: 16px; color: #9fb1c4; }
+.fe-foot-socials a:hover { color: #66c0f4; }
+.fe-foot-col h4 { color: #eef5fc; font-size: 11px; font-weight: 800; letter-spacing: .9px; margin-bottom: 14px; }
+.fe-foot-col a { display: block; width: fit-content; margin: 9px 0; color: #8c9eb2; font-size: 12px; transition: .15s; }
+.fe-foot-col a:hover { color: #66c0f4; }
+@media (max-width: 900px) { .fe-footer-inner { grid-template-columns: repeat(2, 1fr); } .fe-foot-brand { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .fe-footer-inner { grid-template-columns: 1fr; } }
   </style>
+
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav">
-            <a class="brand" href="index.html" aria-label="FistEngine home">
-        <img src="https://fistengine.github.io/logo.png" alt="FistEngine Logo">
-        <span>FistEngine</span>
+    <header class="header" id="siteHeader">
+    <nav class="nav" aria-label="Main navigation">
+      
+      <a href="https://fistengine.github.io" class="stacked-brand" aria-label="FistENGINE home">
+        <img src="https://fistengine.github.io/logo.png" alt="FistENGINE">
+        <span class="stacked-word"><small>FIST</small><strong>ENGINE</strong></span>
       </a>
-            <nav aria-label="Main navigation">
-        <a class="move-to-fe" href="https://fistengine.github.io">
-          <span>Move to FistEngine</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
-      </nav>
-
-    </div>
+      <div class="idx-links">
+        <a class="idx-link" href="https://fistengine.github.io">STORE</a>
+        
+        
+        <a class="idx-link" href="https://fistengine.github.io/about-us.html">ABOUT</a>
+        <a class="idx-link" href="https://fistengine.github.io/contact.html">CONTACT</a>
+      </div>
+      <div class="idx-right">
+        
+      </div>
+    </nav>
   </header>
+
 
   <section class="intro-strip">
     <div class="container">
@@ -419,14 +522,18 @@
 
             <h2 id="download-title">Get FistEngine for Windows</h2>
             <p class="description">Install FistEngine Desktop and launch it from your PC.</p>
-                        <div class="available-on-box">
+                                    <div class="available-on-box">
               <span class="available-on-text">FistEngine is available on:</span>
+              <span class="pointing-arrow" aria-hidden="true">
+                <svg viewBox="0 0 32 16" fill="none"><path d="M1 8h28m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
               <div class="platform-icons">
                 <a class="platform-icon-link" href="https://archive.org/download/fist-engine-setup-13.2.3/FistEngine%20Setup%2013.2.3.exe" title="Download FistEngine for Windows" aria-label="Download FistEngine for Windows">
                   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.3 10.8 4v7.4H3V5.3Zm9.2-1.6L21 2.5v8.9h-8.8V3.7ZM3 12.9h7.8v7.4L3 19v-6.1Zm9.2 0H21v8.6l-8.8-1.2v-7.4Z"/></svg>
                 </a>
               </div>
             </div>
+
 
             <div class="file-meta" aria-label="Installer details">
               <span>Version <strong>13.2.3</strong></span>
@@ -476,7 +583,49 @@
     </section>
   </main>
 
-  
+<footer class="fe-footer">
+    <div class="fe-footer-inner">
+      <div class="fe-foot-brand">
+        <div class="fe-foot-brand-row">
+          <img src="https://fistengine.github.io/logo.png" alt="FistENGINE">
+          <span class="fe-foot-title">FIST<span>ENGINE</span></span>
+          <span class="fe-foot-pill">FISTENGINE</span>
+        </div>
+        <p class="fe-foot-copy">© 2026 FistEngine. All rights reserved. All trademarks and software listings belong to their respective publishers and owners.</p>
+        <div class="fe-foot-socials">
+          <a href="https://instagram.com/fistengine" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://x.com/fistenginepak" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://fistengine.github.io/contact.html" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="fe-foot-col">
+        <h4>FISTENGINE</h4>
+        <a href="https://fistengine.github.io/about-us.html">About FistEngine</a>
+        <a href="https://fistengine.github.io/index.html">All Products</a>
+        
+        <a href="https://fistengine.github.io/User-Console.html">Creator Upload</a>
+      </div>
+      <div class="fe-foot-col">
+        <h4>ECOSYSTEM</h4>
+        
+        <a href="https://fistengine.github.io/ledgerOS-fistengine.html">LedgerOS</a>
+      </div>
+      <div class="fe-foot-col">
+        <h4>LEGAL</h4>
+        <a href="https://fistengine.github.io/privacy-policy.html">Privacy</a>
+        <a href="https://fistengine.github.io/about-us.html">About</a>
+        <a href="https://fistengine.github.io/terms.html">Terms of Service</a>
+        
+        
+      </div>
+      <div class="fe-foot-col">
+        <h4>MORE</h4>
+        
+        <a href="https://fistengine.github.io/contact.html">Get Support</a>
+      </div>
+    </div>
+  </footer>
+
   <script src="https://fistengine.github.io/fe-protect.js"></script>
 </body>
 </html>
