@@ -556,34 +556,108 @@ html {
   background: #080c14;
 }
 
+/* Unified Index Navbar & Footer */
+body { padding-top: 52px; }
+.header {
+  position: fixed; inset: 0 0 auto; z-index: 1000; height: 52px;
+  background: #0d1620; border-bottom: 1px solid rgba(102,192,244,.16);
+  box-shadow: 0 4px 18px rgba(0,0,0,.35);
+}
+.nav {
+  width: 100%; height: 52px; display: flex; align-items: center;
+  gap: 14px; padding: 0 18px;
+}
+.menu-btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px;
+  background: #13202e; border: 1px solid #25384b; border-radius: 3px;
+  color: #dce8f2; font-size: 11px; font-weight: 800; letter-spacing: .6px; cursor: pointer;
+}
+.menu-btn:hover { border-color: #66c0f4; color: #fff; }
+.stacked-brand {
+  display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto; margin-right: 6px;
+}
+.stacked-brand img { width: 32px; height: 32px; object-fit: contain; }
+.stacked-word { display: flex; flex-direction: column; line-height: 1; }
+.stacked-word small { font-size: 8px; font-weight: 800; letter-spacing: 2.2px; color: #c7d5e0; }
+.stacked-word strong { font-size: 15px; font-weight: 900; letter-spacing: .4px; color: #66e3ea; }
+.idx-links { display: flex; align-items: center; gap: 6px; }
+.idx-link {
+  padding: 7px 11px; border-radius: 3px; color: #b8c6d4;
+  font-size: 11px; font-weight: 800; letter-spacing: .5px; transition: .15s;
+}
+.idx-link:hover { color: #fff; background: rgba(255,255,255,.05); }
+.idx-link.active { background: #1d2c3d; color: #fff; }
+.idx-link.ent { color: #a4d007; }
+.idx-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.install-fe-btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px;
+  background: #233329; border: 1px solid #8eb897; border-radius: 3px;
+  color: #eef8f0; font-size: 11px; font-weight: 700; transition: .15s;
+}
+.install-fe-btn:hover { background: #2e4436; }
+.wish-link {
+  display: inline-flex; align-items: center; gap: 6px; color: #66c0f4;
+  font-size: 11px; font-weight: 700; padding-right: 12px; border-right: 1px solid #263646;
+}
+.wish-link span { color: #dce8f2; }
+.upload-txt-link { color: #66c0f4; font-size: 11px; font-weight: 800; letter-spacing: .5px; }
+.upload-txt-link:hover { color: #9be0ff; }
+.nav-avatar {
+  width: 30px; height: 30px; border-radius: 50%; overflow: hidden;
+  border: 1.5px solid #49657d; flex: 0 0 auto;
+}
+.nav-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1020px) { .idx-links, .wish-link, .install-fe-btn { display: none; } }
+
+/* Unified 5-Column Index Footer */
+.fe-footer {
+  margin-top: auto; background: #0a1118; border-top: 1px solid #1b2836;
+  color: #8b9bb0; font-size: 12px;
+}
+.fe-footer-inner {
+  width: min(1480px, calc(100% - 48px)); margin: 0 auto; padding: 42px 0 46px;
+  display: grid; grid-template-columns: 1.8fr repeat(4, 1fr); gap: 36px;
+}
+.fe-foot-brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.fe-foot-brand-row img { width: 26px; height: 26px; object-fit: contain; }
+.fe-foot-title { font-size: 14px; font-weight: 900; letter-spacing: .5px; color: #fff; }
+.fe-foot-title span { color: #66c0f4; }
+.fe-foot-pill {
+  padding: 4px 10px; background: #141f2b; border: 1px solid #273749;
+  border-radius: 3px; color: #dce8f2; font-size: 10px; font-weight: 800; letter-spacing: .8px;
+}
+.fe-foot-copy { max-width: 340px; line-height: 1.65; color: #7e90a4; font-size: 11.5px; }
+.fe-foot-socials { display: flex; align-items: center; gap: 16px; margin-top: 18px; font-size: 16px; color: #9fb1c4; }
+.fe-foot-socials a:hover { color: #66c0f4; }
+.fe-foot-col h4 { color: #eef5fc; font-size: 11px; font-weight: 800; letter-spacing: .9px; margin-bottom: 14px; }
+.fe-foot-col a { display: block; width: fit-content; margin: 9px 0; color: #8c9eb2; font-size: 12px; transition: .15s; }
+.fe-foot-col a:hover { color: #66c0f4; }
+@media (max-width: 900px) { .fe-footer-inner { grid-template-columns: repeat(2, 1fr); } .fe-foot-brand { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .fe-footer-inner { grid-template-columns: 1fr; } }
+
+
 </style></head>
 <body class="fistengine-legal-body" id="top">
-<header class="header" id="siteHeader">
-<nav aria-label="Main navigation" class="nav">
-<a aria-label="FistENGINE home" class="logo" href="index.html">
-<span class="logo-icon"><img alt="" src="favicon.png"/></span>
-<span class="logo-word">Fist<span>ENGINE</span></span>
-</a>
-<nav aria-label="Quick links" class="top-store-nav">
-<a class="top-nav-link" href="index.html">HOME</a>
-<a class="top-nav-link" href="contact.html">CONTACT</a>
-<a class="top-nav-link" href="about-us.html">ABOUT</a>
-<a class="top-nav-link" href="index.html#games">LATEST RELEASES</a>
-</nav>
-<div class="search-wrapper" id="searchWrapper">
-<div aria-label="Search the FistENGINE store" class="nav-search" id="navSearch" role="search">
-<i aria-hidden="true" class="fa-solid fa-magnifying-glass"></i>
-<input aria-label="Search the store" autocomplete="off" id="siteSearch" placeholder="Search the store..." type="search"/>
-</div>
-</div>
-<a aria-label="Upload a new app or game" class="archive-upload-btn" href="User-Console.html">
-<i aria-hidden="true" class="fa-solid fa-cloud-arrow-up"></i><span>UPLOAD</span>
-</a>
-</nav>
-</header>
-<button aria-expanded="false" aria-label="Open navigation menu" class="mobile-menu" id="mobileMenuButton" type="button">
-<i aria-hidden="true" class="fa-solid fa-bars"></i>
-</button>
+  <header class="header" id="siteHeader">
+    <nav class="nav" aria-label="Main navigation">
+      
+      <a href="index.html" class="stacked-brand" aria-label="FistENGINE home">
+        <img src="favicon.png" alt="FistENGINE">
+        <span class="stacked-word"><small>FIST</small><strong>ENGINE</strong></span>
+      </a>
+      <div class="idx-links">
+        <a class="idx-link" href="index.html">STORE</a>
+        
+        <a class="idx-link" href="about-us.html">ABOUT</a>
+        <a class="idx-link" href="contact.html">CONTACT</a>
+      </div>
+      <div class="idx-right">
+        <a class="install-fe-btn" href="/en/download/"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Install FistEngine</span></a>
+        
+      </div>
+    </nav>
+  </header>
+
 <div aria-hidden="true" class="mobile-drawer-shade" id="mobileDrawerShade"></div>
 <nav aria-label="Mobile navigation" class="mobile-drawer" id="mobileDrawer">
 <a href="index.html"><i aria-hidden="true" class="fa-solid fa-house"></i> Store home</a>
@@ -779,19 +853,48 @@ html {
 </article>
 </div>
 </main>
-<footer>
-<div class="footer-inner">
-<div class="footer-grid">
-<div class="footer-brand">
-<a aria-label="FistENGINE home" class="footer-logo" href="index.html"><span class="footer-logo-icon"><img alt="" src="favicon.png"/></span><span class="footer-logo-word">Fist<span>ENGINE</span></span></a>
-<p>FistENGINE is a modern marketplace for discovering Android apps, PC software, games and useful tools.</p>
-</div>
-<div class="footer-column"><h4>FistENGINE</h4><a href="about-us.html">About us</a><a aria-current="page" href="privacy-policy.html">Privacy policy</a><a href="terms.html">Terms</a><a href="contact.html">Contact Us</a></div>
-<div class="footer-column"><h4>FOLLOW</h4><a href="https://x.com/appexiodev" rel="noopener noreferrer" target="_blank">X / Twitter</a><a href="https://www.instagram.com/appexiodev" rel="noopener noreferrer" target="_blank">Instagram</a></div>
-</div>
-<div class="copyright"><span>© 2026 FistENGINE. All rights reserved.</span><span>Android • PC • Games</span></div>
-</div>
-</footer>
+  <footer class="fe-footer">
+    <div class="fe-footer-inner">
+      <div class="fe-foot-brand">
+        <div class="fe-foot-brand-row">
+          <img src="favicon.png" alt="FistENGINE">
+          <span class="fe-foot-title">FIST<span>ENGINE</span></span>
+          <span class="fe-foot-pill">FISTENGINE</span>
+        </div>
+        <p class="fe-foot-copy">© 2026 FistEngine. All rights reserved. All trademarks and software listings belong to their respective publishers and owners.</p>
+        <div class="fe-foot-socials">
+          <a href="https://instagram.com/fistengine" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://x.com/fistenginepak" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="contact.html" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="fe-foot-col">
+        <h4>FISTENGINE</h4>
+        <a href="about-us.html">About FistEngine</a>
+        <a href="index.html">All Products</a>
+        
+        <a href="User-Console.html">Creator Upload</a>
+      </div>
+      <div class="fe-foot-col">
+        <h4>ECOSYSTEM</h4>
+        <a href="/en/download/">FistEngine Client</a>
+        <a href="ledgerOS-fistengine.html">LedgerOS</a>
+      </div>
+      <div class="fe-foot-col">
+        <h4>LEGAL</h4>
+        <a href="about-us.html">About</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy-policy.html#privacy-cookies">Cookies</a>
+        
+      </div>
+      <div class="fe-foot-col">
+        <h4>MORE</h4>
+        <a href="/en/download/">Get FistEngine</a>
+        <a href="contact.html">Get Support</a>
+      </div>
+    </div>
+  </footer>
+
 <script>
     (() => {
       // The compact phone header expands search only when tapped.
