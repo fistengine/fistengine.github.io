@@ -92,25 +92,25 @@
     a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 4px; }
     .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
 
-    /* Restrained top navigation, inspired by the Node.js downloads site. */
-    .site-header { height: 68px; background: var(--header); border-bottom: 1px solid #25323d; }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 28px; }
+        /* Narrow Steam-style top navigation */
+    .site-header { height: 50px; background: var(--header); border-bottom: 1px solid #25323d; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 20px; }
     .brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex: 0 0 auto;
     text-decoration: none;
     color: #f3f6f8;
-    font-size: 21px;
+    font-size: 18px;
     font-weight: 800;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.4px;
 }
 
 .brand img {
     display: block;
-    width: 36px;
-    height: 36px;
+    width: 28px;
+    height: 28px;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -124,7 +124,7 @@
     .nav-links a[aria-current="page"] { color: var(--accent); }
     .menu-toggle { display: none; padding: 7px 11px; border: 1px solid var(--line); border-radius: 4px; color: var(--text); background: transparent; font: inherit; }
 
-    main { min-height: calc(100vh - 68px); }
+      main { min-height: calc(100vh - 50px); }
     .download-page { padding: 12px 0 58px; }
     
     h1 { margin: 0 0 8px; font-size: clamp(2rem, 3.8vw, 2.65rem); line-height: 1.15; letter-spacing: -.045em; font-weight: 760; }
@@ -197,11 +197,12 @@
     .about-download a { color: var(--accent); }
     .about-download a:hover { color: var(--accent-hover); }
 
-    @media (max-width: 790px) {
+        @media (max-width: 790px) {
       .container { width: min(100% - 32px, 1160px); }
-      .site-header { height: auto; min-height: 64px; }
-      .nav { min-height: 64px; flex-wrap: wrap; gap: 12px; padding: 12px 0; }
-      .brand img { height: 30px; max-width: 165px; }
+      .site-header { height: 48px; }
+      .nav { height: 48px; flex-wrap: nowrap; gap: 12px; padding: 0; }
+      .brand img { width: 26px; height: 26px; }
+
       .menu-toggle { display: inline-block; }
       .nav-links { display: none; order: 3; width: 100%; align-items: stretch; flex-direction: column; gap: 0; padding: 3px 0 5px; }
       .nav-links.is-open { display: flex; }
