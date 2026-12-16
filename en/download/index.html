@@ -50,9 +50,36 @@
       --accent-hover: #8fd3fa;
       --green: #a4d007;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+        * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: #3d4f63 #141d26;
+    }
+
+    /* Steam-style custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #141d26;
+      border-left: 1px solid #212e3c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3d4f63;
+      border-radius: 6px;
+      border: 2px solid #141d26;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #66c0f4;
+    }
+    ::-webkit-scrollbar-corner {
+      background: #141d26;
+    }
+
     body {
+
       margin: 0;
       background: radial-gradient(circle at top center, #2a475e 0%, #1b2838 45%, #121a24 100%);
       background-attachment: fixed;
