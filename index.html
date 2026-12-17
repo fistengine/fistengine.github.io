@@ -10380,8 +10380,9 @@ renderTopHeroBanner();
     }
   });
 
-    // 4. Docked, Detached & Pre-Opened DevTools Blocker
+        // 4. Docked, Detached & Pre-Opened DevTools Blocker
   (function () {
+    if (window.self !== window.top || window.location.search.includes("manager=1")) return;
     function lockPage() {
       if (document.body.dataset.feLocked === "1") return;
       document.body.dataset.feLocked = "1";
