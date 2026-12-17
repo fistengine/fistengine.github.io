@@ -4067,7 +4067,8 @@ html {
 #appDetailsModal .ae-product-media-column { width:100%; min-width:0; overflow:hidden; border:1px solid rgba(213,228,255,.09); border-radius:12px; background:#070b13; }
 #appDetailsModal .ae-media-label { min-height:38px; padding:9px 13px; background:rgba(25,36,56,.9); border-bottom:1px solid rgba(210,226,255,.12); color:#a6b9d8; font-size:9px; font-weight:900; letter-spacing:1.5px; }
 #appDetailsModal .ae-video-stage { position:relative!important; width:100%!important; max-width:none!important; min-height:0!important; aspect-ratio:16/9!important; margin:0!important; overflow:hidden!important; border:0!important; border-radius:0!important; background:#03060c!important; }
-#appDetailsModal .ae-product-video, #appDetailsModal .ae-video-embed { position:absolute!important; inset:0!important; width:100%!important; height:100%!important; object-fit:contain!important; background:#03060c; }
+#appDetailsModal .ae-product-video, #appDetailsModal .ae-video-embed { position:absolute!important; inset:0!important; z-index:5!important; width:100%!important; height:100%!important; border:0!important; object-fit:contain!important; background:#03060c; }
+
 #appDetailsModal .ae-media-fallback, #appDetailsModal .ae-video-empty { position:absolute; inset:0; }
 #appDetailsModal .ae-video-empty { z-index:2; background:linear-gradient(135deg,#0a1020,#10192b); }
 #appDetailsModal .ae-video-empty strong { color:#edf4ff; }
@@ -8329,16 +8330,12 @@ card.dataset.size = String(app.size || "");
             });
         }
 
-        function appPreviewVideos(app) {
+                function appPreviewVideos(app) {
             const raw = Array.isArray(app?.videos) ? app.videos :
                 (Array.isArray(app?.videoUrls) ? app.videoUrls : (app?.video || app?.trailerUrl ? [app.video || app.trailerUrl] : []));
-            return raw.map(value => String(value || "").trim()).filter(value => {
-                try {
-                    const url = new URL(value, window.location.href);
-                    return (url.protocol === "https:" || url.protocol === "http:") && /\.(mp4|webm|ogg)(?:$|[?#])/i.test(url.href);
-                } catch (_) { return false; }
-            });
+            return raw.map(value => entertainmentSpotlightVideo(value)).filter(Boolean);
         }
+
 
         function appShowcaseArtwork(app) {
             return String(app?.detailsBackground || app?.screenshots?.[0] || app?.icon || "logo.png").trim() || "logo.png";
@@ -8696,18 +8693,29 @@ card.dataset.size = String(app.size || "");
                 mainImg.onerror = function () { this.onerror = null; this.src = "logo.png"; };
                 mediaCol.appendChild(mainImg);
 
-                let slideVideo = null;
+                                let slideVideo = null;
                 if (videos.length) {
-                    slideVideo = document.createElement("video");
-                    slideVideo.src = videos[0];
-                    slideVideo.poster = artUrl;
-                    slideVideo.muted = true;
-                    slideVideo.loop = true;
-                    slideVideo.playsInline = true;
-                    slideVideo.preload = "metadata";
-                    slideVideo.onerror = function () { this.remove(); };
-                    mediaCol.appendChild(slideVideo);
+                    const firstPreview = videos[0];
+                    if (firstPreview.type === "file") {
+                        slideVideo = document.createElement("video");
+                        slideVideo.src = firstPreview.src;
+                        slideVideo.poster = artUrl;
+                        slideVideo.muted = true;
+                        slideVideo.loop = true;
+                        slideVideo.playsInline = true;
+                        slideVideo.preload = "metadata";
+                        slideVideo.onerror = function () { this.remove(); };
+                        mediaCol.appendChild(slideVideo);
+                    } else if (firstPreview.type === "embed") {
+                        slideVideo = document.createElement("iframe");
+                        slideVideo.src = firstPreview.src;
+                        slideVideo.title = `${item.name || "Product"} trailer`;
+                        slideVideo.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+                        slideVideo.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;";
+                        mediaCol.appendChild(slideVideo);
+                    }
                 }
+
 
                 const shade = document.createElement("div");
                 shade.className = "ae-steam-slide-shade";
