@@ -15,18 +15,18 @@
 <meta name="application-name" content="FistEngine">
 <meta property="og:title" content="Welcome to FistEngine library">
 <meta property="og:description" content="Discover your next favourite game, app or desktop tool on FistEngine.">
-<meta property="og:url" content="https://github.io">
-<meta property="og:image" content="https://fistengine.github.io">
+<meta property="og:url" content="https://fistengine.github.io/">
+<meta property="og:image" content="https://fistengine.github.io/logo.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Welcome to FistEngine library">
 <meta name="twitter:description" content="Discover games, apps and useful software on FistEngine.">
-<meta name="twitter:image" content="https://fistengine.github.io">
+<meta name="twitter:image" content="https://fistengine.github.io/logo.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Fistengine Store",
-  "url": "https://fistengine.github.io",
+  "url": "https://fistengine.github.io/"
 }
 </script>
 
@@ -3913,7 +3913,594 @@ html {
 
 </style>
 
+<style id="fe-dual-product-layouts">
+.ae-product-page * { box-sizing: border-box; }
+.ae-product-page { background: #0d111a !important; color: #e2e8f0 !important; }
+.ae-product-page::before, .ae-product-page .ae-product-background { display: none !important; }
+.ae-product-page .ae-product-main { width: 100% !important; max-width: 1220px !important; margin: 0 auto !important; padding: 22px 18px 60px !important; overflow-x: hidden !important; }
+.ae-product-page .ae-product-showcase { width: 100% !important; max-width: 100% !important; margin: 20px 0 0 !important; padding: 14px !important; background: #121824 !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; border-radius: 6px !important; box-shadow: none !important; backdrop-filter: none !important; }
+.ae-product-page .ae-video-stage { position: relative !important; width: 100% !important; max-width: 720px !important; height: auto !important; min-height: 0 !important; aspect-ratio: 16 / 9 !important; margin: 0 auto !important; border-radius: 6px !important; overflow: hidden !important; background: #05080f !important; border: 1px solid rgba(255, 255, 255, 0.12) !important; }
+.ae-product-page .ae-product-video, .ae-product-page .ae-video-embed { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: contain !important; }
+/* 1. ANKERGAMES STYLE (APPS, GAMES & PC SOFTWARE) */
+.ae-product-page:not(.is-ent-layout) .fe-mm-main-col { width: 100%; background: transparent; border: 0; padding: 0; }
+.ae-product-page:not(.is-ent-layout) .ae-product-hero {
+  display: grid !important; grid-template-columns: 225px minmax(0, 1fr) !important; gap: 26px !important;
+  align-items: start !important; padding: 22px !important; margin: 0 !important;
+  background: #131926 !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; border-radius: 8px !important;
+}
+.fe-ag-poster-col { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.ae-product-page:not(.is-ent-layout) .details-icon { width: 100% !important; height: auto !important; aspect-ratio: 3 / 4 !important; border-radius: 6px !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; object-fit: cover !important; }
+.fe-ag-trailer-jump { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 40px; background: #1c2434; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 5px; color: #f8fafc; font-size: 12px; font-weight: 700; cursor: pointer; }
+.ae-product-page:not(.is-ent-layout) .details-wishlist-toggle { width: 100% !important; min-height: 40px !important; border-radius: 5px !important; }
+.ae-product-page:not(.is-ent-layout) .ae-product-heading { margin: 0 0 10px !important; padding: 0 !important; border: 0 !important; background: transparent !important; }
+.ae-product-page:not(.is-ent-layout) .ae-product-identity { display: block !important; }
+.ae-product-page:not(.is-ent-layout) .details-title h1 { font-size: clamp(24px, 3vw, 34px) !important; font-weight: 800 !important; text-transform: uppercase; color: #fff !important; margin: 4px 0 8px !important; }
+.fe-ag-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+.fe-ag-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 4px; font-size: 11px; font-weight: 800; background: #1d2638; border: 1px solid rgba(255, 255, 255, 0.12); color: #e2e8f0; }
+.fe-ag-pill.version { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #34d399; }
+.fe-ag-pill.rating { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: #fbbf24; }
+.ae-product-page:not(.is-ent-layout) #detailsDescriptionSection { margin: 12px 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; backdrop-filter: none !important; }
+.ae-product-page:not(.is-ent-layout) #detailsDescriptionSection .ae-section-heading { display: none !important; }
+.ae-product-page:not(.is-ent-layout) #detailsDescription { font-size: 13px !important; line-height: 1.65 !important; color: #cbd5e1 !important; }
+.fe-ag-meta-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.fe-ag-meta-chip { display: inline-flex; align-items: center; background: #0e131f; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 4px; font-size: 11px; }
+.fe-ag-meta-chip span { padding: 6px 10px; color: #94a3b8; border-right: 1px solid rgba(255, 255, 255, 0.08); }
+.fe-ag-meta-chip strong { padding: 6px 10px; color: #f8fafc; font-weight: 700; }
+.ae-product-page:not(.is-ent-layout) .details-tags { display: flex !important; flex-wrap: wrap; gap: 6px; }
+.ae-product-page:not(.is-ent-layout) .details-tags span { padding: 5px 10px !important; background: #1b2436 !important; border: 1px solid rgba(255, 255, 255, 0.12) !important; border-radius: 4px !important; color: #cbd5e1 !important; font-size: 11px !important; }
+.ae-product-page:not(.is-ent-layout) .ae-product-hero-action { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; gap: 10px !important; margin-top: 16px !important; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.ae-product-page:not(.is-ent-layout) .details-download, .ae-product-page:not(.is-ent-layout) .details-download-mirror { width: auto !important; min-height: 42px !important; padding: 0 20px !important; border-radius: 5px !important; font-size: 12px !important; }
+.ae-product-page:not(.is-ent-layout) .details-download-mirrors { display: flex !important; flex-wrap: wrap !important; width: auto !important; }
+.ae-product-page:not(.is-ent-layout) .ae-product-spec-column, .ae-product-page:not(.is-ent-layout) .fe-mm-sidebar { display: none !important; }
+.ae-product-page:not(.is-ent-layout) .ae-product-overview, .ae-product-page:not(.is-ent-layout) .ae-screenshots-section { background: #131926 !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; border-radius: 6px !important; margin-top: 18px !important; }
+/* 2. MOVIESMOD STYLE (ENTERTAINMENT: MOVIES, ANIME, SERIES) */
+.ae-product-page.is-ent-layout .ae-product-main { display: grid !important; grid-template-columns: minmax(0, 1fr) 295px !important; gap: 24px !important; align-items: start !important; }
+.ae-product-page.is-ent-layout .fe-mm-main-col { min-width: 0; background: #151921 !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; padding: 24px !important; }
+.ae-product-page.is-ent-layout .ae-product-hero { display: block !important; padding: 0 !important; margin: 0 !important; background: transparent !important; border: 0 !important; }
+.ae-product-page.is-ent-layout .fe-ag-poster-col, .ae-product-page.is-ent-layout .ae-product-spec-column, .ae-product-page.is-ent-layout .ae-product-heading, .ae-product-page.is-ent-layout .fe-ag-meta-grid, .ae-product-page.is-ent-layout .product-breadcrumb { display: none !important; }
+.fe-mm-post-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: #94a3b8; font-size: 11px; margin-bottom: 10px; }
+.fe-mm-post-title { margin: 0 0 10px; color: #ffffff; font-size: clamp(20px, 2.4vw, 26px); font-weight: 800; line-height: 1.35; }
+.fe-mm-post-meta { display: flex; flex-wrap: wrap; gap: 14px; color: #94a3b8; font-size: 11px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.fe-mm-intro-check { color: #e2e8f0; font-size: 13px; line-height: 1.65; margin: 0 0 14px; }
+.fe-mm-intro-check i { color: #22c55e; margin-right: 6px; }
+.fe-mm-site-note { color: #94a3b8; font-size: 12px; font-style: italic; line-height: 1.6; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.fe-mm-site-note strong { color: #4ade80; }
+.fe-mm-poster-card { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; padding: 16px; background: #0f1218; border: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 22px; }
+.fe-mm-poster-card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.15); }
+.fe-mm-poster-info h2 { margin: 0 0 6px; color: #fff; font-size: 20px; font-weight: 800; }
+.fe-mm-poster-sub { color: #94a3b8; font-size: 12px; margin-bottom: 10px; }
+.fe-mm-rating-row { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; background: rgba(245, 197, 24, 0.12); border: 1px solid rgba(245, 197, 24, 0.35); color: #f5c518; font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+.fe-mm-poster-bio { color: #cbd5e1; font-size: 12px; line-height: 1.6; margin: 0; }
+.fe-mm-section-heading { margin: 22px 0 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); color: #ffffff; font-size: 16px; font-weight: 800; }
+.fe-mm-info-list { margin: 0 0 18px; padding-left: 18px; color: #e2e8f0; font-size: 13px; line-height: 1.9; }
+.fe-mm-info-list li strong { color: #ffffff; }
+.ae-product-page.is-ent-layout #detailsDescriptionSection { margin: 18px 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; backdrop-filter: none !important; }
+.ae-product-page.is-ent-layout #detailsDescription { font-size: 13px !important; line-height: 1.7 !important; color: #cbd5e1 !important; }
+.fe-mm-downloads-box { margin: 24px 0 10px; padding: 20px 16px; background: #0f1218; border: 1px solid rgba(34, 197, 94, 0.3); text-align: center; }
+.ae-product-page.is-ent-layout .ae-product-hero-action { display: flex !important; flex-direction: column !important; align-items: center !important; gap: 10px !important; width: 100% !important; }
+.ae-product-page.is-ent-layout .details-download, .ae-product-page.is-ent-layout .details-download-mirror { width: min(100%, 340px) !important; min-height: 44px !important; border-radius: 4px !important; background: linear-gradient(90deg, #16a34a, #22c55e) !important; border: 1px solid #4ade80 !important; color: #ffffff !important; font-size: 13px !important; font-weight: 800 !important; justify-content: center !important; }
+.ae-product-page.is-ent-layout .details-download-mirrors { display: flex !important; flex-direction: column !important; align-items: center !important; width: 100% !important; gap: 10px !important; }
+.ae-product-page.is-ent-layout .details-wishlist-toggle { width: min(100%, 340px) !important; min-height: 40px !important; border-radius: 4px !important; }
+.ae-product-page.is-ent-layout .fe-mm-sidebar { display: flex !important; flex-direction: column !important; gap: 18px !important; position: sticky; top: 70px; }
+.fe-mm-widget { background: #151921; border: 1px solid rgba(255, 255, 255, 0.1); padding: 16px; }
+.fe-mm-widget-title { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); color: #e2e8f0; font-size: 12px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; }
+.fe-mm-sidebar-search { display: flex; border: 1px solid rgba(255, 255, 255, 0.16); background: #0c0f15; }
+.fe-mm-sidebar-search input { flex: 1; min-width: 0; height: 38px; padding: 0 12px; border: 0; background: transparent; color: #fff; font-size: 12px; outline: none; }
+.fe-mm-sidebar-search button { width: 40px; border: 0; background: #1e293b; color: #38bdf8; cursor: pointer; }
+.fe-mm-twitter-card { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: linear-gradient(135deg, #0f172a 0%, #0284c7 100%); border: 1px solid rgba(56, 189, 248, 0.45); color: #ffffff; }
+.fe-mm-twitter-icon { width: 44px; height: 44px; border-radius: 50%; background: #ffffff; color: #0f172a; display: grid; place-items: center; font-size: 20px; flex: none; }
+.fe-mm-twitter-copy strong { display: block; font-size: 14px; font-weight: 900; }
+.fe-mm-twitter-copy span { font-size: 11px; color: #e0f2fe; }
+.fe-mm-cat-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+.fe-mm-cat-chip { padding: 5px 9px; background: #1e2430; border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 10px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
+.fe-mm-cat-chip:hover { background: rgba(56, 189, 248, 0.16); border-color: #38bdf8; color: #ffffff; }
+@media (max-width: 900px) {
+  .ae-product-page:not(.is-ent-layout) .ae-product-hero, .ae-product-page.is-ent-layout .ae-product-main { grid-template-columns: 1fr !important; }
+  .ae-product-page:not(.is-ent-layout) .details-icon { max-width: 170px !important; }
+  .ae-product-page.is-ent-layout .fe-mm-sidebar { position: static; }
+}
+@media (max-width: 560px) { .fe-mm-poster-card { grid-template-columns: 105px minmax(0, 1fr); gap: 12px; } }
+</style>
+
+
+
+
+
+<style id="fe-details-pages-redesign">
+/* FistEngine product detail pages — a unified visual system with two content layouts. */
+#appDetailsModal { position:fixed; inset:0; z-index:5000; display:none; overflow-y:auto; overscroll-behavior:contain; background:#080b13; color:#eaf1ff; }
+#appDetailsModal.open { display:block; }
+#appDetailsModal .ae-product-page { position:relative; isolation:isolate; min-height:100vh; overflow:hidden; color:#eaf1ff!important; background:radial-gradient(ellipse at 52% -12%,rgba(89,106,255,.16),transparent 42%),linear-gradient(160deg,#0c1120 0%,#090d17 65%,#080b13 100%)!important; }
+#appDetailsModal .ae-product-page .ae-product-background { display:block!important; position:absolute; z-index:0; top:0; left:0; right:0; height:660px; overflow:hidden; pointer-events:none; opacity:1; }
+#appDetailsModal .ae-product-page .ae-product-background[hidden] { display:none!important; }
+#appDetailsModal .ae-product-background img { width:100%; height:100%; object-fit:cover; object-position:center 28%; opacity:.42; filter:blur(1.5px) saturate(1.12); transform:scale(1.025); }
+#appDetailsModal .ae-product-background-shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(5,8,18,.18) 0%,rgba(7,10,19,.55) 36%,#090d17 100%),linear-gradient(90deg,rgba(5,8,18,.56),transparent 72%); }
+#appDetailsModal .ae-product-topbar { position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center; gap:16px; height:62px; padding:0 max(18px,calc((100vw - 1420px)/2)); border:0; border-bottom:1px solid rgba(211,226,255,.12); background:rgba(8,12,22,.86); box-shadow:0 12px 36px rgba(0,0,0,.2); -webkit-backdrop-filter:blur(24px) saturate(145%); backdrop-filter:blur(24px) saturate(145%); }
+#appDetailsModal .ae-product-brand { color:#f5f8ff; font-size:15px; font-weight:850; letter-spacing:-.4px; }
+#appDetailsModal .ae-product-brand img { width:29px; height:29px; object-fit:contain; }
+#appDetailsModal .details-close { min-height:35px; padding:0 13px; border:1px solid rgba(211,226,255,.2); border-radius:10px; background:rgba(255,255,255,.055); color:#ecf3ff; font-size:11px; transition:background .18s,border-color .18s,transform .18s; }
+#appDetailsModal .details-close:hover { transform:translateY(-1px); background:rgba(108,231,220,.12); border-color:rgba(108,231,220,.5); }
+#appDetailsModal .ae-product-main { position:relative; z-index:1; width:min(calc(100% - 40px),1420px)!important; max-width:none!important; margin:0 auto!important; padding:28px 0 55px!important; overflow:visible!important; }
+#appDetailsModal .fe-mm-main-col { min-width:0; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-mm-main-col { width:100%; padding:0; border:0; background:transparent; }
+
+/* Apps, games and desktop software: portrait art + detailed store listing. */
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .ae-product-hero { display:grid!important; grid-template-columns:minmax(230px,285px) minmax(0,1fr)!important; align-items:start!important; gap:clamp(22px,3.3vw,44px)!important; padding:clamp(20px,3vw,38px)!important; margin:0!important; border:1px solid rgba(210,226,255,.16)!important; border-radius:20px!important; background:linear-gradient(120deg,rgba(14,20,34,.94),rgba(14,20,32,.78))!important; box-shadow:0 24px 65px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.055)!important; -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px); }
+#appDetailsModal .fe-ag-poster-col { display:flex; flex-direction:column; gap:10px; width:100%; min-width:0; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .details-icon { display:block; width:100%!important; height:auto!important; aspect-ratio:3/4!important; max-width:none!important; object-fit:cover!important; border:1px solid rgba(222,232,255,.2)!important; border-radius:14px!important; background:#111729; box-shadow:0 18px 42px rgba(0,0,0,.35); }
+#appDetailsModal .fe-ag-trailer-jump, #appDetailsModal .details-wishlist-toggle { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:43px!important; padding:0 12px; border:1px solid rgba(214,227,255,.16)!important; border-radius:11px!important; background:rgba(255,255,255,.055)!important; color:#e9f2ff!important; font-size:11px; font-weight:750; cursor:pointer; }
+#appDetailsModal .fe-ag-trailer-jump:hover, #appDetailsModal .details-wishlist-toggle:hover { background:rgba(108,231,220,.12)!important; border-color:rgba(108,231,220,.45)!important; }
+#appDetailsModal .details-wishlist-toggle.is-saved { border-color:rgba(255,108,154,.42)!important; color:#ff9dbd!important; background:rgba(255,68,125,.08)!important; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .product-breadcrumb { display:flex!important; align-items:center; gap:8px; margin:0 0 18px; color:#8ea1bd; font-size:9px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .product-breadcrumb strong { color:#d9e7ff; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .ae-product-heading { display:block!important; margin:0 0 9px!important; padding:0!important; border:0!important; background:transparent!important; box-shadow:none!important; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .details-title { min-width:0; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .ae-product-kicker { margin:0 0 7px; color:#6ce7dc; font-size:9px; font-weight:900; letter-spacing:2px; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .details-title h1 { margin:0 0 8px!important; color:#fff!important; font-size:clamp(27px,3.5vw,46px)!important; font-weight:850!important; line-height:1.06!important; letter-spacing:-1.25px!important; text-transform:uppercase; overflow-wrap:anywhere; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .details-developer { margin:0 0 13px; color:#a0aec5; font-size:12px; }
+#appDetailsModal .fe-ag-pills { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin:12px 0 16px; }
+#appDetailsModal .fe-ag-pill, #appDetailsModal .details-badge { min-height:28px; display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid rgba(211,226,255,.13); border-radius:8px; background:rgba(21,31,49,.74); color:#c7d5ed; font-size:9px; font-weight:750; }
+#appDetailsModal .fe-ag-pill.version { background:rgba(23,190,122,.16); border-color:rgba(56,220,160,.32); color:#6de6b6; }
+#appDetailsModal .fe-ag-pill.rating { background:rgba(255,185,68,.12); border-color:rgba(255,185,68,.28); color:#ffd27e; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) #detailsDescriptionSection { margin:15px 0 0!important; padding:0!important; border:0!important; background:transparent!important; box-shadow:none!important; -webkit-backdrop-filter:none; backdrop-filter:none; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) #detailsDescriptionSection .ae-section-heading { display:none!important; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) #detailsDescription { color:#c3cde0!important; font-size:13px!important; line-height:1.85!important; white-space:pre-line; }
+#appDetailsModal .fe-ag-meta-grid { display:grid!important; grid-template-columns:repeat(auto-fit,minmax(132px,1fr)); gap:8px; margin:19px 0 15px; }
+#appDetailsModal .fe-ag-meta-chip { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:7px; min-width:0; min-height:66px; padding:11px 12px; border:1px solid rgba(210,226,255,.1); border-radius:11px; background:rgba(9,14,25,.56); }
+#appDetailsModal .fe-ag-meta-chip[hidden] { display:none!important; }
+#appDetailsModal .fe-ag-meta-chip span { padding:0; border:0; color:#7f91af; font-size:8px; font-weight:850; letter-spacing:1.05px; text-transform:uppercase; }
+#appDetailsModal .fe-ag-meta-chip strong { display:block; padding:0; color:#e5edff; font-size:11px; font-weight:700; overflow-wrap:anywhere; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .ae-tags-wrap { margin:8px 0 0!important; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .details-tags { display:flex!important; flex-wrap:wrap; gap:7px; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .details-tags span { padding:6px 10px!important; border:1px solid rgba(168,192,236,.14)!important; border-radius:8px!important; background:rgba(27,39,61,.74)!important; color:#b9cae8!important; font-size:9px!important; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .ae-product-hero-action { display:flex!important; flex-wrap:wrap!important; align-items:center!important; gap:10px!important; margin-top:18px!important; padding-top:16px; border-top:1px solid rgba(211,226,255,.12); }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .details-download { display:inline-flex; align-items:center; justify-content:center; gap:9px; width:auto!important; min-height:45px!important; padding:0 20px!important; border:1px solid rgba(108,231,220,.55)!important; border-radius:11px!important; background:linear-gradient(110deg,#6ce7dc,#a4e5bc)!important; color:#07131b!important; box-shadow:0 8px 28px rgba(60,216,197,.16); font-size:11px!important; font-weight:900!important; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .details-download:hover { filter:brightness(1.07); transform:translateY(-1px); }
+#appDetailsModal .details-download-mirrors { display:flex; flex-wrap:wrap; gap:8px; }
+#appDetailsModal .details-download-mirror, #appDetailsModal .details-official-link { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:40px; padding:0 13px; border:1px solid rgba(211,226,255,.15); border-radius:10px; background:rgba(255,255,255,.055); color:#d6e4ff; font-size:10px; font-weight:750; cursor:pointer; }
+#appDetailsModal .details-official-link[hidden] { display:none!important; }
+#appDetailsModal .details-download-mirror:hover, #appDetailsModal .details-official-link:hover { border-color:rgba(108,231,220,.42); color:#fff; background:rgba(108,231,220,.09); }
+#appDetailsModal .ae-safe-note { display:flex; align-items:center; gap:6px; width:100%; color:#8292ad; font-size:9px; }
+
+/* The shared media, release-notes and gallery panels. */
+#appDetailsModal .ae-product-showcase { display:block!important; width:100%!important; max-width:none!important; margin:20px 0 0!important; padding:18px!important; border:1px solid rgba(210,226,255,.13)!important; border-radius:17px!important; background:rgba(14,20,33,.83)!important; box-shadow:0 20px 55px rgba(0,0,0,.18)!important; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+#appDetailsModal .ae-product-media-column { width:100%; min-width:0; overflow:hidden; border:1px solid rgba(213,228,255,.09); border-radius:12px; background:#070b13; }
+#appDetailsModal .ae-media-label { min-height:38px; padding:9px 13px; background:rgba(25,36,56,.9); border-bottom:1px solid rgba(210,226,255,.12); color:#a6b9d8; font-size:9px; font-weight:900; letter-spacing:1.5px; }
+#appDetailsModal .ae-video-stage { position:relative!important; width:100%!important; max-width:none!important; min-height:0!important; aspect-ratio:16/9!important; margin:0!important; overflow:hidden!important; border:0!important; border-radius:0!important; background:#03060c!important; }
+#appDetailsModal .ae-product-video, #appDetailsModal .ae-video-embed { position:absolute!important; inset:0!important; width:100%!important; height:100%!important; object-fit:contain!important; background:#03060c; }
+#appDetailsModal .ae-media-fallback, #appDetailsModal .ae-video-empty { position:absolute; inset:0; }
+#appDetailsModal .ae-video-empty { z-index:2; background:linear-gradient(135deg,#0a1020,#10192b); }
+#appDetailsModal .ae-video-empty strong { color:#edf4ff; }
+#appDetailsModal .ae-video-playlist, #appDetailsModal .ae-screenshot-rail { display:flex; gap:8px; flex-wrap:wrap; padding:10px 12px; border-top:1px solid rgba(211,226,255,.09); background:#0d1421; }
+#appDetailsModal .ae-video-chip { min-height:30px; padding:5px 10px; border:1px solid rgba(210,226,255,.14); border-radius:8px; background:#172238; color:#b9c9e4; font-size:9px; }
+#appDetailsModal .ae-video-chip.active, #appDetailsModal .ae-video-chip:hover { border-color:#6ce7dc; color:#f7ffff; background:rgba(108,231,220,.12); }
+#appDetailsModal .ae-screenshot-thumb { width:108px; height:62px; border:1px solid rgba(210,226,255,.14); border-radius:8px; overflow:hidden; opacity:.72; }
+#appDetailsModal .ae-screenshot-thumb.active, #appDetailsModal .ae-screenshot-thumb:hover { border-color:#6ce7dc; opacity:1; }
+#appDetailsModal .ae-product-lower { display:block!important; margin-top:18px!important; }
+#appDetailsModal .ae-product-overview, #appDetailsModal .ae-screenshots-section, #appDetailsModal #detailsRequirementsSection { margin-top:18px!important; padding:20px!important; border:1px solid rgba(210,226,255,.12)!important; border-radius:15px!important; background:linear-gradient(140deg,rgba(20,29,47,.88),rgba(12,18,30,.92))!important; }
+#appDetailsModal .ae-product-overview .details-section { margin:0; padding:0; border:0; }
+#appDetailsModal .ae-section-heading { display:flex; align-items:center; gap:10px; margin:0 0 12px; }
+#appDetailsModal .ae-section-heading>span { color:#6ce7dc; font-size:8px; font-weight:900; letter-spacing:1.7px; }
+#appDetailsModal .ae-section-heading h2 { margin:0; color:#f2f6ff; font-size:16px; font-weight:800; letter-spacing:-.2px; }
+#appDetailsModal .details-section p { color:#b5c3dc; font-size:11px; line-height:1.8; white-space:pre-line; overflow-wrap:anywhere; }
+#appDetailsModal .details-screenshots { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; }
+#appDetailsModal .details-screenshots img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border:1px solid rgba(210,226,255,.13); border-radius:10px; background:#070b13; }
+#appDetailsModal .ae-product-footer { position:relative; z-index:1; display:flex; justify-content:space-between; gap:15px; padding:19px max(18px,calc((100vw - 1420px)/2)); border-top:1px solid rgba(211,226,255,.1); background:#080c15; color:#7d8ba5; font-size:9px; }
+
+/* Entertainment: editorial download-post layout plus an X/social discovery sidebar. */
+#appDetailsModal .ae-product-page.is-ent-layout .ae-product-main { display:grid!important; grid-template-columns:minmax(0,1fr) 285px!important; align-items:start!important; gap:22px!important; width:min(calc(100% - 40px),1420px)!important; }
+#appDetailsModal .ae-product-page.is-ent-layout .fe-mm-main-col { min-width:0; padding:clamp(16px,2.4vw,30px)!important; border:1px solid rgba(211,226,255,.12)!important; border-radius:15px!important; background:rgba(19,23,32,.94)!important; box-shadow:0 20px 60px rgba(0,0,0,.24); }
+#appDetailsModal .ae-product-page.is-ent-layout .ae-product-hero { display:block!important; padding:0!important; margin:0!important; border:0!important; background:transparent!important; box-shadow:none!important; }
+#appDetailsModal .ae-product-page.is-ent-layout .fe-ag-poster-col, #appDetailsModal .ae-product-page.is-ent-layout .ae-product-spec-column, #appDetailsModal .ae-product-page.is-ent-layout .ae-product-heading, #appDetailsModal .ae-product-page.is-ent-layout .fe-ag-meta-grid, #appDetailsModal .ae-product-page.is-ent-layout .product-breadcrumb { display:none!important; }
+#appDetailsModal .fe-mm-post-tags { margin:0 0 12px; color:#9aa8bc; font-size:10px; line-height:1.9; }
+#appDetailsModal .fe-mm-post-title { margin:0 0 13px; color:#f7f9ff; font-size:clamp(22px,2.5vw,31px); font-weight:850; line-height:1.27; letter-spacing:-.4px; overflow-wrap:anywhere; }
+#appDetailsModal .fe-mm-post-meta { display:flex; flex-wrap:wrap; gap:10px 18px; padding:0 0 14px; margin:0 0 17px; border-bottom:1px solid rgba(220,230,250,.1); color:#9eabc0; font-size:10px; }
+#appDetailsModal .fe-mm-post-meta strong { color:#e6edfc; }
+#appDetailsModal .fe-mm-intro-check { margin:0 0 15px; color:#dbe4f4; font-size:12px; line-height:1.85; }
+#appDetailsModal .fe-mm-intro-check i { color:#55d68b; margin-right:7px; }
+#appDetailsModal .fe-mm-site-note { margin:0 0 20px; padding:0 0 18px; border-bottom:1px solid rgba(220,230,250,.1); color:#9da9bd; font-size:11px; line-height:1.8; }
+#appDetailsModal .fe-mm-site-note strong { color:#6ce7dc; }
+#appDetailsModal .fe-mm-poster-card { display:grid; grid-template-columns:minmax(120px,175px) minmax(0,1fr); gap:19px; align-items:start; padding:17px; margin:0 0 22px; border:1px solid rgba(220,230,250,.1); border-radius:11px; background:linear-gradient(135deg,#101622,#0b101a); }
+#appDetailsModal .fe-mm-poster-card img { display:block; width:100%; aspect-ratio:2/3; object-fit:cover; border:1px solid rgba(220,230,250,.14); border-radius:8px; background:#0a0f18; }
+#appDetailsModal .fe-mm-poster-info { min-width:0; }
+#appDetailsModal .fe-mm-poster-info h2 { margin:0 0 7px; color:#f5f8ff; font-size:clamp(18px,2vw,24px); line-height:1.25; font-weight:850; }
+#appDetailsModal .fe-mm-poster-sub { margin-bottom:10px; color:#9caac0; font-size:10px; line-height:1.6; }
+#appDetailsModal .fe-mm-rating-row { display:inline-flex; align-items:center; gap:7px; padding:6px 9px; margin-bottom:11px; border:1px solid rgba(255,195,83,.26); border-radius:7px; background:rgba(255,195,83,.09); color:#ffd17a; font-size:10px; }
+#appDetailsModal .fe-mm-poster-bio { margin:0 0 12px; color:#c2cce0; font-size:11px; line-height:1.75; }
+#appDetailsModal .fe-mm-wishlist-toggle { width:auto!important; min-height:35px!important; padding:0 11px!important; border-radius:8px!important; font-size:9px!important; }
+#appDetailsModal .fe-mm-section-heading { margin:22px 0 12px; padding:0 0 9px; border-bottom:1px solid rgba(220,230,250,.1); color:#f4f7ff; font-size:15px; font-weight:850; }
+#appDetailsModal .fe-mm-info-list { margin:0 0 18px; padding-left:20px; color:#cbd5e8; font-size:11px; line-height:1.95; }
+#appDetailsModal .fe-mm-info-list li { padding-left:2px; }
+#appDetailsModal .fe-mm-info-list li strong { color:#f6f8ff; }
+#appDetailsModal .ae-product-page.is-ent-layout #detailsDescriptionSection { margin:21px 0 0!important; padding:18px!important; border:1px solid rgba(220,230,250,.1)!important; border-radius:11px!important; background:rgba(8,13,22,.48)!important; }
+#appDetailsModal .ae-product-page.is-ent-layout #detailsDescriptionSection .ae-section-heading { display:flex!important; }
+#appDetailsModal .ae-product-page.is-ent-layout #detailsDescription { font-size:11px!important; line-height:1.9!important; color:#c2cee2!important; }
+#appDetailsModal .ae-product-page.is-ent-layout .ae-tags-wrap { margin:15px 0 0!important; }
+#appDetailsModal .ae-product-page.is-ent-layout .details-tags { display:flex; flex-wrap:wrap; gap:6px; }
+#appDetailsModal .ae-product-page.is-ent-layout .details-tags span { padding:5px 8px!important; border:1px solid rgba(220,230,250,.12)!important; border-radius:6px!important; background:#202635!important; color:#cbd6e9!important; font-size:9px!important; }
+#appDetailsModal .ae-product-page.is-ent-layout .fe-mm-downloads-box { margin:20px 0 0; padding:18px 15px; border:1px solid rgba(85,214,139,.22); border-radius:12px; background:linear-gradient(140deg,rgba(14,37,31,.6),rgba(9,19,20,.86)); text-align:left; }
+#appDetailsModal .ae-product-page.is-ent-layout .ae-product-hero-action { display:flex!important; flex-direction:column!important; align-items:stretch!important; gap:9px!important; width:100%!important; margin:0!important; padding:0!important; border:0!important; }
+#appDetailsModal .ae-product-page.is-ent-layout .details-download, #appDetailsModal .ae-product-page.is-ent-layout .details-download-mirror { display:flex!important; align-items:center!important; justify-content:center!important; width:100%!important; min-height:44px!important; padding:0 14px!important; border:1px solid rgba(84,224,145,.46)!important; border-radius:9px!important; background:linear-gradient(100deg,#137a49,#22a765)!important; color:#fff!important; font-size:10px!important; font-weight:850!important; }
+#appDetailsModal .ae-product-page.is-ent-layout .details-download-mirror { background:#172a27!important; border-color:rgba(84,224,145,.25)!important; }
+#appDetailsModal .ae-product-page.is-ent-layout .details-download-mirrors { display:flex!important; flex-direction:column!important; align-items:stretch!important; gap:8px!important; width:100%!important; }
+#appDetailsModal .ae-product-page.is-ent-layout .ae-safe-note { justify-content:center; text-align:center; }
+#appDetailsModal .ae-product-page.is-ent-layout .ae-product-showcase { margin-top:19px!important; padding:12px!important; border-radius:12px!important; }
+#appDetailsModal .ae-product-page.is-ent-layout .ae-media-label { font-size:8px; }
+#appDetailsModal .ae-product-page.is-ent-layout .ae-product-lower { margin-top:15px!important; }
+#appDetailsModal .ae-product-page.is-ent-layout .ae-product-overview, #appDetailsModal .ae-product-page.is-ent-layout .ae-screenshots-section, #appDetailsModal .ae-product-page.is-ent-layout #detailsRequirementsSection { border-radius:11px!important; padding:16px!important; }
+#appDetailsModal .ae-product-page.is-ent-layout .fe-mm-sidebar { position:sticky!important; top:80px; display:flex!important; flex-direction:column!important; gap:13px!important; min-width:0; }
+#appDetailsModal .fe-mm-widget { padding:15px; border:1px solid rgba(220,230,250,.1); border-radius:12px; background:rgba(14,19,29,.93); box-shadow:0 12px 32px rgba(0,0,0,.16); }
+#appDetailsModal .fe-mm-widget-title { margin:0 0 12px; padding:0 0 10px; border-bottom:1px solid rgba(220,230,250,.1); color:#e4ecfb; font-size:10px; font-weight:850; letter-spacing:1px; text-transform:uppercase; }
+#appDetailsModal .fe-mm-sidebar-search { display:flex; border:1px solid rgba(220,230,250,.13); border-radius:9px; overflow:hidden; background:#090e18; }
+#appDetailsModal .fe-mm-sidebar-search input { flex:1; min-width:0; height:40px; padding:0 11px; border:0; background:transparent; color:#f5f7ff; font-size:10px; outline:none; }
+#appDetailsModal .fe-mm-sidebar-search button { width:42px; border:0; background:#1b2b42; color:#6ce7dc; cursor:pointer; }
+#appDetailsModal .fe-mm-twitter-card { display:flex; align-items:center; gap:12px; padding:14px; border:1px solid rgba(108,231,220,.25); border-radius:10px; background:linear-gradient(120deg,#101a2a,#102f42); color:#fff; }
+#appDetailsModal .fe-mm-twitter-icon { display:grid; place-items:center; width:42px; height:42px; flex:none; border-radius:11px; background:#eaf7ff; color:#0e1723; font-size:19px; }
+#appDetailsModal .fe-mm-twitter-copy { min-width:0; }
+#appDetailsModal .fe-mm-twitter-copy strong { display:block; font-size:12px; font-weight:900; }
+#appDetailsModal .fe-mm-twitter-copy span { display:block; margin-top:4px; color:#c6dbec; font-size:9px; overflow-wrap:anywhere; }
+#appDetailsModal .fe-mm-cat-cloud { display:flex; flex-wrap:wrap; gap:7px; }
+#appDetailsModal .fe-mm-cat-chip { padding:7px 9px; border:1px solid rgba(220,230,250,.12); border-radius:7px; background:#1b2434; color:#d0dcf0; font-size:9px; font-weight:800; text-transform:uppercase; cursor:pointer; }
+#appDetailsModal .fe-mm-cat-chip:hover { border-color:rgba(108,231,220,.45); background:rgba(108,231,220,.1); color:#fff; }
+
+@media(max-width:1000px) {
+  #appDetailsModal .ae-product-page.is-ent-layout .ae-product-main { grid-template-columns:minmax(0,1fr)!important; }
+  #appDetailsModal .ae-product-page.is-ent-layout .fe-mm-sidebar { position:static!important; display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+  #appDetailsModal .ae-product-page.is-ent-layout .fe-mm-sidebar .fe-mm-widget:last-child { grid-column:1/-1; }
+}
+@media(max-width:700px) {
+  #appDetailsModal .ae-product-main, #appDetailsModal .ae-product-page.is-ent-layout .ae-product-main { width:calc(100% - 22px)!important; padding:15px 0 35px!important; }
+  #appDetailsModal .ae-product-topbar { height:54px; padding:0 12px; }
+  #appDetailsModal .ae-product-brand { font-size:12px; }
+  #appDetailsModal .ae-product-page:not(.is-ent-layout) .ae-product-hero { grid-template-columns:minmax(0,1fr)!important; gap:19px!important; padding:15px!important; border-radius:15px!important; }
+  #appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-ag-poster-col { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  #appDetailsModal .ae-product-page:not(.is-ent-layout) .details-icon { grid-column:1/-1; width:min(100%,240px)!important; justify-self:center; }
+  #appDetailsModal .ae-product-page:not(.is-ent-layout) .details-title h1 { font-size:clamp(25px,8vw,36px)!important; }
+  #appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-ag-meta-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #appDetailsModal .ae-product-showcase { margin-top:14px!important; padding:9px!important; border-radius:13px!important; }
+  #appDetailsModal .ae-video-stage { min-height:0!important; }
+  #appDetailsModal .ae-product-overview, #appDetailsModal .ae-screenshots-section, #appDetailsModal #detailsRequirementsSection { padding:14px!important; }
+  #appDetailsModal .ae-product-page.is-ent-layout .fe-mm-main-col { padding:14px!important; border-radius:12px!important; }
+  #appDetailsModal .fe-mm-poster-card { grid-template-columns:105px minmax(0,1fr); gap:12px; padding:11px; }
+  #appDetailsModal .fe-mm-poster-info h2 { font-size:17px; }
+  #appDetailsModal .fe-mm-info-list { padding-left:17px; font-size:10px; }
+  #appDetailsModal .ae-product-page.is-ent-layout .fe-mm-sidebar { grid-template-columns:1fr; }
+  #appDetailsModal .ae-product-page.is-ent-layout .fe-mm-sidebar .fe-mm-widget:last-child { grid-column:auto; }
+  #appDetailsModal .ae-product-page.is-ent-layout .ae-product-overview, #appDetailsModal .ae-product-page.is-ent-layout .ae-screenshots-section { padding:12px!important; }
+  #appDetailsModal .ae-product-footer { flex-direction:column; gap:6px; padding:14px 12px; }
+  #appDetailsModal .details-screenshots { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:380px) {
+  #appDetailsModal .fe-mm-poster-card { grid-template-columns:1fr; }
+  #appDetailsModal .fe-mm-poster-card img { width:min(100%,180px); }
+  #appDetailsModal .fe-ag-pills { gap:5px; }
+  #appDetailsModal .fe-ag-pill, #appDetailsModal .details-badge { font-size:8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #appDetailsModal *, #appDetailsModal *::before, #appDetailsModal *::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; }
+}
+</style>
+
+
+<style id="fistengine-specs-related-picks">
+/* Product detail specs replace the old What's New area for apps/software. */
+#appDetailsModal .ae-product-page:not(.is-ent-layout) #detailsWhatsNewSection { margin-top:18px!important; padding:20px!important; border:1px solid rgba(108,231,220,.22)!important; border-left:3px solid rgba(108,231,220,.72)!important; border-radius:14px!important; background:linear-gradient(125deg,rgba(25,47,58,.78),rgba(13,19,32,.93))!important; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) #detailsWhatsNewSection .ae-section-heading { display:flex!important; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) #detailsWhatsNewSection .ae-section-heading>span { color:#6ce7dc!important; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) #detailsWhatsNew { display:block; white-space:pre-wrap!important; overflow-wrap:anywhere; color:#d7e3f3!important; font-size:12px!important; line-height:1.9!important; }
+#appDetailsModal .fe-related-products { margin-top:20px; padding:clamp(15px,2vw,24px); border:1px solid rgba(206,225,255,.14); border-radius:16px; background:linear-gradient(145deg,rgba(20,28,46,.95),rgba(10,15,26,.96)); box-shadow:0 18px 45px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035); }
+#appDetailsModal .fe-related-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:15px; margin-bottom:14px; padding-bottom:13px; border-bottom:1px solid rgba(206,225,255,.12); }
+#appDetailsModal .fe-related-heading>div>span { display:block; margin-bottom:5px; color:#6ce7dc; font-size:8px; font-weight:900; letter-spacing:1.7px; }
+#appDetailsModal .fe-related-heading h2 { margin:0; color:#f4f7ff; font-size:clamp(18px,2vw,24px); font-weight:850; letter-spacing:-.5px; }
+#appDetailsModal .fe-related-heading p { margin:5px 0 0; color:#94a3bc; font-size:10px; line-height:1.6; }
+#appDetailsModal .fe-related-count { flex:none; color:#9eb1ce; font-size:8px; font-weight:900; letter-spacing:1px; }
+#appDetailsModal .fe-related-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+#appDetailsModal .fe-related-card { position:relative; display:grid; grid-template-columns:82px minmax(0,1fr) 12px; align-items:start; gap:11px; width:100%; min-width:0; padding:10px; border:1px solid rgba(206,225,255,.12); border-radius:11px; background:linear-gradient(135deg,rgba(35,48,72,.72),rgba(15,21,35,.88)); color:inherit; text-align:left; cursor:pointer; transition:transform .18s,border-color .18s,background .18s,box-shadow .18s; }
+#appDetailsModal .fe-related-card:hover { transform:translateY(-2px); border-color:rgba(108,231,220,.45); background:linear-gradient(135deg,rgba(36,63,78,.9),rgba(19,27,45,.96)); box-shadow:0 12px 28px rgba(0,0,0,.24); }
+#appDetailsModal .fe-related-cover { display:block; width:82px; aspect-ratio:3/4; object-fit:cover; border:1px solid rgba(206,225,255,.15); border-radius:7px; background:#0a101d; }
+#appDetailsModal .fe-related-copy { display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-width:0; }
+#appDetailsModal .fe-related-category { color:#6ce7dc; font-size:7px; font-weight:900; letter-spacing:1.1px; text-transform:uppercase; }
+#appDetailsModal .fe-related-name { display:-webkit-box; max-width:100%; overflow:hidden; color:#f0f5ff; font-size:12px; font-weight:850; line-height:1.35; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow-wrap:anywhere; }
+#appDetailsModal .fe-related-meta { max-width:100%; color:#9eacc4; font-size:8px; line-height:1.5; overflow-wrap:anywhere; }
+#appDetailsModal .fe-related-reason { display:block; max-width:100%; color:#8fe4db; font-size:8px; line-height:1.5; overflow-wrap:anywhere; }
+#appDetailsModal .fe-related-reason i { margin-right:4px; }
+#appDetailsModal .fe-related-description { display:-webkit-box; max-width:100%; overflow:hidden; margin-top:2px; color:#aebad0; font-size:9px; line-height:1.55; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow-wrap:anywhere; }
+#appDetailsModal .fe-related-arrow { align-self:center; color:#748ba7; font-size:9px; }
+#appDetailsModal .fe-related-card:hover .fe-related-arrow { color:#6ce7dc; }
+#appDetailsModal .ae-product-page.is-ent-layout #detailsWhatsNewSection { margin-top:16px!important; }
+#appDetailsModal .ae-product-page.is-ent-layout #feRelatedProductsSection { border-radius:10px; }
+@media(max-width:760px) {
+  #appDetailsModal .fe-related-grid { grid-template-columns:1fr; }
+  #appDetailsModal .fe-related-card { grid-template-columns:68px minmax(0,1fr) 10px; gap:9px; padding:8px; }
+  #appDetailsModal .fe-related-cover { width:68px; }
+  #appDetailsModal .fe-related-name { font-size:11px; }
+  #appDetailsModal .fe-related-description { font-size:8px; }
+  #appDetailsModal #detailsWhatsNewSection { padding:14px!important; }
+}
+@media(prefers-reduced-motion:reduce) { #appDetailsModal .fe-related-card { transition:none; } }
+</style>
+
+
+<style id="fe-clean-downloads-glass-sidebar-v3">
+/* Premium glass backdrop: retain the supplied artwork behind readable panels. */
+#appDetailsModal .ae-product-page {
+  isolation:isolate!important;
+  background:linear-gradient(180deg,rgba(7,11,20,.48),rgba(7,11,20,.68) 55%,rgba(7,11,20,.82))!important;
+  color:#f3f7ff!important;
+}
+#appDetailsModal .ae-product-page::before { display:none!important; }
+#appDetailsModal .ae-product-page .ae-product-background {
+  display:block!important; position:absolute!important; inset:0 0 auto!important; width:100%!important; height:min(100%,1050px)!important;
+  z-index:0!important; overflow:hidden!important; opacity:1!important; pointer-events:none!important;
+}
+#appDetailsModal .ae-product-background img {
+  display:block!important; width:100%!important; height:100%!important; object-fit:cover!important;
+  opacity:.5!important; filter:blur(1.5px) saturate(1.12)!important; transform:scale(1.035)!important;
+}
+#appDetailsModal .ae-product-background-shade {
+  position:absolute!important; inset:0!important;
+  background:linear-gradient(180deg,rgba(7,10,19,.28),rgba(7,10,19,.62) 48%,rgba(7,10,19,.87) 100%),linear-gradient(90deg,rgba(7,10,19,.34),rgba(7,10,19,.04) 60%,rgba(7,10,19,.28))!important;
+}
+#appDetailsModal .ae-product-topbar,#appDetailsModal .ae-product-main,#appDetailsModal .ae-product-footer { position:relative!important; z-index:1!important; }
+#appDetailsModal .ae-product-topbar { background:rgba(9,14,25,.68)!important; -webkit-backdrop-filter:blur(22px)!important; backdrop-filter:blur(22px)!important; }
+#appDetailsModal .ae-product-main { overflow:visible!important; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .ae-product-main {
+  display:grid!important; grid-template-columns:minmax(0,1fr) 282px!important; gap:19px!important; align-items:start!important;
+}
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-mm-main-col,
+#appDetailsModal .ae-product-page.is-ent-layout .fe-mm-main-col {
+  min-width:0!important; background:rgba(13,19,32,.56)!important; border:1px solid rgba(218,232,255,.15)!important;
+  border-radius:17px!important; padding:clamp(14px,2vw,24px)!important;
+  box-shadow:0 18px 45px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.07)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(130%)!important; backdrop-filter:blur(18px) saturate(130%)!important;
+}
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .ae-product-hero {
+  background:rgba(18,26,42,.50)!important; border:1px solid rgba(213,229,255,.14)!important;
+  border-radius:15px!important; box-shadow:inset 0 1px rgba(255,255,255,.055)!important;
+  -webkit-backdrop-filter:blur(17px)!important; backdrop-filter:blur(17px)!important;
+}
+#appDetailsModal .ae-product-page .ae-product-showcase,
+#appDetailsModal .ae-product-page .ae-product-overview,
+#appDetailsModal .ae-product-page .ae-screenshots-section,
+#appDetailsModal .ae-product-page #detailsRequirementsSection {
+  background:rgba(12,19,32,.55)!important; border:1px solid rgba(215,230,255,.13)!important;
+  border-radius:14px!important; box-shadow:inset 0 1px rgba(255,255,255,.045)!important;
+  -webkit-backdrop-filter:blur(16px)!important; backdrop-filter:blur(16px)!important;
+}
+#appDetailsModal .ae-product-page.is-ent-layout .fe-mm-poster-card {
+  background:rgba(8,14,24,.54)!important; border:1px solid rgba(215,230,255,.15)!important;
+  border-radius:13px!important; -webkit-backdrop-filter:blur(15px)!important; backdrop-filter:blur(15px)!important;
+}
+
+/* Download area: primary CTA first, compact alternate links, safety note last. */
+#appDetailsModal #feDownloadsContainer { width:100%!important; min-width:0!important; margin:3px 0 0!important; padding:0!important; background:transparent!important; border:0!important; border-radius:0!important; box-shadow:none!important; text-align:left!important; }
+#appDetailsModal .ae-product-page.is-ent-layout #feDownloadsContainer.fe-mm-downloads-box { margin:14px 0 0!important; padding:0!important; background:transparent!important; border:0!important; box-shadow:none!important; }
+#appDetailsModal .ae-product-page .ae-product-hero-action {
+  display:flex!important; flex-direction:column!important; align-items:stretch!important; justify-content:flex-start!important;
+  width:100%!important; min-width:0!important; gap:8px!important; margin:0!important; padding:0!important; border:0!important;
+}
+#appDetailsModal .ae-product-page .details-download,
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .details-download,
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-ag-poster-col .details-download {
+  position:relative!important;
+  overflow:hidden!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  width:100%!important;
+  min-width:100%!important;
+  min-height:45px!important;
+  padding:10px 16px!important;
+  border:1.5px solid rgba(108,231,220,.62)!important;
+  border-radius:11px!important;
+  background:transparent!important;
+  color:#eafffc!important;
+  font-size:12px!important;
+  font-weight:900!important;
+  letter-spacing:.6px!important;
+  text-transform:uppercase!important;
+  line-height:1.2!important;
+  box-shadow:0 0 18px rgba(108,231,220,.12),inset 0 0 14px rgba(108,231,220,.06)!important;
+  text-align:center!important;
+  cursor:pointer!important;
+  transition:all .28s cubic-bezier(.22,1,.36,1)!important;
+}
+#appDetailsModal .ae-product-page .details-download::before,
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .details-download::before {
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  background:linear-gradient(120deg,transparent 20%,rgba(108,231,220,.22) 50%,transparent 80%)!important;
+  transform:translateX(-110%)!important;
+  transition:transform .6s cubic-bezier(.22,1,.36,1)!important;
+  pointer-events:none!important;
+}
+#appDetailsModal .ae-product-page .details-download i,
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .details-download i {
+  color:#6ce7dc!important;
+  font-size:13px!important;
+  transition:transform .25s cubic-bezier(.22,1,.36,1),color .25s ease!important;
+}
+#appDetailsModal .ae-product-page .details-download:hover,
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .details-download:hover,
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-ag-poster-col .details-download:hover {
+  background:rgba(108,231,220,.08)!important;
+  border-color:#6ce7dc!important;
+  color:#ffffff!important;
+  transform:translateY(-2px)!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.38),0 0 22px rgba(108,231,220,.32),inset 0 0 16px rgba(108,231,220,.14)!important;
+  text-shadow:0 0 10px rgba(108,231,220,.5)!important;
+}
+#appDetailsModal .ae-product-page .details-download:hover::before,
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .details-download:hover::before {
+  transform:translateX(110%)!important;
+}
+#appDetailsModal .ae-product-page .details-download:hover i,
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .details-download:hover i {
+  color:#a4d007!important;
+  transform:translateY(2px)!important;
+}
+
+#appDetailsModal .ae-product-page .details-download-mirrors,
+#appDetailsModal .ae-product-page.is-ent-layout .details-download-mirrors {
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:center!important;
+  justify-items:center!important;
+  gap:6px 10px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:4px 0 2px!important;
+  padding:2px 0!important;
+}
+#appDetailsModal .ae-product-page .details-download-mirror,
+#appDetailsModal .ae-product-page.is-ent-layout .details-download-mirror,
+#appDetailsModal .ae-product-page.is-ent-layout .fe-mm-poster-info .details-download-mirror,
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-ag-poster-col .details-download-mirror {
+  position:relative!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  width:auto!important;
+  max-width:100%!important;
+  min-width:0!important;
+  min-height:28px!important;
+  padding:4px 6px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#8ec5e6!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  letter-spacing:.35px!important;
+  line-height:1.25!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  cursor:pointer!important;
+  transition:color .25s cubic-bezier(.22,1,.36,1),transform .25s cubic-bezier(.22,1,.36,1),text-shadow .25s ease!important;
+}
+#appDetailsModal .ae-product-page .details-download-mirror i {
+  font-size:9px!important;
+  color:#6ce7dc!important;
+  opacity:.82!important;
+  transition:transform .25s cubic-bezier(.22,1,.36,1),opacity .25s ease!important;
+}
+#appDetailsModal .ae-product-page .details-download-mirror::after {
+  content:""!important;
+  position:absolute!important;
+  left:15%!important;
+  right:15%!important;
+  bottom:2px!important;
+  height:1.5px!important;
+  background:linear-gradient(90deg,transparent,#6ce7dc,#a4d007,transparent)!important;
+  transform:scaleX(0)!important;
+  transform-origin:center!important;
+  transition:transform .28s cubic-bezier(.22,1,.36,1)!important;
+}
+#appDetailsModal .ae-product-page .details-download-mirror:hover,
+#appDetailsModal .ae-product-page.is-ent-layout .details-download-mirror:hover,
+#appDetailsModal .ae-product-page.is-ent-layout .fe-mm-poster-info .details-download-mirror:hover,
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-ag-poster-col .details-download-mirror:hover {
+  background:transparent!important;
+  border:0!important;
+  color:#ffffff!important;
+  transform:translateY(-1.5px)!important;
+  text-shadow:0 0 12px rgba(108,231,220,.55)!important;
+}
+#appDetailsModal .ae-product-page .details-download-mirror:hover i {
+  opacity:1!important;
+  transform:translateY(1.5px)!important;
+}
+
+#appDetailsModal .ae-product-page .details-download-mirror:hover::after {
+  transform:scaleX(1)!important;
+}
+
+#appDetailsModal .ae-product-page .details-official-link { width:100%!important; flex-basis:100%!important; text-decoration:none!important; }
+#appDetailsModal .ae-product-page .ae-safe-note {
+  display:flex!important; align-items:flex-start!important; justify-content:flex-start!important; gap:7px!important;
+  width:100%!important; max-width:none!important; margin:2px 0 0!important; padding:3px 2px 0!important;
+  color:rgba(214,227,244,.7)!important; font-size:9px!important; line-height:1.55!important; text-align:left!important;
+}
+#appDetailsModal .ae-product-page .ae-safe-note i { flex:none!important; margin-top:2px!important; color:#84e7d5!important; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-ag-poster-col #feDownloadsContainer { margin-top:3px!important; }
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-ag-poster-col .details-download { min-height:42px!important; }
+#appDetailsModal .ae-product-page.is-ent-layout .fe-mm-poster-info #feDownloadsContainer { margin-top:13px!important; padding-top:12px!important; border-top:1px solid rgba(218,232,255,.12)!important; }
+#appDetailsModal .ae-product-page.is-ent-layout .fe-mm-poster-info .details-download { min-height:40px!important; }
+#appDetailsModal .ae-product-page.is-ent-layout .fe-mm-poster-info .details-download-mirror { flex:1 1 calc(50% - 6px)!important; min-height:31px!important; }
+#appDetailsModal .ae-product-page .details-wishlist-toggle { min-height:39px!important; }
+
+/* A useful right rail for both software listings and entertainment entries. */
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-mm-sidebar,
+#appDetailsModal .ae-product-page.is-ent-layout .fe-mm-sidebar {
+  display:flex!important; flex-direction:column!important; gap:12px!important; min-width:0!important; width:100%!important;
+  position:sticky!important; top:73px!important; align-self:start!important;
+}
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-mm-search-widget,
+#appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-mm-category-widget { display:none!important; }
+#appDetailsModal .fe-mm-widget {
+  min-width:0!important; padding:15px!important; border:1px solid rgba(214,229,255,.14)!important; border-radius:13px!important;
+  background:rgba(12,19,33,.56)!important; box-shadow:0 13px 30px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.055)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(130%)!important; backdrop-filter:blur(18px) saturate(130%)!important;
+}
+#appDetailsModal .fe-mm-widget-title { display:flex!important; align-items:center!important; gap:8px!important; margin:0 0 11px!important; padding:0 0 10px!important; border-bottom:1px solid rgba(215,230,255,.12)!important; color:#eef5ff!important; font-size:10px!important; font-weight:900!important; letter-spacing:1px!important; }
+#appDetailsModal .fe-mm-widget-note { margin:10px 0 0!important; color:rgba(199,213,235,.72)!important; font-size:9px!important; line-height:1.7!important; }
+#appDetailsModal .fe-mm-about-copy { margin:0!important; color:rgba(220,231,247,.83)!important; font-size:10px!important; line-height:1.8!important; }
+#appDetailsModal .fe-mm-text-link { display:flex!important; align-items:center!important; gap:8px!important; margin-top:12px!important; padding-top:10px!important; border-top:1px solid rgba(215,230,255,.1)!important; color:#8ce7df!important; font-size:10px!important; font-weight:800!important; }
+#appDetailsModal .fe-mm-text-link .fa-arrow-right { margin-left:auto!important; font-size:9px!important; }
+#appDetailsModal .fe-mm-social-link { display:grid!important; grid-template-columns:36px minmax(0,1fr) 12px!important; align-items:center!important; gap:10px!important; min-width:0!important; padding:10px!important; border:1px solid rgba(215,230,255,.12)!important; border-radius:10px!important; background:rgba(19,31,49,.6)!important; color:#fff!important; text-decoration:none!important; }
+#appDetailsModal .fe-mm-social-link + .fe-mm-social-link { margin-top:8px!important; }
+#appDetailsModal .fe-mm-social-link:hover { background:rgba(40,60,81,.72)!important; border-color:rgba(108,231,220,.35)!important; }
+#appDetailsModal .fe-mm-social-icon { display:grid!important; place-items:center!important; width:36px!important; height:36px!important; border-radius:10px!important; background:rgba(220,233,255,.1)!important; color:#e8f4ff!important; font-size:16px!important; }
+#appDetailsModal .fe-mm-social-instagram .fe-mm-social-icon { background:linear-gradient(135deg,rgba(253,186,116,.24),rgba(236,72,153,.25),rgba(129,140,248,.25))!important; color:#ffd3e5!important; }
+#appDetailsModal .fe-mm-social-link strong { display:block!important; color:#f2f7ff!important; font-size:10px!important; font-weight:850!important; }
+#appDetailsModal .fe-mm-social-link small { display:block!important; margin-top:3px!important; color:rgba(198,215,236,.7)!important; font-size:8px!important; line-height:1.5!important; }
+#appDetailsModal .fe-mm-social-arrow { color:#7796b4!important; font-size:9px!important; }
+#appDetailsModal .fe-mm-page-links { display:flex!important; flex-direction:column!important; gap:2px!important; }
+#appDetailsModal .fe-mm-page-links a { display:grid!important; grid-template-columns:16px minmax(0,1fr) 10px!important; align-items:center!important; gap:9px!important; padding:9px 5px!important; border-bottom:1px solid rgba(215,230,255,.075)!important; color:rgba(221,232,248,.86)!important; font-size:9px!important; text-decoration:none!important; }
+#appDetailsModal .fe-mm-page-links a:last-child { border-bottom:0!important; }
+#appDetailsModal .fe-mm-page-links a>i:first-child { color:#7fded5!important; text-align:center!important; }
+#appDetailsModal .fe-mm-page-links a>i:last-child { color:#6e86a1!important; font-size:8px!important; }
+#appDetailsModal .fe-mm-page-links a:hover { color:#fff!important; background:rgba(108,231,220,.055)!important; }
+#appDetailsModal .fe-mm-cat-chip { border-radius:7px!important; background:rgba(26,39,58,.82)!important; }
+#appDetailsModal .ae-product-footer { background:rgba(7,12,22,.62)!important; -webkit-backdrop-filter:blur(15px)!important; backdrop-filter:blur(15px)!important; }
+
+@media(max-width:1000px) {
+  #appDetailsModal .ae-product-page:not(.is-ent-layout) .ae-product-main { grid-template-columns:minmax(0,1fr)!important; }
+  #appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-mm-sidebar { position:static!important; display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important; align-items:start!important; }
+  #appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-mm-sidebar .fe-mm-pages-widget { grid-column:1/-1!important; }
+  #appDetailsModal .ae-product-page.is-ent-layout .fe-mm-sidebar { position:static!important; }
+}
+@media(max-width:700px) {
+  #appDetailsModal .ae-product-page:not(.is-ent-layout) .ae-product-main { grid-template-columns:minmax(0,1fr)!important; }
+  #appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-mm-sidebar,
+  #appDetailsModal .ae-product-page.is-ent-layout .fe-mm-sidebar { display:grid!important; grid-template-columns:minmax(0,1fr)!important; }
+  #appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-mm-sidebar .fe-mm-pages-widget { grid-column:auto!important; }
+  #appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-ag-poster-col { display:flex!important; flex-direction:column!important; }
+  #appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-ag-poster-col #feDownloadsContainer { width:100%!important; }
+  #appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-ag-poster-col .details-download-mirror { flex:1 1 calc(50% - 6px)!important; }
+  #appDetailsModal .ae-product-page.is-ent-layout .fe-mm-poster-info #feDownloadsContainer { margin-top:12px!important; }
+}
+@media(max-width:420px) {
+  #appDetailsModal .ae-product-page .details-download-mirror { flex-basis:100%!important; }
+  #appDetailsModal .ae-product-page.is-ent-layout .fe-mm-poster-card { grid-template-columns:1fr!important; }
+  #appDetailsModal .ae-product-page.is-ent-layout .fe-mm-poster-card img { width:min(100%,190px)!important; justify-self:center!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #appDetailsModal .ae-product-page .details-download,
+  #appDetailsModal .ae-product-page .details-download-mirror,
+  #appDetailsModal .fe-mm-social-link { transition:none!important; }
+}
+</style>
+
 </head>
+
+
 <body>
   
 <header class="header">
@@ -4102,7 +4689,7 @@ html {
       <a class="sidebar-link entertainment-category-link" data-ent-category="drama" href="#entertainmentHub" title="Drama"><i class="fa-solid fa-masks-theater"></i><span>Drama</span><span class="ent-sidebar-count" data-ent-count="drama">0</span></a>
       <a class="sidebar-link entertainment-category-link" data-ent-category="series" href="#entertainmentHub" title="Series"><i class="fa-solid fa-tv"></i><span>Series</span><span class="ent-sidebar-count" data-ent-count="series">0</span></a>
       <div class="sidebar-divider"></div>
-      <a class="sidebar-link wishlist-sidebar-link" data-catalog-view="wishlist" data-wishlist-view="true" href="#games" title="Wishlist"><i class="fa-regular fa-heart"></i><span>Wishlist</span><span class="sidebar-wishlist-count" id="entSidebarWishlistCount">0</span></a>
+      <a class="sidebar-link wishlist-sidebar-link" data-catalog-view="wishlist" data-wishlist-view="true" href="#games" title="Wishlist"><i class="fa-regular fa-heart"></i><span>Wishlist</span><span class="sidebar-wishlist-count" id="entSidebarWishlistCountSecondary">0</span></a>
       <div class="sidebar-promo"><strong>Your watchlist, your way</strong><p>Save titles with the heart button and find them again in your personal wishlist.</p><a href="#entertainmentHub" data-ent-category="anime">Browse titles <i class="fa-solid fa-arrow-right"></i></a></div>
     </div>
   </aside>
@@ -4392,95 +4979,184 @@ html {
       </div>
     </header>
     <main class="ae-product-main">
-      <section class="ae-product-hero" aria-label="Product overview">
-        <div class="ae-product-hero-copy">
-          <div class="product-breadcrumb"><span>FISTENGINE STORE</span><i class="fa-solid fa-chevron-right"></i><strong>PRODUCT DETAILS</strong></div>
-          <section class="ae-product-heading">
-            <div class="ae-product-identity">
-              <img id="detailsIcon" class="details-icon" alt="Product icon">
+      <div class="fe-mm-main-col">
+        <section class="ae-product-hero" aria-label="Product overview">
+          <div class="fe-ag-poster-col">
+            <img id="detailsIcon" class="details-icon" alt="Product icon">
+            <button type="button" class="fe-ag-trailer-jump" id="feAgWatchTrailerBtn">
+              <i class="fa-solid fa-play"></i><span>Watch preview</span>
+            </button>
+            <button type="button" class="details-wishlist-toggle" id="detailsWishlistButton" aria-pressed="false" title="Add to wishlist">
+              <i class="fa-regular fa-heart" aria-hidden="true"></i><span>Add to Wishlist</span>
+            </button>
+            <div id="feDownloadsContainer">
+              <div class="ae-product-hero-action">
+                <a id="detailsDownload" class="details-download" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download</a>
+                                <div id="detailsDownloadMirrors" class="details-download-mirrors" hidden aria-label="Additional download links"></div>
+                <span class="ae-safe-note"><i class="fa-solid fa-shield-halved"></i> Check platform and publisher information before installing.</span>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="ae-product-hero-copy">
+            <div class="product-breadcrumb"><span>FISTENGINE STORE</span><i class="fa-solid fa-chevron-right"></i><strong id="detailsBreadcrumbType">PRODUCT DETAILS</strong></div>
+
+            <div id="feMmTopHeader" hidden>
+              <div class="fe-mm-post-tags" id="feMmPostTags"></div>
+              <h2 class="fe-mm-post-title" id="feMmPostTitle">Download Title</h2>
+              <div class="fe-mm-post-meta">
+                <span><i class="fa-regular fa-calendar"></i><strong id="feMmYearMeta">—</strong></span>
+                <span><i class="fa-solid fa-film"></i><strong id="feMmQualityMeta">HD</strong></span>
+                <span><i class="fa-solid fa-language"></i><strong id="feMmLangMeta">Original</strong></span>
+              </div>
+              <p class="fe-mm-intro-check"><i class="fa-solid fa-square-check"></i>Download <strong id="feMmIntroName">Title</strong> with full details, media previews, and available links below.</p>
+              <div class="fe-mm-site-note"><strong>FistEngine Entertainment</strong> — Discover movies, anime, dramas, and series with their available details and previews.</div>
+              <div class="fe-mm-poster-card">
+                <img id="feMmPosterImg" src="logo.png" alt="Entertainment poster">
+                <div class="fe-mm-poster-info" id="feMmPosterInfo">
+                  <h2 id="feMmCardTitle">Title</h2>
+                  <div class="fe-mm-poster-sub" id="feMmCardSub">Category · Year</div>
+                  <div class="fe-mm-rating-row" id="feMmCardRating"><i class="fa-solid fa-star"></i><span>Rating</span></div>
+                  <p class="fe-mm-poster-bio" id="feMmCardBio"></p>
+                  <button type="button" class="details-wishlist-toggle fe-mm-wishlist-toggle" id="feMmWishlistBtn" aria-pressed="false" title="Add to wishlist"><i class="fa-regular fa-heart" aria-hidden="true"></i><span>Add to Wishlist</span></button>
+                </div>
+              </div>
+              <h3 class="fe-mm-section-heading">Title Info</h3>
+              <ul class="fe-mm-info-list" id="feMmInfoList"></ul>
+            </div>
+
+            <section class="ae-product-heading">
               <div class="details-title">
                 <div class="ae-product-kicker">FISTENGINE STORE LISTING</div>
                 <h1 id="detailsName">Product name</h1>
                 <div id="detailsDeveloper" class="details-developer">Developer</div>
-                <div class="details-badges">
+                <div class="fe-ag-pills">
+                  <span class="fe-ag-pill version" id="feAgVersionPill">LATEST</span>
+                  <span class="fe-ag-pill" id="feAgSizePill">—</span>
+                  <span class="fe-ag-pill" id="feAgPlatPill">PC / Android</span>
+                  <span class="fe-ag-pill rating" id="detailsRating"></span>
                   <span id="detailsCategory" class="details-badge">Apps</span>
-                  <span id="detailsRating" class="details-badge rating"></span>
                   <span id="detailsDownloads" class="details-badge"></span>
                   <span id="detailsFeatured" class="details-badge featured-badge" style="display:none"><i class="fa-solid fa-star"></i> Featured</span>
                 </div>
               </div>
-            </div>
-            <div class="ae-product-hero-action">
-              <a id="detailsDownload" class="details-download" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download</a>
-              <button type="button" class="details-wishlist-toggle" id="detailsWishlistButton" aria-pressed="false" title="Add to wishlist"><i class="fa-regular fa-heart" aria-hidden="true"></i><span>Add to Wishlist</span></button>
-              <div id="detailsDownloadMirrors" class="details-download-mirrors" hidden aria-label="Additional download links"></div>
-              <span class="ae-safe-note"><i class="fa-solid fa-shield-halved"></i> Check platform and publisher information before installing.</span>
-            </div>
-          </section>
-          <section class="details-section" id="detailsDescriptionSection"><div class="ae-section-heading"><span>ABOUT</span><h2>About this product</h2></div><p id="detailsDescription"></p></section>
-        </div>
-        <aside class="ae-product-spec-column">
-          <section class="ae-hero-video-card" id="detailsHeroVideoCard" aria-label="Product video preview" hidden>
-            <div class="ae-hero-video-heading">
-              <div class="ae-hero-video-heading-copy">
-                <span class="ae-hero-video-eyebrow"><i class="fa-solid fa-circle-play"></i> FISTENGINE PREVIEW</span>
-                <strong>Watch it in action</strong>
-              </div>
-              <span class="ae-hero-video-count" id="detailsHeroVideoIndex">01 / 01</span>
-            </div>
-            <div class="ae-hero-video-frame">
-              <video id="detailsHeroVideo" controlsList="nodownload" disablePictureInPicture muted autoplay loop playsinline preload="metadata" aria-label="Muted product video preview"></video>
+            </section>
 
-              <span class="ae-hero-video-watermark"><i class="fa-solid fa-sparkles"></i> LIVE PREVIEW</span>
+            <section class="details-section" id="detailsDescriptionSection">
+              <div class="ae-section-heading"><span id="detailsAboutKicker">ABOUT</span><h2 id="detailsAboutHeading">About this product</h2></div>
+              <p id="detailsDescription"></p>
+            </section>
+
+            <div class="fe-ag-meta-grid" id="feAgMetaGrid">
+              <div class="fe-ag-meta-chip"><span>Developer</span><strong id="feAgDevChip">—</strong></div>
+              <div class="fe-ag-meta-chip"><span>Version</span><strong id="detailsVersion">—</strong></div>
+              <div class="fe-ag-meta-chip"><span>Size</span><strong id="detailsSize">—</strong></div>
+              <div class="fe-ag-meta-chip"><span>Platform</span><strong id="detailsPlatform">—</strong></div>
+              <div class="fe-ag-meta-chip" data-fe-meta="publisher"><span>Publisher</span><strong id="detailsPublisher">—</strong></div>
+              <div class="fe-ag-meta-chip" data-fe-meta="release"><span>Released</span><strong id="detailsReleaseDate">—</strong></div>
+              <div class="fe-ag-meta-chip" data-fe-meta="updated"><span>Last updated</span><strong id="detailsUpdatedDate">—</strong></div>
+              <div class="fe-ag-meta-chip" data-fe-meta="source"><span>Listing source</span><strong id="detailsSource">—</strong></div>
             </div>
-          </section>
-          <div class="ae-spec-cover" id="detailsSpecCover"><img id="detailsSpecCoverImage" alt=""><div class="ae-spec-cover-shade"></div><div class="ae-spec-cover-caption"><span>AVAILABLE ON FISTENGINE</span><strong id="detailsCoverName">Product name</strong></div></div>
-          <div class="ae-spec-panel"><div class="ae-spec-panel-heading"><i class="fa-solid fa-circle-info"></i><span>Product information</span></div>
-            <div class="ae-product-stats">
-              <div class="details-stat"><span>VERSION</span><strong id="detailsVersion">—</strong></div>
-              <div class="details-stat"><span>DOWNLOAD SIZE</span><strong id="detailsSize">—</strong></div>
-              <div class="details-stat"><span>PLATFORM</span><strong id="detailsPlatform">—</strong></div>
-              <div class="details-stat"><span>RATING</span><strong id="detailsRatingSpec">—</strong></div>
-            </div>
-            <div id="detailsEntertainmentMeta" class="fe-product-ent-meta" hidden>
-              <div><span>RUNTIME</span><strong id="detailsEntertainmentRuntime">—</strong></div>
-              <div><span>STATUS</span><strong id="detailsEntertainmentStatus">—</strong></div>
-              <div><span>COUNTRY / ORIGIN</span><strong id="detailsEntertainmentCountry">—</strong></div>
-              <div><span>SEASONS &amp; EPISODES</span><strong id="detailsEntertainmentEpisodes">—</strong></div>
-              <p id="detailsEntertainmentTagline" hidden></p>
-              <p id="detailsEntertainmentCast" hidden></p>
-              <a id="detailsImdbLink" href="#" target="_blank" rel="noopener noreferrer" hidden><i class="fa-brands fa-imdb"></i> View on IMDb</a>
-            </div>
-            <div class="ae-spec-footnote"><i class="fa-solid fa-circle-check"></i><span>Review version and compatibility details before downloading.</span></div>
+
+            <section class="details-section ae-tags-wrap" style="border:0;padding:0;margin:10px 0 0;">
+              <div id="detailsTags" class="details-tags"></div>
+            </section>
+
           </div>
-          <div class="ae-aside-card"><div class="ae-aside-card-title"><i class="fa-solid fa-cloud-arrow-down"></i> Download information</div><p>Use the download button to open the file or official source supplied by the publisher.</p><div class="ae-aside-line"><i class="fa-solid fa-laptop-mobile"></i><span id="detailsCompatibilityLine">Compatibility details are listed above</span></div><div class="ae-aside-line"><i class="fa-solid fa-code-branch"></i><span id="detailsVersionLine">Version details are listed above</span></div></div>
-        </aside>
-      </section>
 
-      <section class="ae-product-showcase">
-        <div class="ae-product-media-column">
-          <div class="ae-media-label"><span>MEDIA &amp; GAMEPLAY</span><span id="detailsMediaCount">MEDIA PREVIEW</span></div>
-          <div class="ae-video-stage" id="detailsVideoStage">
-            <video id="detailsVideo" class="ae-product-video" controls controlsList="nodownload" disablePictureInPicture autoplay muted playsinline preload="metadata"></video>
+          <!-- Hidden legacy data targets retained for existing JavaScript compatibility. -->
+          <aside class="ae-product-spec-column" hidden>
+            <section class="ae-hero-video-card" id="detailsHeroVideoCard" hidden><video id="detailsHeroVideo"></video><span id="detailsHeroVideoIndex"></span></section>
+            <div class="ae-spec-cover" id="detailsSpecCover"><img id="detailsSpecCoverImage" alt=""><strong id="detailsCoverName"></strong></div>
+            <strong id="detailsRatingSpec"></strong>
+            <div id="detailsEntertainmentMeta" hidden><strong id="detailsEntertainmentRuntime"></strong><strong id="detailsEntertainmentStatus"></strong><strong id="detailsEntertainmentCountry"></strong><strong id="detailsEntertainmentEpisodes"></strong><p id="detailsEntertainmentTagline"></p><p id="detailsEntertainmentCast"></p><a id="detailsImdbLink"></a></div>
+            <span id="detailsCompatibilityLine"></span><span id="detailsVersionLine"></span>
+          </aside>
+        </section>
 
-            <div id="detailsMediaFallback" class="ae-media-fallback" hidden><img id="detailsMediaFallbackImage" alt=""><span><i class="fa-regular fa-images"></i> Product preview</span></div>
-            <div id="detailsVideoEmpty" class="ae-video-empty" hidden><i class="fa-solid fa-clapperboard"></i><strong>Media coming soon</strong><span>Add YouTube, Vimeo or direct MP4/WebM preview links from the FistEngine admin panel.</span></div>
+        <section class="ae-product-showcase" id="feProductMediaSection">
+          <div class="ae-product-media-column">
+            <div class="ae-media-label"><span>MEDIA &amp; GAMEPLAY</span><span id="detailsMediaCount">MEDIA PREVIEW</span></div>
+            <div class="ae-video-stage" id="detailsVideoStage">
+              <video id="detailsVideo" class="ae-product-video" controls controlsList="nodownload" disablePictureInPicture autoplay muted playsinline preload="metadata"></video>
+              <div id="detailsMediaFallback" class="ae-media-fallback" hidden><img id="detailsMediaFallbackImage" alt=""><span><i class="fa-regular fa-images"></i> Product preview</span></div>
+              <div id="detailsVideoEmpty" class="ae-video-empty" hidden><i class="fa-solid fa-clapperboard"></i><strong>Media coming soon</strong><span>Add YouTube, Vimeo, or direct MP4/WebM preview links from the FistEngine admin panel.</span></div>
+            </div>
+            <div id="detailsVideoPlaylist" class="ae-video-playlist" aria-label="Video previews"></div>
+            <div id="detailsScreenshotRail" class="ae-screenshot-rail" aria-label="Screenshot thumbnails"></div>
           </div>
-          <div id="detailsVideoPlaylist" class="ae-video-playlist" aria-label="Video previews"></div>
-          <div id="detailsScreenshotRail" class="ae-screenshot-rail" aria-label="Screenshot thumbnails"></div>
-        </div>
-        
-      </section>
+        </section>
 
-      <section class="ae-product-lower">
-        <div class="ae-product-overview">
-          
-          <section class="details-section" id="detailsWhatsNewSection"><div class="ae-section-heading"><span>UPDATE</span><h2>What's new</h2></div><p id="detailsWhatsNew"></p></section>
-          <section class="details-section ae-tags-wrap"><div class="ae-section-heading"><span>DISCOVER</span><h2>Tags</h2></div><div id="detailsTags" class="details-tags"></div></section>
-        </div>
-      </section>
+        <section class="ae-product-lower">
+          <div class="ae-product-overview">
+            <section class="details-section" id="detailsWhatsNewSection"><div class="ae-section-heading"><span>UPDATE</span><h2>What's new</h2></div><p id="detailsWhatsNew"></p></section>
+          </div>
+        </section>
 
-      <section class="details-section ae-screenshots-section" id="detailsScreenshotsSection"><div class="ae-section-heading"><span>GALLERY</span><h2>Screenshots &amp; artwork</h2></div><div id="detailsScreenshots" class="details-screenshots"></div></section>
+        <section class="details-section" id="detailsRequirementsSection" hidden><div class="ae-section-heading"><span>DETAILS</span><h2>Requirements &amp; compatibility</h2></div><p id="detailsRequirements"></p></section>
+        <section class="details-section ae-screenshots-section" id="detailsScreenshotsSection"><div class="ae-section-heading"><span>GALLERY</span><h2>Screenshots &amp; artwork</h2></div><div id="detailsScreenshots" class="details-screenshots"></div></section>
+
+        <section id="feRelatedProductsSection" class="fe-related-products" aria-labelledby="feRelatedProductsTitle" hidden>
+          <div class="fe-related-heading">
+            <div><span id="feRelatedKicker">MATCHED BY TAGS</span><h2 id="feRelatedProductsTitle">You may also like</h2><p>Discover more titles with similar tags, genres, or categories.</p></div>
+            <span class="fe-related-count" id="feRelatedCount"></span>
+          </div>
+          <div id="feRelatedProductsGrid" class="fe-related-grid"></div>
+        </section>
+      </div>
+
+      <aside class="fe-mm-sidebar" id="feMmSidebar" aria-label="FistEngine information and links">
+        <div class="fe-mm-widget fe-mm-search-widget">
+          <h4 class="fe-mm-widget-title">Search Entertainment</h4>
+          <form class="fe-mm-sidebar-search" id="feMmSidebarSearchForm">
+            <input type="search" id="feMmSidebarSearchInput" placeholder="Search titles, genres, tags…">
+            <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </form>
+          <p class="fe-mm-widget-note">Search across Anime, Movies, Drama and Series. Results are grouped by category.</p>
+        </div>
+
+        <div class="fe-mm-widget fe-mm-about-widget">
+          <h4 class="fe-mm-widget-title">About FistEngine</h4>
+          <p class="fe-mm-about-copy">FistEngine brings games, apps, PC software and entertainment together in one place. Explore titles, check available details and previews, and discover something new.</p>
+          <a class="fe-mm-text-link" href="index.html"><i class="fa-solid fa-compass"></i> Explore the store <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="fe-mm-widget fe-mm-social-widget">
+          <h4 class="fe-mm-widget-title">Follow FistEngine</h4>
+          <a href="https://x.com/fistenginepak" target="_blank" rel="noopener noreferrer" class="fe-mm-social-link fe-mm-social-x">
+            <span class="fe-mm-social-icon"><i class="fa-brands fa-x-twitter"></i></span>
+            <span><strong>X / Twitter</strong><small>@fistenginepak · News and updates</small></span>
+            <i class="fa-solid fa-arrow-up-right-from-square fe-mm-social-arrow"></i>
+          </a>
+          <a href="https://instagram.com/fistengine" target="_blank" rel="noopener noreferrer" class="fe-mm-social-link fe-mm-social-instagram">
+            <span class="fe-mm-social-icon"><i class="fa-brands fa-instagram"></i></span>
+            <span><strong>Instagram</strong><small>Updates and store highlights</small></span>
+            <i class="fa-solid fa-arrow-up-right-from-square fe-mm-social-arrow"></i>
+          </a>
+        </div>
+
+        <div class="fe-mm-widget fe-mm-pages-widget">
+          <h4 class="fe-mm-widget-title">Useful Pages</h4>
+          <nav class="fe-mm-page-links" aria-label="FistEngine pages">
+            <a href="index.html"><i class="fa-solid fa-store"></i><span>Store Home</span><i class="fa-solid fa-chevron-right"></i></a>
+            <a href="privacy-policy.html"><i class="fa-solid fa-shield-halved"></i><span>Privacy Policy</span><i class="fa-solid fa-chevron-right"></i></a>
+            <a href="terms.html"><i class="fa-solid fa-file-contract"></i><span>Terms of Service</span><i class="fa-solid fa-chevron-right"></i></a>
+            <a href="contact.html"><i class="fa-regular fa-envelope"></i><span>Contact &amp; Support</span><i class="fa-solid fa-chevron-right"></i></a>
+          </nav>
+          <p class="fe-mm-widget-note">Always review the publisher and destination of an external link before downloading or installing a file.</p>
+        </div>
+
+        <div class="fe-mm-widget fe-mm-category-widget">
+          <h4 class="fe-mm-widget-title">Entertainment Categories</h4>
+          <div class="fe-mm-cat-cloud">
+            <button type="button" class="fe-mm-cat-chip" data-mm-cat="anime">Anime</button>
+            <button type="button" class="fe-mm-cat-chip" data-mm-cat="movies">Movies</button>
+            <button type="button" class="fe-mm-cat-chip" data-mm-cat="drama">Drama</button>
+            <button type="button" class="fe-mm-cat-chip" data-mm-cat="series">Series</button>
+          </div>
+        </div>
+      </aside>
     </main>
     <footer class="ae-product-footer"><span>FistEngine Store · Discover your next favourite.</span><span>Publisher details and download availability may change.</span></footer>
   </div>
@@ -4787,14 +5463,30 @@ document.getElementById("bannerSignUpBtn")?.addEventListener("click", () => open
                 size: String(product?.size || ""),
                 android: String(product?.android || ""),
                 homepage: String(product?.homepage || product?.url || ""),
-                detailsBackground: String(product?.detailsBackground || product?.detailsBackgroundUrl || ""),
+                detailsBackground: String(product?.detailsBackground || product?.detailsBackgroundUrl || product?.backgroundImage || ""),
+                publisher: String(product?.publisher || product?.vendor || ""),
+                releaseDate: String(product?.releaseDate || product?.released || ""),
+                updatedAt: String(product?.updatedAt || product?.lastUpdated || ""),
+                requirements: String(product?.requirements || product?.systemRequirements || ""),
+                license: String(product?.license || product?.licenseType || ""),
                 description: String(product?.description || ""),
-                whatsNew: String(product?.whatsNew || ""),
+                whatsNew: String(product?.whatsNew || product?.changelog || product?.releaseNotes || ""),
                 screenshots: list(product?.screenshots),
                 videos: list(product?.videos || product?.videoUrls),
                 featured: Boolean(product?.featured), verified: product?.verified !== false,
                 homepageSection: String(product?.homepageSection || ""),
                 tags: list(product?.tags),
+                searchTags: list(product?.searchTags),
+                genres: list(product?.genres),
+                requirements: String(product?.requirements || product?.systemRequirements || product?.minimumRequirements || ""),
+                minimumRequirements: product?.minimumRequirements || product?.minimumSystemRequirements || "",
+                recommendedRequirements: product?.recommendedRequirements || product?.recommendedSystemRequirements || "",
+                operatingSystem: String(product?.operatingSystem || product?.requiredOS || ""),
+                processor: String(product?.processor || product?.cpu || ""),
+                memory: String(product?.memory || product?.ram || ""),
+                graphics: String(product?.graphics || product?.gpu || ""),
+                storage: String(product?.storage || product?.diskSpace || ""),
+                directx: String(product?.directx || product?.directX || ""),
                 source: String(product?.source || "FistEngine"),
                 sourceLabel: String(product?.sourceLabel || ""),
                 external: Boolean(product?.external),
@@ -4850,10 +5542,10 @@ document.getElementById("bannerSignUpBtn")?.addEventListener("click", () => open
             const count = wishlistIds.size;
             const topCount = document.getElementById("topWishlistCount");
             const sidebarCount = document.getElementById("sidebarWishlistCount");
-            const entertainmentSidebarCount = document.getElementById("entSidebarWishlistCount");
+            const entertainmentSidebarCounts = document.querySelectorAll("#entSidebarWishlistCount, #entSidebarWishlistCountSecondary");
             if (topCount) topCount.textContent = String(count);
             if (sidebarCount) sidebarCount.textContent = String(count);
-            if (entertainmentSidebarCount) entertainmentSidebarCount.textContent = String(count);
+            entertainmentSidebarCounts.forEach(node => { node.textContent = String(count); });
             document.querySelectorAll(".app-wishlist-toggle").forEach(button => {
                 const key = button.dataset.wishlistKey;
                 const saved = Boolean(key && wishlistIds.has(key));
@@ -4865,8 +5557,7 @@ document.getElementById("bannerSignUpBtn")?.addEventListener("click", () => open
                     ? '<i class="fa-solid fa-heart" aria-hidden="true"></i>'
                     : '<i class="fa-regular fa-heart" aria-hidden="true"></i>';
             });
-            const detailsButton = document.getElementById("detailsWishlistButton");
-            if (detailsButton) {
+            document.querySelectorAll(".details-wishlist-toggle").forEach(detailsButton => {
                 const key = detailsButton.dataset.wishlistKey;
                 const saved = Boolean(key && wishlistIds.has(key));
                 detailsButton.classList.toggle("is-saved", saved);
@@ -4875,7 +5566,7 @@ document.getElementById("bannerSignUpBtn")?.addEventListener("click", () => open
                 detailsButton.innerHTML = saved
                     ? '<i class="fa-solid fa-heart" aria-hidden="true"></i><span>Saved to Wishlist</span>'
                     : '<i class="fa-regular fa-heart" aria-hidden="true"></i><span>Add to Wishlist</span>';
-            }
+            });
         }
 
         function wishlistAppsForView() {
@@ -5012,6 +5703,9 @@ document.getElementById("bannerSignUpBtn")?.addEventListener("click", () => open
         document.getElementById("topWishlistButton")?.addEventListener("click", openWishlistView);
         document.getElementById("detailsWishlistButton")?.addEventListener("click", () => {
             if (activeDetailsProduct) toggleWishlist(activeDetailsProduct, document.getElementById("detailsWishlistButton"));
+        });
+        document.getElementById("feMmWishlistBtn")?.addEventListener("click", () => {
+            if (activeDetailsProduct) toggleWishlist(activeDetailsProduct, document.getElementById("feMmWishlistBtn"));
         });
 
         onAuthStateChanged(auth, user => {
@@ -5164,6 +5858,48 @@ document.getElementById("bannerSignUpBtn")?.addEventListener("click", () => open
                                 data.developer ||
                                 "FistEngine Developer",
 
+                            publisher:
+                                data.publisher || data.vendor || data.company || "",
+
+                            releaseDate:
+                                data.releaseDate || data.release_date || data.released || data.release || "",
+
+                            updatedAt:
+                                data.updatedAt || data.lastUpdated || data.last_updated || "",
+
+                            requirements:
+                                data.requirements || data.systemRequirements || data.minimumRequirements || data.minimumSystemRequirements || "",
+
+                            systemRequirements:
+                                data.systemRequirements || "",
+
+                            minimumRequirements:
+                                data.minimumRequirements || data.minimumSystemRequirements || data.minRequirements || "",
+
+                            recommendedRequirements:
+                                data.recommendedRequirements || data.recommendedSystemRequirements || data.recommendedSpecs || "",
+
+                            operatingSystem:
+                                data.operatingSystem || data.requiredOS || data.supportedOS || data.os || "",
+
+                            processor:
+                                data.processor || data.cpu || "",
+
+                            memory:
+                                data.memory || data.ram || "",
+
+                            graphics:
+                                data.graphics || data.gpu || "",
+
+                            storage:
+                                data.storage || data.diskSpace || data.driveSpace || "",
+
+                            directx:
+                                data.directx || data.directX || "",
+
+                            license:
+                                data.license || data.licenseType || "",
+
                             category:
                                 data.category ||
                                 "Apps",
@@ -5214,14 +5950,14 @@ document.getElementById("bannerSignUpBtn")?.addEventListener("click", () => open
                                 data.homepage || data.website || data.websiteUrl || "",
 
                             detailsBackground:
-                                data.detailsBackground || data.detailsBackgroundUrl || "",
+                                data.detailsBackground || data.detailsBackgroundUrl || data.backgroundImage || data.coverUrl || "",
 
                             description:
-                                data.description ||
+                                data.description || data.overview || data.summary ||
                                 "",
 
                             whatsNew:
-                                data.whatsNew ||
+                                data.whatsNew || data.changelog || data.releaseNotes ||
                                 "",
 
                             screenshots:
@@ -5254,11 +5990,19 @@ topHeroBanner: Boolean(data.topHeroBanner),
                                 "",
 
                             tags:
-                                Array.isArray(
-                                    data.tags
-                                )
+                                Array.isArray(data.tags)
                                     ? data.tags
-                                    : [],
+                                    : String(data.tags || "").split(/[;,]/).map(tag => tag.trim()).filter(Boolean),
+
+                            searchTags:
+                                Array.isArray(data.searchTags)
+                                    ? data.searchTags
+                                    : String(data.searchTags || data.search_tags || "").split(/[;,]/).map(tag => tag.trim()).filter(Boolean),
+
+                            genres:
+                                Array.isArray(data.genres)
+                                    ? data.genres
+                                    : String(data.genres || data.genre || "").split(/[;,]/).map(tag => tag.trim()).filter(Boolean),
 
                             source: "FistEngine",
                             sourceLabel: "",
@@ -5651,8 +6395,8 @@ card.dataset.size = String(app.size || "");
 
         function openAppDetails(app) {
             activeDetailsProduct = app;
-            const detailsWishlistButton = document.getElementById("detailsWishlistButton");
-            if (detailsWishlistButton) detailsWishlistButton.dataset.wishlistKey = wishlistKey(app);
+            const detailsWishlistButtons = document.querySelectorAll(".details-wishlist-toggle");
+            detailsWishlistButtons.forEach(button => { button.dataset.wishlistKey = wishlistKey(app); });
             updateWishlistUI();
 
             const modal =
@@ -5821,6 +6565,46 @@ card.dataset.size = String(app.size || "");
                 "Platform"
             );
 
+            const setMetaText = (id, value) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const text = value === null || value === undefined ? "" : String(value).trim();
+                el.textContent = text;
+                const tile = el.closest(".fe-ag-meta-chip");
+                if (tile) tile.hidden = !text;
+            };
+            const readableDate = value => {
+                if (!value) return "";
+                if (typeof value === "string" || typeof value === "number") return String(value).trim();
+                if (value instanceof Date && !Number.isNaN(value.getTime())) return value.toLocaleDateString();
+                if (typeof value.toDate === "function") {
+                    const date = value.toDate();
+                    return date instanceof Date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString() : "";
+                }
+                if (typeof value.seconds === "number") {
+                    const date = new Date(value.seconds * 1000);
+                    return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString();
+                }
+                return "";
+            };
+            setMetaText("detailsPublisher", app.publisher || app.vendor || "");
+            setMetaText("detailsReleaseDate", readableDate(app.releaseDate || app.released || app.year));
+            setMetaText("detailsUpdatedDate", readableDate(app.updatedAt || app.lastUpdated || app.updated));
+            setMetaText("detailsSource", app.sourceLabel || app.source || "");
+
+            const homepageButton = document.getElementById("detailsHomepage");
+            if (homepageButton) {
+                const rawHomepage = String(app.homepage || app.website || "").trim();
+                let validHomepage = "";
+                try {
+                    const parsedHomepage = new URL(rawHomepage, window.location.href);
+                    if (rawHomepage && (parsedHomepage.protocol === "http:" || parsedHomepage.protocol === "https:")) validHomepage = parsedHomepage.href;
+                } catch (_) { validHomepage = ""; }
+                homepageButton.hidden = !validHomepage;
+                if (validHomepage) homepageButton.href = validHomepage;
+                else homepageButton.removeAttribute("href");
+            }
+
             setDetailsSection(
                 "detailsDescriptionSection",
                 description,
@@ -5828,16 +6612,28 @@ card.dataset.size = String(app.size || "");
                 "No description has been added for this app yet."
             );
 
-            setDetailsSection(
-                "detailsWhatsNewSection",
-                whatsNew,
-                app.whatsNew,
-                "No update information has been added yet."
-            );
-            if (isEntertainmentProduct && !String(app.whatsNew || "").trim()) {
-                const whatsNewSection = document.getElementById("detailsWhatsNewSection");
-                if (whatsNewSection) whatsNewSection.style.display = "none";
+            const whatsNewSection = document.getElementById("detailsWhatsNewSection");
+            const whatsNewHeading = whatsNewSection?.querySelector("h2");
+            const whatsNewKicker = whatsNewSection?.querySelector(".ae-section-heading span");
+            const notes = String(app.whatsNew || app.changelog || app.releaseNotes || "").trim();
+
+            if (!isEntertainmentProduct) {
+                // This space is intentionally used for real system specifications, not a changelog.
+                const specs = feBuildSystemRequirements(app);
+                if (whatsNewHeading) whatsNewHeading.textContent = "System Requirements";
+                if (whatsNewKicker) whatsNewKicker.textContent = "SYSTEM SPECS";
+                if (whatsNew) whatsNew.textContent = specs;
+                if (whatsNewSection) whatsNewSection.style.display = "block";
+            } else {
+                if (whatsNewHeading) whatsNewHeading.textContent = "What's New";
+                if (whatsNewKicker) whatsNewKicker.textContent = "UPDATE";
+                if (whatsNew) whatsNew.textContent = notes;
+                if (whatsNewSection) whatsNewSection.style.display = notes ? "block" : "none";
             }
+
+            // Requirements live in the main information area above so they aren't duplicated below.
+            const legacyRequirementsSection = document.getElementById("detailsRequirementsSection");
+            if (legacyRequirementsSection) legacyRequirementsSection.hidden = true;
 
             const featured =
                 document.getElementById(
@@ -6025,21 +6821,10 @@ card.dataset.size = String(app.size || "");
                     }
                 } else {
                     if (embedFrame) { embedFrame.hidden = true; embedFrame.src = "about:blank"; }
-                                        video.hidden = false;
-                    fetch(selectedVideo.url)
-                        .then(res => res.blob())
-                        .then(blob => {
-                            const blobUrl = URL.createObjectURL(blob);
-                            video.src = blobUrl;
-                            video.load();
-                            const playAttempt = video.play();
-                            if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(() => {});
-                        })
-                        .catch(() => {
-                            video.src = selectedVideo.url;
-                            video.load();
-                        });
-
+                    video.hidden = false;
+                    video.src = selectedVideo.url;
+                    video.load();
+                    const playAttempt = video.play();
                     if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(() => {});
                     // The upper-right looping preview is only used for direct media files.
                     if (heroVideo && heroVideoCard) {
@@ -6207,9 +6992,10 @@ card.dataset.size = String(app.size || "");
                         link.className = "details-download-mirror";
                         link.style.cursor = "pointer";
                         link.addEventListener("click", () => window.open(parsed.href, "_blank", "noopener,noreferrer"));
-                        const label = customLabel || `Mirror ${index + 1}`;
-                        link.innerHTML = `<i class="fa-solid fa-arrow-up-right-from-square"></i> ${escapeHTML(label)}`;
+                                                const label = customLabel || `Mirror ${index + 1}`;
+                        link.innerHTML = `<i class="fa-solid fa-download"></i> ${escapeHTML(label)}`;
                         mirrorWrap.appendChild(link);
+
 
                     } catch (_) { /* Ignore invalid external links. */ }
                 });
@@ -6239,9 +7025,155 @@ card.dataset.size = String(app.size || "");
             }
 
 
+                        const productPage = modal.querySelector(".ae-product-page");
+            if (productPage) {
+                productPage.classList.toggle("is-ent-layout", isEntertainmentProduct);
+            }
+
+            // 1. Fill AnkerGames Pills & Chips (Apps / Games / PC Software)
+            const agVer = document.getElementById("feAgVersionPill");
+            const agSize = document.getElementById("feAgSizePill");
+            const agPlat = document.getElementById("feAgPlatPill");
+            const agDev = document.getElementById("feAgDevChip");
+            if (agVer) agVer.textContent = app.version ? `V ${app.version}` : "LATEST";
+            if (agSize) agSize.textContent = app.size || "Free";
+            if (agPlat) agPlat.textContent = app.android || inferContentType(app);
+            if (agDev) agDev.textContent = app.developer || "FistEngine";
+
+            const trailerJumpBtn = document.getElementById("feAgWatchTrailerBtn");
+            if (trailerJumpBtn) {
+                trailerJumpBtn.onclick = () => {
+                    document.getElementById("feProductMediaSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                };
+            }
+
+                        // 2. Fill MoviesMod Layout & Sidebar (Entertainment Only)
+            const mmHeader = document.getElementById("feMmTopHeader");
+            const downloadsBox = document.getElementById("feDownloadsContainer");
+            const aboutKicker = document.getElementById("detailsAboutKicker");
+            const aboutHeading = document.getElementById("detailsAboutHeading");
+            const breadcrumbType = document.getElementById("detailsBreadcrumbType");
+
+            if (mmHeader) mmHeader.hidden = !isEntertainmentProduct;
+            if (downloadsBox) {
+                downloadsBox.classList.toggle("fe-mm-downloads-box", isEntertainmentProduct);
+                if (isEntertainmentProduct) {
+                    const entertainmentInfo = document.getElementById("feMmPosterInfo");
+                    const entertainmentWishlist = document.getElementById("feMmWishlistBtn");
+                    if (entertainmentInfo && entertainmentWishlist) entertainmentInfo.insertBefore(downloadsBox, entertainmentWishlist.nextSibling);
+                } else {
+                    const posterColumn = document.querySelector("#appDetailsModal .fe-ag-poster-col");
+                    const appWishlist = document.getElementById("detailsWishlistButton");
+                    if (posterColumn && appWishlist) posterColumn.insertBefore(downloadsBox, appWishlist.nextSibling);
+                }
+            }
+            if (aboutKicker) aboutKicker.textContent = isEntertainmentProduct ? "STORYLINE" : "ABOUT";
+            if (aboutHeading) aboutHeading.textContent = isEntertainmentProduct ? "Storyline:" : "About this product";
+            if (breadcrumbType) breadcrumbType.textContent = isEntertainmentProduct ? "ENTERTAINMENT" : "PRODUCT DETAILS";
+
+            if (isEntertainmentProduct) {
+                const putText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+                putText("feMmPostTitle", `Download ${app.name}${app.year ? ` (${app.year})` : ""}${app.language ? ` [${app.language}]` : ""}${app.quality ? ` ${app.quality}` : ""}`);
+                putText("feMmYearMeta", app.year || "2026");
+                putText("feMmQualityMeta", app.quality || "HD");
+                putText("feMmLangMeta", app.language || "Original");
+                putText("feMmIntroName", app.name);
+                putText("feMmCardTitle", `${app.name}${app.year ? ` (${app.year})` : ""}`);
+                putText("feMmCardSub", [app.category, app.runtime, app.country].filter(Boolean).join(" | "));
+                putText("feMmCardBio", app.tagline || app.description || "");
+
+                const mmPoster = document.getElementById("feMmPosterImg");
+                if (mmPoster) {
+                    mmPoster.src = app.icon || safeBackgroundUrl || "logo.png";
+                    mmPoster.onerror = function () { this.onerror = null; this.src = "logo.png"; };
+                }
+
+                const mmRating = document.getElementById("feMmCardRating");
+                if (mmRating) {
+                    mmRating.innerHTML = `<i class="fa-solid fa-star"></i> <span>Rating: ${escapeHTML(String(app.rating || "N/A"))}</span>`;
+                }
+
+                const mmTags = document.getElementById("feMmPostTags");
+                if (mmTags) {
+                    const tagList = [app.quality, app.year, app.language, app.category, ...(Array.isArray(app.tags) ? app.tags : [])].filter(Boolean);
+                    mmTags.innerHTML = `<i class="fa-solid fa-tags"></i> ${tagList.map(t => escapeHTML(String(t))).join(", ")}`;
+                }
+
+                const infoList = document.getElementById("feMmInfoList");
+                if (infoList) {
+                    const rows = [
+                        ["Full Name", app.name],
+                        ["Original Title", app.originalTitle],
+                        ["Released", app.releaseDate || app.year],
+                        ["Duration", app.runtime],
+                        ["Language", app.language],
+                        ["Subtitles", app.subtitles],
+                        ["File Size", app.fileSize || app.size],
+                        ["Quality", app.quality],
+                        ["Format", app.format],
+                        ["Genres", Array.isArray(app.genres) ? app.genres.join(", ") : app.genres],
+                        ["Country", app.country],
+                        ["Status", app.status],
+                        ["Publisher / Studio", app.publisher || app.studio],
+                        ["Director", app.director],
+                        ["Creator / Writer", app.creator],
+                        ["Seasons & Episodes", app.showEpisodes ? [app.seasonCount ? `${app.seasonCount} Season(s)` : "", app.episodeCount ? `${app.episodeCount} Episode(s)` : ""].filter(Boolean).join(" · ") : ""],
+                        ["Cast", app.cast || app.actors]
+                    ].filter(([, val]) => Boolean(String(val || "").trim()));
+
+                    infoList.innerHTML = rows.map(([label, val]) => `<li><strong>${escapeHTML(label)}:</strong> ${escapeHTML(String(val))}</li>`).join("");
+                }
+
+                const sbForm = document.getElementById("feMmSidebarSearchForm");
+                const sbInput = document.getElementById("feMmSidebarSearchInput");
+                if (sbForm && !sbForm.dataset.bound) {
+                    sbForm.dataset.bound = "true";
+                    sbForm.addEventListener("submit", e => {
+                        e.preventDefault();
+                        const q = String(sbInput?.value || "").trim();
+                        if (!q) {
+                            sbInput?.focus();
+                            return;
+                        }
+
+                        // Send this search to the main, cross-category Entertainment search.
+                        // It searches Anime, Movies, Drama and Series together, not only the
+                        // category that was open when the product details were opened.
+                        closeAppDetails();
+                        enterEntertainmentMode(activeEntertainmentCategory || "anime");
+
+                        const globalSearch = document.getElementById("entertainmentGlobalSearch");
+                        const globalResults = document.getElementById("entertainmentGlobalResults");
+                        if (globalSearch) globalSearch.value = q;
+                        renderGlobalEntertainmentResults(q);
+
+                        // enterEntertainmentMode also scrolls to the top. Schedule this scroll
+                        // afterwards so the visitor lands directly on the full search results.
+                        window.requestAnimationFrame(() => {
+                            if (globalResults && !globalResults.hidden) {
+                                globalResults.scrollIntoView({
+                                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                                    block: "start"
+                                });
+                            } else {
+                                globalSearch?.focus();
+                            }
+                        });
+                    });
+                }
+                document.querySelectorAll("[data-mm-cat]").forEach(btn => {
+                    btn.onclick = () => {
+                        closeAppDetails();
+                        enterEntertainmentMode(btn.dataset.mmCat || "anime");
+                    };
+                });
+            }
+
             modal.scrollTop = 0;
-            const productPage = modal.querySelector(".ae-product-page");
+
+
             if (productPage) productPage.scrollTop = 0;
+            renderRelatedProducts(app);
             modal.classList.add("open");
             modal.setAttribute("aria-hidden", "false");
             document.body.classList.add("details-open");
@@ -6249,6 +7181,192 @@ card.dataset.size = String(app.size || "");
 
         }
 
+
+        function feReadableFieldLabel(key) {
+            return String(key || "")
+                .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+                .replace(/[_-]+/g, " ")
+                .replace(/^\s+|\s+$/g, "")
+                .replace(/\b(cpu|gpu|ram|os|api|directx)\b/gi, word => word.toUpperCase())
+                .replace(/\b\w/g, char => char.toUpperCase());
+        }
+
+        function feRequirementValueToText(value, indent = "") {
+            if (value === null || value === undefined || value === "") return "";
+            if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+                return String(value).trim();
+            }
+            if (Array.isArray(value)) {
+                return value.map(item => feRequirementValueToText(item, indent)).filter(Boolean).join(", ");
+            }
+            if (typeof value === "object") {
+                return Object.entries(value).map(([key, nested]) => {
+                    const text = feRequirementValueToText(nested, indent + "  ");
+                    return text ? `${indent}${feReadableFieldLabel(key)}: ${text}` : "";
+                }).filter(Boolean).join("\n");
+            }
+            return "";
+        }
+
+        function feBuildSystemRequirements(app) {
+            const valueOf = (...keys) => {
+                for (const key of keys) {
+                    const value = app?.[key];
+                    if (value !== null && value !== undefined && value !== "") return value;
+                }
+                return "";
+            };
+            const sections = [];
+            const minimum = valueOf("minimumRequirements", "minimumSystemRequirements", "minRequirements");
+            const recommended = valueOf("recommendedRequirements", "recommendedSystemRequirements", "recommendedSpecs");
+            const general = valueOf("systemRequirements", "requirements");
+            const addBlock = (title, value) => {
+                const text = feRequirementValueToText(value);
+                if (text) sections.push(`${title}\n${text}`);
+            };
+
+            if (minimum) addBlock("Minimum requirements", minimum);
+            if (recommended) addBlock("Recommended requirements", recommended);
+            if (general && general !== minimum && general !== recommended) {
+                // If an object already contains min/recommended groups, avoid repeating them.
+                if (typeof general !== "object" || Array.isArray(general) || (!minimum && !recommended)) {
+                    addBlock("System requirements", general);
+                } else {
+                    const remaining = { ...general };
+                    delete remaining.minimum; delete remaining.min; delete remaining.minimumRequirements; delete remaining.minimumSystemRequirements;
+                    delete remaining.recommended; delete remaining.recommendedRequirements; delete remaining.recommendedSystemRequirements;
+                    if (Object.keys(remaining).length) addBlock("Additional requirements", remaining);
+                }
+            }
+
+            const hardwareFields = [
+                ["Operating system", valueOf("operatingSystem", "requiredOS")],
+                ["Processor", valueOf("processor", "cpu")],
+                ["Memory", valueOf("memory", "ram")],
+                ["Graphics", valueOf("graphics", "gpu")],
+                ["Storage", valueOf("storage", "diskSpace", "driveSpace")],
+                ["DirectX", valueOf("directx", "directX")],
+                ["Network", valueOf("network", "networkRequirement")],
+                ["Additional notes", valueOf("additionalRequirements", "requirementsNotes")]
+            ].filter(([, value]) => value !== null && value !== undefined && value !== "");
+            if (hardwareFields.length) {
+                const alreadyListed = sections.some(section => /^(Minimum requirements|Recommended requirements|System requirements|Additional requirements)/.test(section));
+                const existing = sections.join("\n").toLowerCase();
+                const remaining = hardwareFields.filter(([label, value]) => !existing.includes(label.toLowerCase()) && !existing.includes(String(value).toLowerCase()));
+                if (remaining.length) sections.push(`${alreadyListed ? "Additional specifications" : "System specifications"}\n${remaining.map(([label, value]) => `${label}: ${feRequirementValueToText(value)}`).join("\n")}`);
+            }
+            return sections.join("\n\n") || "System requirements haven't been provided for this listing yet. Check the publisher's official page for confirmed compatibility details.";
+        }
+
+        function feSplitProductTags(value) {
+            const values = Array.isArray(value) ? value : String(value || "").split(/[;,|]/);
+            return values.map(item => String(item || "").trim()).filter(Boolean);
+        }
+
+        function feProductTags(product) {
+            return [...new Set([
+                ...feSplitProductTags(product?.tags),
+                ...feSplitProductTags(product?.searchTags),
+                ...feSplitProductTags(product?.genres),
+                ...feSplitProductTags(product?.genre),
+                ...feSplitProductTags(product?.searchText),
+                ...feSplitProductTags(product?.category),
+                ...feSplitProductTags(product?.contentType),
+                ...feSplitProductTags(product?.homepageSection)
+            ].map(tag => tag.toLowerCase().replace(/[^a-z0-9+.# ]/g, " ").replace(/\s+/g, " ").trim()).filter(tag => tag.length >= 2))];
+        }
+
+        function feProductIdentity(product) {
+            return String(product?.wishlistKey || product?.id || product?.name || product?.title || "")
+                .trim().toLowerCase().replace(/\s+/g, " ");
+        }
+
+        function renderRelatedProducts(activeProduct) {
+            const section = document.getElementById("feRelatedProductsSection");
+            const grid = document.getElementById("feRelatedProductsGrid");
+            const kicker = document.getElementById("feRelatedKicker");
+            const count = document.getElementById("feRelatedCount");
+            if (!section || !grid) return;
+
+            const isEntertainment = Boolean(activeProduct?.isEntertainment);
+            if (kicker) kicker.textContent = isEntertainment ? "SIMILAR TITLES & SEARCH TAGS" : "MATCHED BY SEARCH TAGS";
+            const activeIdentity = feProductIdentity(activeProduct);
+            const activeName = String(activeProduct?.name || activeProduct?.title || "").trim().toLowerCase();
+            const activeTags = feProductTags(activeProduct);
+            const activeCategory = String(activeProduct?.entertainmentCategory || activeProduct?.category || "").trim().toLowerCase();
+            let candidates = [];
+
+            if (isEntertainment) {
+                candidates = (Array.isArray(entertainmentItems) ? entertainmentItems : []).map(item => entertainmentAsProduct(item));
+            } else {
+                candidates = [
+                    ...(Array.isArray(manualCatalogApps) ? manualCatalogApps : []),
+                    ...(Array.isArray(automaticCatalogApps) ? automaticCatalogApps : [])
+                ].filter(item => item && !item.isEntertainment);
+            }
+
+            const seen = new Set();
+            const ranked = candidates.filter(product => {
+                if (!product) return false;
+                const identity = feProductIdentity(product);
+                const name = String(product.name || product.title || "").trim().toLowerCase();
+                if (!name || identity === activeIdentity || name === activeName) return false;
+                const unique = identity || name;
+                if (seen.has(unique)) return false;
+                seen.add(unique);
+                return true;
+            }).map(product => {
+                const tags = feProductTags(product);
+                const matches = activeTags.filter(tag => tags.includes(tag));
+                const category = String(product.entertainmentCategory || product.category || "").trim().toLowerCase();
+                let score = matches.length * 12;
+                if (activeCategory && category && activeCategory === category) score += 4;
+                if (product.featured) score += 0.5;
+                const nameTokens = String(product.name || product.title || "").toLowerCase().split(/[^a-z0-9+.#]+/).filter(word => word.length > 3);
+                const activeNameTokens = activeName.split(/[^a-z0-9+.#]+/).filter(word => word.length > 3);
+                if (nameTokens.some(word => activeNameTokens.includes(word))) score += 2;
+                return { product, matches, score, category };
+            }).sort((a, b) => b.score - a.score || String(a.product.name || "").localeCompare(String(b.product.name || ""))).slice(0, 6);
+
+            grid.replaceChildren();
+            if (!ranked.length) {
+                section.hidden = true;
+                return;
+            }
+            section.hidden = false;
+            if (count) count.textContent = `${ranked.length} PICKS`;
+
+            ranked.forEach(({ product, matches, category }) => {
+                const card = document.createElement("button");
+                card.type = "button";
+                card.className = "fe-related-card";
+                card.setAttribute("aria-label", `Open details for ${product.name || "related title"}`);
+                const cover = String(product.detailsBackground || product.backgroundUrl || product.coverUrl || product.icon || "logo.png");
+                const title = String(product.name || product.title || "Untitled");
+                const desc = String(product.description || product.overview || product.synopsis || "Explore this listing for more details.");
+                const categoryText = String(product.category || product.contentType || (isEntertainment ? "Entertainment" : "Software"));
+                const meta = isEntertainment
+                    ? [product.year, product.quality, product.language].filter(Boolean).join(" · ")
+                    : [product.version ? `v${product.version}` : "", product.size, product.android || product.platform || ""].filter(Boolean).join(" · ");
+                const reason = matches.length
+                    ? `Tags: ${matches.slice(0, 3).map(tag => tag.replace(/\b\w/g, c => c.toUpperCase())).join(", ")}`
+                    : (activeCategory && category === activeCategory ? "Same category" : "Recommended for you");
+                card.innerHTML = `
+                    <img class="fe-related-cover" src="${escapeHTML(cover)}" alt="${escapeHTML(title)} cover" loading="lazy">
+                    <span class="fe-related-copy">
+                      <span class="fe-related-category">${escapeHTML(categoryText)}</span>
+                      <strong class="fe-related-name">${escapeHTML(title)}</strong>
+                      <span class="fe-related-meta">${escapeHTML(meta || product.developer || "FistEngine listing")}</span>
+                      <span class="fe-related-reason"><i class="fa-solid fa-tags"></i> ${escapeHTML(reason)}</span>
+                      <span class="fe-related-description">${escapeHTML(desc)}</span>
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square fe-related-arrow" aria-hidden="true"></i>`;
+                const img = card.querySelector("img");
+                if (img) img.addEventListener("error", () => { img.onerror = null; img.src = "logo.png"; }, { once: true });
+                card.addEventListener("click", () => openAppDetails(product));
+                grid.appendChild(card);
+            });
+        }
 
         function setDetailsValue(
             element,
@@ -8048,8 +9166,12 @@ card.dataset.size = String(app.size || "");
 
         function entertainmentAsProduct(item) {
             const categoryName = feEntCategoryName(item.category);
+            const itemSearchTags = Array.isArray(item.searchTags) ? item.searchTags : String(item.searchTags || "").split(/[;,]/);
+            const itemGenres = Array.isArray(item.genres) ? item.genres : String(item.genres || item.genre || "").split(/[;,]/);
             const tags = [...new Set([
-                ...(Array.isArray(item.tags) ? item.tags : []),
+                ...(Array.isArray(item.tags) ? item.tags : String(item.tags || "").split(/[;,]/)),
+                ...itemSearchTags,
+                ...itemGenres,
                 categoryName,
                 item.year || "",
                 item.language || "",
@@ -8070,27 +9192,37 @@ card.dataset.size = String(app.size || "");
                 contentType: "Entertainment",
                 rating: String(item.rating || "New"),
                 downloads: item.year || "Entertainment",
-                icon: String(item.coverUrl || item.backgroundUrl || "logo.png"),
+                icon: String(item.coverUrl || item.posterUrl || item.poster || item.image || item.backgroundUrl || "logo.png"),
                 apk: primaryDownload || "#",
-                downloadLabel: "Download title",
+                downloadLabel: String(item.downloadLabel || "Download"),
                 version: String(item.year || ""),
                 size: String(item.quality || ""),
                 android: String(item.language || ""),
-                description: String(item.description || ""),
-                whatsNew: "",
+                description: String(item.description || item.synopsis || item.overview || ""),
+                whatsNew: String(item.whatsNew || item.updatedNotes || item.releaseNotes || ""),
+                publisher: String(item.publisher || item.studio || item.network || ""),
+                releaseDate: String(item.releaseDate || item.release_date || item.released || item.year || ""),
+                director: String(item.director || ""),
+                creator: String(item.creator || item.writer || item.writers || ""),
+                actors: String(item.actors || item.cast || ""),
+                subtitles: String(item.subtitles || item.subtitle || ""),
+                fileSize: String(item.fileSize || item.size || ""),
+                format: String(item.format || item.fileFormat || item.container || ""),
+                genres: String(Array.isArray(item.genres) ? item.genres.join(", ") : (item.genres || item.genre || "")),
+                searchTags: Array.isArray(item.searchTags) ? item.searchTags.map(value => String(value || "").trim()).filter(Boolean) : String(item.searchTags || "").split(/[;,]/).map(value => value.trim()).filter(Boolean),
                 screenshots: Array.isArray(item.screenshots) ? item.screenshots.filter(Boolean) : [],
                 videos: media,
                 trailerUrl: String(item.trailerUrl || ""),
                 featured: Boolean(item.featured),
                 verified: false,
-                detailsBackground: String(item.backgroundUrl || item.coverUrl || ""),
+                detailsBackground: String(item.backgroundUrl || item.backgroundImage || item.detailsBackground || item.coverUrl || item.posterUrl || ""),
                 tags,
                 isEntertainment: true,
                 entertainmentCategory: String(item.category || "movies"),
                 year: String(item.year || ""),
                 language: String(item.language || ""),
                 quality: String(item.quality || ""),
-                runtime: String(item.runtime || ""), status: String(item.status || ""), country: String(item.country || ""), tagline: String(item.tagline || ""), cast: String(item.cast || ""), originalTitle: String(item.originalTitle || ""),
+                runtime: String(item.runtime || ""), status: String(item.status || ""), country: String(item.country || ""), tagline: String(item.tagline || ""), cast: String(item.cast || item.actors || ""), originalTitle: String(item.originalTitle || ""),
                 badge: String(item.badge || ""),
                 downloadLinks,
                 tmdbId: String(item.tmdbId || ""), imdbId: String(item.imdbId || ""), seasonCount: Number(item.seasonCount) || 0, episodeCount: Number(item.episodeCount) || 0, showEpisodes: item.showEpisodes === true
@@ -9293,5 +10425,11 @@ renderTopHeroBanner();
 
 
 <script type="module" src="fe-live-editor.js"></script>
+
+<style id="fe-entertainment-global-search-navigation-fix">
+  #entertainmentGlobalResults { scroll-margin-top: 112px; }
+  @media (max-width: 850px) { #entertainmentGlobalResults { scroll-margin-top: 106px; } }
+</style>
+
 </body>
 </html>
