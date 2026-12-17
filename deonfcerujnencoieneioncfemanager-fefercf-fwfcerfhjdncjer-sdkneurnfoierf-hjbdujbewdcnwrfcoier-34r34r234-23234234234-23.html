@@ -316,7 +316,7 @@
 
 <div class="mgr-workspace">
   <div class="mgr-frame-wrap">
-    <iframe id="siteFrame" src="index.html"></iframe>
+    <iframe id="siteFrame" src="index.html?manager=1"></iframe>
   </div>
 
   <aside class="mgr-inspector" id="mgrInspector">
@@ -748,7 +748,7 @@
     selectedEl = null;
     insControls.hidden = true;
     insEmpty.hidden = false;
-    frame.src = pageSelector.value;
+        frame.src = `${pageSelector.value}?manager=1`;
     loadPageOverrides();
   });
 
