@@ -4442,8 +4442,8 @@ html {
   display:flex!important; flex-direction:column!important; gap:12px!important; min-width:0!important; width:100%!important;
   position:sticky!important; top:73px!important; align-self:start!important;
 }
-#appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-mm-search-widget,
 #appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-mm-category-widget { display:none!important; }
+
 #appDetailsModal .fe-mm-widget {
   min-width:0!important; padding:15px!important; border:1px solid rgba(214,229,255,.14)!important; border-radius:13px!important;
   background:rgba(12,19,33,.56)!important; box-shadow:0 13px 30px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.055)!important;
@@ -6293,12 +6293,13 @@ topHeroBanner: Boolean(data.topHeroBanner),
             });
             card.appendChild(wishlistButton);
 
-            const cover = document.createElement("img");
+                        const cover = document.createElement("img");
             cover.className = "app-cover-art";
             cover.alt = "";
             cover.loading = "lazy";
-            const coverCandidates = [app.detailsBackground, ...(Array.isArray(app.screenshots) ? app.screenshots : []), app.icon].filter(Boolean);
+            const coverCandidates = [app.icon, app.detailsBackground, ...(Array.isArray(app.screenshots) ? app.screenshots : [])].filter(Boolean);
             let coverCandidateIndex = 0;
+
             cover.src = coverCandidates[coverCandidateIndex] || app.icon || "logo.png";
             cover.onerror = function () {
                 coverCandidateIndex += 1;
@@ -6620,14 +6621,17 @@ card.dataset.size = String(app.size || "");
             const whatsNewKicker = whatsNewSection?.querySelector(".ae-section-heading span");
             const notes = String(app.whatsNew || app.changelog || app.releaseNotes || "").trim();
 
-            if (!isEntertainmentProduct) {
+                        if (!isEntertainmentProduct) {
                 // This space is intentionally used for real system specifications, not a changelog.
-                const specs = feBuildSystemRequirements(app);
+                const rawSpecs = feBuildSystemRequirements(app);
+                const fallbackMsg = "System requirements haven't been provided for this listing yet. Check the publisher's official page for confirmed compatibility details.";
+                const specs = (rawSpecs && rawSpecs !== fallbackMsg) ? rawSpecs : (notes || fallbackMsg);
                 if (whatsNewHeading) whatsNewHeading.textContent = "System Requirements";
                 if (whatsNewKicker) whatsNewKicker.textContent = "SYSTEM SPECS";
                 if (whatsNew) whatsNew.textContent = specs;
                 if (whatsNewSection) whatsNewSection.style.display = "block";
             } else {
+
                 if (whatsNewHeading) whatsNewHeading.textContent = "What's New";
                 if (whatsNewKicker) whatsNewKicker.textContent = "UPDATE";
                 if (whatsNew) whatsNew.textContent = notes;
@@ -7074,6 +7078,64 @@ card.dataset.size = String(app.size || "");
             if (aboutHeading) aboutHeading.textContent = isEntertainmentProduct ? "Storyline:" : "About this product";
             if (breadcrumbType) breadcrumbType.textContent = isEntertainmentProduct ? "ENTERTAINMENT" : "PRODUCT DETAILS";
 
+                        const sbWidget = document.querySelector("#feMmSidebar .fe-mm-search-widget");
+            const sbTitle = sbWidget?.querySelector(".fe-mm-widget-title");
+            const sbNote = sbWidget?.querySelector(".fe-mm-widget-note");
+            const sbForm = document.getElementById("feMmSidebarSearchForm");
+            const sbInput = document.getElementById("feMmSidebarSearchInput");
+
+            if (sbTitle) sbTitle.textContent = isEntertainmentProduct ? "Search Entertainment" : "Search Store";
+            if (sbInput) {
+                sbInput.value = "";
+                sbInput.placeholder = isEntertainmentProduct ? "Search titles, genres, tags…" : "Search games, apps, software…";
+            }
+            if (sbNote) {
+                sbNote.textContent = isEntertainmentProduct
+                    ? "Search across Anime, Movies, Drama and Series. Results are grouped by category."
+                    : "Search across Games, Apps and PC Software in the FistEngine store.";
+            }
+
+            if (sbForm && !sbForm.dataset.bound) {
+                sbForm.dataset.bound = "true";
+                sbForm.addEventListener("submit", e => {
+                    e.preventDefault();
+                    const q = String(sbInput?.value || "").trim();
+                    if (!q) {
+                        sbInput?.focus();
+                        return;
+                    }
+
+                    const isEntOpen = Boolean(document.querySelector("#appDetailsModal .ae-product-page")?.classList.contains("is-ent-layout"));
+                    closeAppDetails();
+
+                    if (isEntOpen) {
+                        enterEntertainmentMode(activeEntertainmentCategory || "anime");
+                        const globalSearch = document.getElementById("entertainmentGlobalSearch");
+                        const globalResults = document.getElementById("entertainmentGlobalResults");
+                        if (globalSearch) globalSearch.value = q;
+                        renderGlobalEntertainmentResults(q);
+
+                        window.requestAnimationFrame(() => {
+                            if (globalResults && !globalResults.hidden) {
+                                globalResults.scrollIntoView({
+                                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                                    block: "start"
+                                });
+                            } else {
+                                globalSearch?.focus();
+                            }
+                        });
+                    } else {
+                        setCatalogView("for-you");
+                        const storeSearch = document.getElementById("searchInput");
+                        if (storeSearch) {
+                            storeSearch.value = q;
+                            storeSearch.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+                        }
+                    }
+                });
+            }
+
             if (isEntertainmentProduct) {
                 const putText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
                 putText("feMmPostTitle", `Download ${app.name}${app.year ? ` (${app.year})` : ""}${app.language ? ` [${app.language}]` : ""}${app.quality ? ` ${app.quality}` : ""}`);
@@ -7127,43 +7189,6 @@ card.dataset.size = String(app.size || "");
                     infoList.innerHTML = rows.map(([label, val]) => `<li><strong>${escapeHTML(label)}:</strong> ${escapeHTML(String(val))}</li>`).join("");
                 }
 
-                const sbForm = document.getElementById("feMmSidebarSearchForm");
-                const sbInput = document.getElementById("feMmSidebarSearchInput");
-                if (sbForm && !sbForm.dataset.bound) {
-                    sbForm.dataset.bound = "true";
-                    sbForm.addEventListener("submit", e => {
-                        e.preventDefault();
-                        const q = String(sbInput?.value || "").trim();
-                        if (!q) {
-                            sbInput?.focus();
-                            return;
-                        }
-
-                        // Send this search to the main, cross-category Entertainment search.
-                        // It searches Anime, Movies, Drama and Series together, not only the
-                        // category that was open when the product details were opened.
-                        closeAppDetails();
-                        enterEntertainmentMode(activeEntertainmentCategory || "anime");
-
-                        const globalSearch = document.getElementById("entertainmentGlobalSearch");
-                        const globalResults = document.getElementById("entertainmentGlobalResults");
-                        if (globalSearch) globalSearch.value = q;
-                        renderGlobalEntertainmentResults(q);
-
-                        // enterEntertainmentMode also scrolls to the top. Schedule this scroll
-                        // afterwards so the visitor lands directly on the full search results.
-                        window.requestAnimationFrame(() => {
-                            if (globalResults && !globalResults.hidden) {
-                                globalResults.scrollIntoView({
-                                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-                                    block: "start"
-                                });
-                            } else {
-                                globalSearch?.focus();
-                            }
-                        });
-                    });
-                }
                 document.querySelectorAll("[data-mm-cat]").forEach(btn => {
                     btn.onclick = () => {
                         closeAppDetails();
@@ -7171,6 +7196,7 @@ card.dataset.size = String(app.size || "");
                     };
                 });
             }
+
 
             modal.scrollTop = 0;
 
