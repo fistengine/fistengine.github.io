@@ -705,7 +705,8 @@ background:linear-gradient(145deg,rgba(30,42,63,.81),rgba(10,17,29,.88));box-sha
 .ae-video-stage{position:relative;aspect-ratio:16/8.4;min-height:300px;overflow:hidden;border:1px solid rgba(216,231,255,.16);border-radius:19px;background:radial-gradient(ellipse at 45% 20%,rgba(106,117,194,.24),transparent 42%),linear-gradient(135deg,#171d31,#08111c 72%);box-shadow:inset 0 1px rgba(255,255,255,.06)}
 .ae-product-video{display:block;width:100%;height:100%;object-fit:cover;background:#05080e}
 
-.ae-media-fallback{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}.ae-media-fallback img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.36;filter:blur(3px) brightness(.7)}.ae-media-fallback span{position:relative;z-index:1;display:flex;align-items:center;gap:9px;padding:12px 17px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(7,13,24,.55);color:#fff;font-size:10px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.ae-media-fallback{position:absolute;inset:0;z-index:3;display:grid;place-items:center;overflow:hidden;background:#05080f}.ae-media-fallback img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1;filter:none}.ae-media-fallback span{position:absolute;bottom:12px;left:12px;z-index:2;display:flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:rgba(7,13,24,.75);color:#fff;font-size:10px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
 .ae-video-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:rgba(220,232,251,.7);text-align:center;padding:22px}.ae-video-empty i{color:#8fe1d9;font-size:25px}.ae-video-empty strong{color:#fff;font-size:14px}.ae-video-empty span{max-width:300px;color:rgba(190,207,233,.55);font-size:9px}
 .ae-video-playlist{display:flex;gap:9px;margin-top:12px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(156,181,225,.3) transparent}
 .ae-video-playlist button{flex:0 0 190px;display:flex;align-items:center;gap:9px;padding:8px;border:1px solid rgba(210,229,255,.12);border-radius:12px;background:rgba(255,255,255,.045);color:#eef4ff;text-align:left}.ae-video-playlist button:hover,.ae-video-playlist button.active{border-color:rgba(108,231,220,.36);background:rgba(108,231,220,.09)}
@@ -4440,8 +4441,24 @@ html {
 #appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-mm-sidebar,
 #appDetailsModal .ae-product-page.is-ent-layout .fe-mm-sidebar {
   display:flex!important; flex-direction:column!important; gap:12px!important; min-width:0!important; width:100%!important;
-  position:sticky!important; top:73px!important; align-self:start!important;
+  position:static!important; align-self:start!important;
 }
+#appDetailsModal .fe-mm-specs-widget {
+  border-left:2px solid rgba(108,231,220,.65)!important;
+}
+#appDetailsModal .fe-mm-storyline-widget {
+  border-left:2px solid rgba(169,149,255,.65)!important;
+}
+#appDetailsModal .fe-mm-sidebar-text {
+  margin:0!important;
+  color:rgba(220,231,247,.84)!important;
+  font-size:10px!important;
+  line-height:1.75!important;
+  white-space:pre-wrap!important;
+  overflow-wrap:anywhere!important;
+  word-break:break-word!important;
+}
+
 #appDetailsModal .ae-product-page:not(.is-ent-layout) .fe-mm-category-widget { display:none!important; }
 
 #appDetailsModal .fe-mm-widget {
@@ -4992,14 +5009,15 @@ html {
             <button type="button" class="details-wishlist-toggle" id="detailsWishlistButton" aria-pressed="false" title="Add to wishlist">
               <i class="fa-regular fa-heart" aria-hidden="true"></i><span>Add to Wishlist</span>
             </button>
-            <div id="feDownloadsContainer">
+                        <div id="feDownloadsContainer">
               <div class="ae-product-hero-action">
                 <a id="detailsDownload" class="details-download" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download</a>
-                                <div id="detailsDownloadMirrors" class="details-download-mirrors" hidden aria-label="Additional download links"></div>
+                <div id="detailsDownloadMirrors" class="details-download-mirrors" hidden aria-label="Additional download links"></div>
+                <a id="detailsHomepage" class="details-official-link" target="_blank" rel="noopener noreferrer" hidden><i class="fa-solid fa-arrow-up-right-from-square"></i> Official Website</a>
                 <span class="ae-safe-note"><i class="fa-solid fa-shield-halved"></i> Check platform and publisher information before installing.</span>
-
               </div>
             </div>
+
           </div>
 
           <div class="ae-product-hero-copy">
@@ -5051,16 +5069,21 @@ html {
               <p id="detailsDescription"></p>
             </section>
 
-            <div class="fe-ag-meta-grid" id="feAgMetaGrid">
+                        <div class="fe-ag-meta-grid" id="feAgMetaGrid">
               <div class="fe-ag-meta-chip"><span>Developer</span><strong id="feAgDevChip">—</strong></div>
+              <div class="fe-ag-meta-chip" data-fe-meta="publisher"><span>Publisher</span><strong id="detailsPublisher">—</strong></div>
               <div class="fe-ag-meta-chip"><span>Version</span><strong id="detailsVersion">—</strong></div>
               <div class="fe-ag-meta-chip"><span>Size</span><strong id="detailsSize">—</strong></div>
               <div class="fe-ag-meta-chip"><span>Platform</span><strong id="detailsPlatform">—</strong></div>
-              <div class="fe-ag-meta-chip" data-fe-meta="publisher"><span>Publisher</span><strong id="detailsPublisher">—</strong></div>
               <div class="fe-ag-meta-chip" data-fe-meta="release"><span>Released</span><strong id="detailsReleaseDate">—</strong></div>
+              <div class="fe-ag-meta-chip" data-fe-meta="ageRating"><span>Age Rating</span><strong id="detailsAgeRating">—</strong></div>
+              <div class="fe-ag-meta-chip" data-fe-meta="franchise"><span>Score / Series</span><strong id="detailsFranchise">—</strong></div>
+              <div class="fe-ag-meta-chip" data-fe-meta="gameModes"><span>Genres &amp; Modes</span><strong id="detailsGameModes">—</strong></div>
+              <div class="fe-ag-meta-chip" data-fe-meta="gameEngine"><span>Engine</span><strong id="detailsGameEngine">—</strong></div>
               <div class="fe-ag-meta-chip" data-fe-meta="updated"><span>Last updated</span><strong id="detailsUpdatedDate">—</strong></div>
               <div class="fe-ag-meta-chip" data-fe-meta="source"><span>Listing source</span><strong id="detailsSource">—</strong></div>
             </div>
+
 
             <section class="details-section ae-tags-wrap" style="border:0;padding:0;margin:10px 0 0;">
               <div id="detailsTags" class="details-tags"></div>
@@ -5139,7 +5162,7 @@ html {
           </a>
         </div>
 
-        <div class="fe-mm-widget fe-mm-pages-widget">
+                <div class="fe-mm-widget fe-mm-pages-widget">
           <h4 class="fe-mm-widget-title">Useful Pages</h4>
           <nav class="fe-mm-page-links" aria-label="FistEngine pages">
             <a href="index.html"><i class="fa-solid fa-store"></i><span>Store Home</span><i class="fa-solid fa-chevron-right"></i></a>
@@ -5150,7 +5173,18 @@ html {
           <p class="fe-mm-widget-note">Always review the publisher and destination of an external link before downloading or installing a file.</p>
         </div>
 
+        <div class="fe-mm-widget fe-mm-specs-widget" id="feSidebarSpecsWidget" hidden>
+          <h4 class="fe-mm-widget-title"><i class="fa-solid fa-microchip" style="color:#6ce7dc;"></i> System Requirements</h4>
+          <p class="fe-mm-sidebar-text" id="feSidebarSpecsText"></p>
+        </div>
+
+        <div class="fe-mm-widget fe-mm-storyline-widget" id="feSidebarStorylineWidget" hidden>
+          <h4 class="fe-mm-widget-title"><i class="fa-solid fa-book-open" style="color:#a995ff;"></i> Storyline</h4>
+          <p class="fe-mm-sidebar-text" id="feSidebarStorylineText"></p>
+        </div>
+
         <div class="fe-mm-widget fe-mm-category-widget">
+
           <h4 class="fe-mm-widget-title">Entertainment Categories</h4>
           <div class="fe-mm-cat-cloud">
             <button type="button" class="fe-mm-cat-chip" data-mm-cat="anime">Anime</button>
@@ -5467,9 +5501,16 @@ document.getElementById("bannerSignUpBtn")?.addEventListener("click", () => open
                 android: String(product?.android || ""),
                 homepage: String(product?.homepage || product?.url || ""),
                 detailsBackground: String(product?.detailsBackground || product?.detailsBackgroundUrl || product?.backgroundImage || ""),
-                publisher: String(product?.publisher || product?.vendor || ""),
+                                publisher: String(product?.publisher || product?.vendor || ""),
                 releaseDate: String(product?.releaseDate || product?.released || ""),
+                ageRating: String(product?.ageRating || ""),
+                gameModes: String(product?.gameModes || ""),
+                franchise: String(product?.franchise || ""),
+                gameEngine: String(product?.gameEngine || ""),
+                igdbId: String(product?.igdbId || ""),
+                storyline: String(product?.storyline || ""),
                 updatedAt: String(product?.updatedAt || product?.lastUpdated || ""),
+
                 requirements: String(product?.requirements || product?.systemRequirements || ""),
                 license: String(product?.license || product?.licenseType || ""),
                 description: String(product?.description || ""),
@@ -5861,11 +5902,30 @@ document.getElementById("bannerSignUpBtn")?.addEventListener("click", () => open
                                 data.developer ||
                                 "FistEngine Developer",
 
-                            publisher:
+                                                        publisher:
                                 data.publisher || data.vendor || data.company || "",
 
                             releaseDate:
                                 data.releaseDate || data.release_date || data.released || data.release || "",
+
+                            ageRating:
+                                data.ageRating || "",
+
+                            gameModes:
+                                data.gameModes || "",
+
+                            franchise:
+                                data.franchise || "",
+
+                            gameEngine:
+                                data.gameEngine || "",
+
+                            igdbId:
+                                data.igdbId || "",
+
+                            storyline:
+                                data.storyline || "",
+
 
                             updatedAt:
                                 data.updatedAt || data.lastUpdated || data.last_updated || "",
@@ -6591,10 +6651,15 @@ card.dataset.size = String(app.size || "");
                 }
                 return "";
             };
-            setMetaText("detailsPublisher", app.publisher || app.vendor || "");
+                        setMetaText("detailsPublisher", app.publisher || app.vendor || "");
             setMetaText("detailsReleaseDate", readableDate(app.releaseDate || app.released || app.year));
+            setMetaText("detailsAgeRating", app.ageRating || "");
+            setMetaText("detailsFranchise", app.franchise || "");
+            setMetaText("detailsGameModes", app.gameModes || "");
+            setMetaText("detailsGameEngine", app.gameEngine || "");
             setMetaText("detailsUpdatedDate", readableDate(app.updatedAt || app.lastUpdated || app.updated));
             setMetaText("detailsSource", app.sourceLabel || app.source || "");
+
 
             const homepageButton = document.getElementById("detailsHomepage");
             if (homepageButton) {
@@ -6609,34 +6674,45 @@ card.dataset.size = String(app.size || "");
                 else homepageButton.removeAttribute("href");
             }
 
-            setDetailsSection(
+                                    setDetailsSection(
                 "detailsDescriptionSection",
                 description,
                 app.description,
                 "No description has been added for this app yet."
             );
 
+            const storylineWidget = document.getElementById("feSidebarStorylineWidget");
+            const storylineText = document.getElementById("feSidebarStorylineText");
+            const cleanStoryline = String(app.storyline || "").trim();
+            if (storylineWidget && storylineText) {
+                storylineText.textContent = cleanStoryline;
+                storylineWidget.hidden = !cleanStoryline;
+            }
+
+            const specsWidget = document.getElementById("feSidebarSpecsWidget");
+            const specsText = document.getElementById("feSidebarSpecsText");
             const whatsNewSection = document.getElementById("detailsWhatsNewSection");
             const whatsNewHeading = whatsNewSection?.querySelector("h2");
             const whatsNewKicker = whatsNewSection?.querySelector(".ae-section-heading span");
             const notes = String(app.whatsNew || app.changelog || app.releaseNotes || "").trim();
 
-                        if (!isEntertainmentProduct) {
-                // This space is intentionally used for real system specifications, not a changelog.
+            if (!isEntertainmentProduct) {
                 const rawSpecs = feBuildSystemRequirements(app);
                 const fallbackMsg = "System requirements haven't been provided for this listing yet. Check the publisher's official page for confirmed compatibility details.";
                 const specs = (rawSpecs && rawSpecs !== fallbackMsg) ? rawSpecs : (notes || fallbackMsg);
-                if (whatsNewHeading) whatsNewHeading.textContent = "System Requirements";
-                if (whatsNewKicker) whatsNewKicker.textContent = "SYSTEM SPECS";
-                if (whatsNew) whatsNew.textContent = specs;
-                if (whatsNewSection) whatsNewSection.style.display = "block";
+                if (specsWidget && specsText) {
+                    specsText.textContent = specs;
+                    specsWidget.hidden = false;
+                }
+                if (whatsNewSection) whatsNewSection.style.display = "none";
             } else {
-
+                if (specsWidget) specsWidget.hidden = true;
                 if (whatsNewHeading) whatsNewHeading.textContent = "What's New";
                 if (whatsNewKicker) whatsNewKicker.textContent = "UPDATE";
                 if (whatsNew) whatsNew.textContent = notes;
                 if (whatsNewSection) whatsNewSection.style.display = notes ? "block" : "none";
             }
+
 
             // Requirements live in the main information area above so they aren't duplicated below.
             const legacyRequirementsSection = document.getElementById("detailsRequirementsSection");
@@ -6676,10 +6752,11 @@ card.dataset.size = String(app.size || "");
 
             screenshots.innerHTML = "";
 
-            const shots =
+                        const shots =
                 Array.isArray(app.screenshots)
-                    ? app.screenshots.filter(Boolean).slice(0, 8)
+                    ? app.screenshots.filter(Boolean)
                     : [];
+
 
             shots.forEach(
                 function (url) {
@@ -6895,12 +6972,20 @@ card.dataset.size = String(app.size || "");
                     button.addEventListener("click", () => playVideoAt(index));
                     playlist.appendChild(button);
                 });
-            } else {
+                        } else {
                 if (video) video.hidden = true;
-                if (videoEmpty) videoEmpty.hidden = false;
-                if (fallback) fallback.hidden = false;
-                if (mediaCount) mediaCount.textContent = shots.length ? `${shots.length} SCREENSHOT${shots.length === 1 ? "" : "S"}` : "NO MEDIA ADDED";
+                if (shots.length) {
+                    if (videoEmpty) videoEmpty.hidden = true;
+                    if (fallback) fallback.hidden = false;
+                    if (fallbackImage) fallbackImage.src = shots[0];
+                    if (mediaCount) mediaCount.textContent = `SCREENSHOT 1 OF ${shots.length}`;
+                } else {
+                    if (videoEmpty) videoEmpty.hidden = false;
+                    if (fallback) fallback.hidden = true;
+                    if (mediaCount) mediaCount.textContent = "NO MEDIA ADDED";
+                }
             }
+
             shots.forEach((url, index) => {
                 const thumb = document.createElement("button");
                 thumb.type = "button";
