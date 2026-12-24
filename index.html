@@ -4536,11 +4536,12 @@ html {
       </span>
     </a>
 
-    <div class="top-nav-links" aria-label="FistEngine links">
+                <div class="top-nav-links" aria-label="FistEngine links">
       <a href="#games" class="active" data-store-home>Store</a>
-            <a href="#entertainmentHub" data-open-entertainment>Entertainment</a>
-
+      <a href="#entertainmentHub" data-open-entertainment="watch">Watch Movies</a>
       <a href="#explore" data-scroll-target="games">Library</a>
+
+
       <a href="about-us.html">About</a>
       <a href="https://fistengine.github.io/contact.html">Contact</a>
     </div>
@@ -4610,10 +4611,11 @@ html {
         <a class="top-nav-link" data-catalog-view="latest" href="#games">Latest Releases</a>
         <a class="top-nav-link" data-catalog-view="games" href="#games">Games</a>
         <a class="top-nav-link" data-catalog-view="apps" href="#games">Apps</a>
-        <a class="top-nav-link" data-catalog-view="pc-software" href="#games">PC Software</a>
-                <a class="top-nav-link" data-open-entertainment href="#entertainmentHub">Entertainment</a>
-
+                                <a class="top-nav-link" data-catalog-view="pc-software" href="#games">PC Software</a>
+        <a class="top-nav-link" data-open-entertainment="download" href="#entertainmentHub">Download Entertainment</a>
       </nav>
+
+
       <div class="search-wrapper">
         <label class="nav-search" for="searchInput"><i class="fa-solid fa-magnifying-glass"></i><input id="searchInput" type="search" autocomplete="off" placeholder="Search the store..."></label>
       </div>
@@ -4671,10 +4673,12 @@ html {
     <a class="sidebar-link" data-catalog-view="latest" href="#games" title="Latest Releases"><i class="fa-solid fa-fire"></i><span>Latest Releases</span></a>
     <a class="sidebar-link" data-catalog-view="games" href="#games" title="Games"><i class="fa-solid fa-gamepad"></i><span>Games</span></a>
     <a class="sidebar-link" data-catalog-view="apps" href="#games" title="Apps"><i class="fa-solid fa-mobile-screen-button"></i><span>Apps</span></a>
-    <a class="sidebar-link" data-catalog-view="pc-software" href="#games" title="PC Software"><i class="fa-solid fa-desktop"></i><span>PC Software</span></a>
-            <a class="sidebar-link" data-open-entertainment href="#entertainmentHub" title="Entertainment"><i class="fa-solid fa-clapperboard"></i><span>Entertainment</span></a>
+                <a class="sidebar-link" data-catalog-view="pc-software" href="#games" title="PC Software"><i class="fa-solid fa-desktop"></i><span>PC Software</span></a>
+    <a class="sidebar-link" data-open-entertainment="download" href="#entertainmentHub" title="Download Entertainment"><i class="fa-solid fa-download"></i><span>Download Entertainment</span></a>
+    <a class="sidebar-link" data-open-entertainment="watch" href="#entertainmentHub" title="Watch Entertainment"><i class="fa-solid fa-clapperboard"></i><span>Watch Movies</span></a>
 
-              <a class="sidebar-link wishlist-sidebar-link" data-catalog-view="wishlist" data-wishlist-view="true" href="#games" title="Wishlist"><i class="fa-regular fa-heart"></i><span>Wishlist</span><span class="sidebar-wishlist-count" id="entSidebarWishlistCount">0</span></a>
+    <a class="sidebar-link wishlist-sidebar-link"
+ data-catalog-view="wishlist" data-wishlist-view="true" href="#games" title="Wishlist"><i class="fa-regular fa-heart"></i><span>Wishlist</span><span class="sidebar-wishlist-count" id="entSidebarWishlistCount">0</span></a>
       <a class="sidebar-link" href="developer-console.html" title="Upload"><i class="fa-solid fa-cloud-arrow-up"></i><span>Upload</span></a>
 
     <div class="sidebar-divider"></div>
@@ -5301,14 +5305,19 @@ html {
         let wishlistRemovedKeys = new Set();
         let wishlistLoadToken = 0;
         let activeCatalogView = "for-you";
-        let entertainmentMode = false;
+                let entertainmentMode = false;
+        let entertainmentSectionType = "download"; // "download" or "watch"
         let activeEntertainmentCategory = "anime";
+        let downloadEntertainmentItems = [];
+        let watchEntertainmentItems = [];
         let entertainmentItems = [];
         let activeGlobalEntertainmentQuery = "";
         let entertainmentSpotlightId = "";
         let entertainmentSpotlightMediaKey = "";
         let entertainmentLoadError = null;
         let unsubscribeEntertainment = null;
+        let unsubscribeWatchEntertainment = null;
+
         const WISHLIST_CACHE_PREFIX = "fistengine-wishlist-v1-";
         let wishlistToastTimer = null;
 
@@ -7084,8 +7093,11 @@ card.dataset.size = String(app.size || "");
                         link.className = "details-download-mirror";
                         link.style.cursor = "pointer";
                         link.addEventListener("click", () => window.open(parsed.href, "_blank", "noopener,noreferrer"));
-                                                const label = customLabel || `Mirror ${index + 1}`;
-                        link.innerHTML = `<i class="fa-solid fa-download"></i> ${escapeHTML(label)}`;
+                                                                                                const isWatchItem = Boolean(app.isWatchEntertainment || app.source === "Watch Entertainment" || app.sourceLabel === "WATCH");
+                        const label = customLabel || (isWatchItem ? `Play Server ${index + 1}` : `Mirror ${index + 1}`);
+                        link.innerHTML = `<i class="fa-solid ${isWatchItem ? "fa-play" : "fa-download"}"></i> ${escapeHTML(label)}`;
+
+
                         mirrorWrap.appendChild(link);
 
 
@@ -7094,27 +7106,27 @@ card.dataset.size = String(app.size || "");
                 mirrorWrap.hidden = mirrorWrap.children.length === 0;
             }
 
-                        if (
-                app.apk &&
-                app.apk !== "#"
-            ) {
+                                    const rawPrimaryUrl = String(app.apk || "").trim();
+            const isWatchItem = Boolean(app.isWatchEntertainment || app.source === "Watch Entertainment" || app.sourceLabel === "WATCH");
 
+            if (rawPrimaryUrl && rawPrimaryUrl !== "#") {
                 downloadButton.removeAttribute("href");
-                downloadButton.style.display = "inline-flex";
+                downloadButton.style.setProperty("display", "flex", "important");
                 downloadButton.style.cursor = "pointer";
                 downloadButton.onclick = (e) => {
                     e.preventDefault();
-                    window.open(app.apk, "_blank", "noopener,noreferrer");
+                    window.open(rawPrimaryUrl, "_blank", "noopener,noreferrer");
                 };
-                downloadButton.innerHTML = `<i class="fa-solid fa-download"></i> ${escapeHTML(app.downloadLabel || "Download")}`;
-
+                const btnLabel = isWatchItem
+                    ? (app.downloadLabel && app.downloadLabel !== "Download" ? app.downloadLabel : "Play")
+                    : (app.downloadLabel || "Download");
+                downloadButton.innerHTML = `<i class="fa-solid ${isWatchItem ? "fa-play" : "fa-download"}"></i> ${escapeHTML(btnLabel)}`;
             } else {
-
                 downloadButton.removeAttribute("href");
                 downloadButton.onclick = null;
-                downloadButton.style.display = "none";
-
+                downloadButton.style.setProperty("display", "none", "important");
             }
+
 
 
                         const productPage = modal.querySelector(".ae-product-page");
@@ -7223,7 +7235,9 @@ card.dataset.size = String(app.size || "");
 
             if (isEntertainmentProduct) {
                 const putText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-                putText("feMmPostTitle", `Download ${app.name}${app.year ? ` (${app.year})` : ""}${app.language ? ` [${app.language}]` : ""}${app.quality ? ` ${app.quality}` : ""}`);
+                                const actionWord = app.isWatchEntertainment ? "Watch" : "Download";
+                putText("feMmPostTitle", `${actionWord} ${app.name}${app.year ? ` (${app.year})` : ""}${app.language ? ` [${app.language}]` : ""}${app.quality ? ` ${app.quality}` : ""}`);
+
                 putText("feMmYearMeta", app.year || "2026");
                 putText("feMmQualityMeta", app.quality || "HD");
                 putText("feMmLangMeta", app.language || "Original");
@@ -8599,17 +8613,21 @@ card.dataset.size = String(app.size || "");
                 isEntertainment: false
             });
 
-            const entAll = Array.isArray(entertainmentItems) ? entertainmentItems : [];
+                        const combinedEnt = sortEntertainmentList([
+                ...(Array.isArray(downloadEntertainmentItems) ? downloadEntertainmentItems : []),
+                ...(Array.isArray(watchEntertainmentItems) ? watchEntertainmentItems : [])
+            ]);
             initContinuousMarquee("ent", {
                 trackId: "feEntMarqueeTrack",
                 prevId: "feEntMarqueePrev",
                 nextId: "feEntMarqueeNext",
                 countId: "feEntMarqueeCount",
-                items: entAll,
+                items: combinedEnt,
                 direction: "rtl",
                 speed: 42,
                 isEntertainment: true
             });
+
         }
 
         (function startTopHeroBreathingZoom() {
@@ -9285,8 +9303,13 @@ card.dataset.size = String(app.size || "");
             return ENT_CATEGORY_META[String(value || "").toLowerCase()]?.title || "Entertainment";
         }
 
-        function entertainmentAsProduct(item) {
+                        function entertainmentAsProduct(item) {
+            const isWatch = typeof item.isWatchEntertainment === "boolean"
+                ? item.isWatchEntertainment
+                : entertainmentSectionType === "watch";
             const categoryName = feEntCategoryName(item.category);
+
+
             const itemSearchTags = Array.isArray(item.searchTags) ? item.searchTags : String(item.searchTags || "").split(/[;,]/);
             const itemGenres = Array.isArray(item.genres) ? item.genres : String(item.genres || item.genre || "").split(/[;,]/);
             const tags = [...new Set([
@@ -9305,8 +9328,8 @@ card.dataset.size = String(app.size || "");
             return {
                 id: String(item.id || ""),
                 wishlistKey: `fistengine-entertainment-${String(item.id || item.title || "title")}`,
-                source: "FistEngine Entertainment",
-                sourceLabel: "ENTERTAINMENT",
+                                source: isWatch ? "Watch Entertainment" : "Download Entertainment",
+                sourceLabel: isWatch ? "WATCH" : "DOWNLOAD",
                 name: String(item.title || item.name || "Untitled title"),
                 developer: [item.year, item.language].filter(Boolean).join(" · ") || "FistEngine Entertainment",
                 category: categoryName,
@@ -9315,7 +9338,9 @@ card.dataset.size = String(app.size || "");
                 downloads: item.year || "Entertainment",
                 icon: String(item.coverUrl || item.posterUrl || item.poster || item.image || item.backgroundUrl || "logo.png"),
                 apk: primaryDownload || "#",
-                downloadLabel: String(item.downloadLabel || "Download"),
+                downloadLabel: String(item.downloadLabel || (isWatch ? "Play" : "Download")),
+                isWatchEntertainment: isWatch,
+
                 version: String(item.year || ""),
                 size: String(item.quality || ""),
                 android: String(item.language || ""),
@@ -9419,8 +9444,9 @@ card.dataset.size = String(app.size || "");
                 return;
             }
 
-            const categoryOrder = ["anime", "movies", "drama", "series"];
-            const matchedCount = matches.length;
+                        const categoryOrder = entertainmentSectionType === "watch" ? ["movies", "series"] : ["anime", "movies", "drama", "series"];
+            const matchedCount = matches.filter(item => categoryOrder.includes(String(item.category || "movies").toLowerCase())).length;
+
             status.textContent = `${matchedCount} matching ${matchedCount === 1 ? "title" : "titles"} across all categories.`;
             categoryOrder.forEach(category => {
                 const categoryMatches = sortTitles(matches.filter(item => String(item.category || "movies").toLowerCase() === category));
@@ -10034,12 +10060,39 @@ card.dataset.size = String(app.size || "");
             updateWishlistUI();
         }
 
-        function enterEntertainmentMode(category = activeEntertainmentCategory) {
+                                function enterEntertainmentMode(category = activeEntertainmentCategory, sectionType = entertainmentSectionType) {
             clearGlobalEntertainmentSearch(true);
-            if (!ENT_CATEGORY_META[category]) category = "anime";
             entertainmentMode = true;
+            entertainmentSectionType = sectionType === "watch" ? "watch" : "download";
+            const isWatch = entertainmentSectionType === "watch";
+
+            if (isWatch && (category === "anime" || category === "drama" || !ENT_CATEGORY_META[category])) {
+                category = "movies";
+            } else if (!ENT_CATEGORY_META[category]) {
+                category = "anime";
+            }
+
             activeEntertainmentCategory = category;
+            entertainmentItems = isWatch ? watchEntertainmentItems : downloadEntertainmentItems;
             document.body.classList.add("entertainment-mode");
+
+            document.querySelectorAll('[data-ent-category="anime"], [data-ent-category="drama"], [data-mm-cat="anime"], [data-mm-cat="drama"]').forEach(el => {
+                el.hidden = isWatch;
+                el.style.display = isWatch ? "none" : "";
+            });
+
+            const hubHeading = document.querySelector("#entertainmentHub .fe-ent-heading-copy h1");
+            const hubDesc = document.querySelector("#entertainmentHub .fe-ent-heading-copy p");
+            const hubCrumb = document.querySelector("#entertainmentHub .fe-ent-breadcrumb strong");
+            const sidebarTitle = document.querySelector("#entertainmentSidebarContent .sidebar-caption");
+            if (hubHeading) hubHeading.textContent = isWatch ? "Watch Entertainment" : "Download Entertainment";
+            if (hubDesc) hubDesc.textContent = isWatch
+                ? "Stream and watch movies and series online."
+                : "Download your next film, series, drama or anime — all in one place.";
+            if (hubCrumb) hubCrumb.textContent = isWatch ? "WATCH ENTERTAINMENT" : "DOWNLOAD ENTERTAINMENT";
+            if (sidebarTitle) sidebarTitle.textContent = isWatch ? "Watch Entertainment" : "Download Entertainment";
+
+
             const setHidden = (id, hidden) => { const node = document.getElementById(id); if (node) node.hidden = hidden; };
             renderTopHeroBanner();
             setHidden("aeHomeShowcase", true);
@@ -10049,7 +10102,12 @@ card.dataset.size = String(app.size || "");
             setHidden("entertainmentHub", false);
             setHidden("standardSidebarContent", true);
             setHidden("entertainmentSidebarContent", false);
-            document.querySelectorAll("[data-open-entertainment]").forEach(link => { link.classList.add("active", "selected"); });
+                        document.querySelectorAll("[data-open-entertainment]").forEach(link => {
+                const isMatch = (link.dataset.openEntertainment || "download") === entertainmentSectionType;
+                link.classList.toggle("active", isMatch);
+                link.classList.toggle("selected", isMatch);
+            });
+
             document.querySelectorAll("[data-store-home]").forEach(link => { link.classList.remove("active", "selected"); });
             document.querySelectorAll(".sidebar-link[data-catalog-view], .top-nav-link[data-catalog-view], .category[data-catalog-view]").forEach(link => { link.classList.remove("active", "selected"); });
             document.body.classList.remove("sidebar-open");
@@ -10084,15 +10142,17 @@ renderTopHeroBanner();
             document.body.classList.remove("sidebar-open");
         }
 
-        function setupEntertainmentNavigation() {
+                function setupEntertainmentNavigation() {
             document.querySelectorAll("[data-open-entertainment]").forEach(link => {
                 if (link.dataset.entertainmentBound === "true") return;
                 link.dataset.entertainmentBound = "true";
                 link.addEventListener("click", event => {
                     event.preventDefault();
-                    enterEntertainmentMode(activeEntertainmentCategory || "anime");
+                    const type = link.dataset.openEntertainment === "watch" ? "watch" : "download";
+                    enterEntertainmentMode(activeEntertainmentCategory || "anime", type);
                 });
             });
+
             document.querySelectorAll("[data-store-home]").forEach(link => {
                 if (link.dataset.storeHomeBound === "true") return;
                 link.dataset.storeHomeBound = "true";
@@ -10163,32 +10223,60 @@ renderTopHeroBanner();
             }
         }
 
+                function normalizeEntDoc(docSnapshot, isWatch = false) {
+            const item = { id: docSnapshot.id, ...docSnapshot.data() };
+            return {
+                ...item,
+                isWatchEntertainment: isWatch,
+                title: String(item.title || item.name || "Untitled title"),
+                category: ["anime", "movies", "drama", "series"].includes(String(item.category || "").toLowerCase()) ? String(item.category).toLowerCase() : "movies",
+                year: String(item.year || ""), rating: String(item.rating || ""), language: String(item.language || ""), quality: String(item.quality || ""), badge: String(item.badge || ""),
+                description: String(item.description || ""), tags: Array.isArray(item.tags) ? item.tags.map(tag => String(tag)) : [],
+                screenshots: Array.isArray(item.screenshots) ? item.screenshots.filter(Boolean) : [],
+                videos: Array.isArray(item.videos) ? item.videos.filter(Boolean) : [], downloadLinks: Array.isArray(item.downloadLinks) ? item.downloadLinks.filter(Boolean) : [],
+                downloadUrl: String(item.downloadUrl || ""), coverUrl: String(item.coverUrl || ""), backgroundUrl: String(item.backgroundUrl || ""), trailerUrl: String(item.trailerUrl || ""),
+                tmdbId: String(item.tmdbId || ""), imdbId: String(item.imdbId || ""), seasonCount: Number(item.seasonCount) || 0, episodeCount: Number(item.episodeCount) || 0, showEpisodes: item.showEpisodes === true,
+                runtime: String(item.runtime || ""), status: String(item.status || ""), country: String(item.country || ""), tagline: String(item.tagline || ""), cast: String(item.cast || ""), originalTitle: String(item.originalTitle || ""),
+                sortOrder: Number(item.sortOrder) || 0, featured: Boolean(item.featured), recommended: Boolean(item.recommended)
+            };
+        }
+
+        function sortEntertainmentList(list) {
+            return [...list].sort((a, b) => (b.sortOrder - a.sortOrder) || (Number(b.featured) - Number(a.featured)) || (Number(b.recommended) - Number(a.recommended)) || String(a.title).localeCompare(String(b.title)));
+        }
+
         function startEntertainmentListener() {
             if (typeof onSnapshot !== "function") return;
             if (unsubscribeEntertainment) unsubscribeEntertainment();
+            if (unsubscribeWatchEntertainment) unsubscribeWatchEntertainment();
+
             unsubscribeEntertainment = onSnapshot(collection(db, "entertainment"), snapshot => {
                 entertainmentLoadError = null;
-                entertainmentItems = snapshot.docs.map(docSnapshot => ({ id: docSnapshot.id, ...docSnapshot.data() })).map(item => ({
-                    ...item,
-                    title: String(item.title || item.name || "Untitled title"),
-                    category: ["anime", "movies", "drama", "series"].includes(String(item.category || "").toLowerCase()) ? String(item.category).toLowerCase() : "movies",
-                    year: String(item.year || ""), rating: String(item.rating || ""), language: String(item.language || ""), quality: String(item.quality || ""), badge: String(item.badge || ""),
-                    description: String(item.description || ""), tags: Array.isArray(item.tags) ? item.tags.map(tag => String(tag)) : [],
-                    screenshots: Array.isArray(item.screenshots) ? item.screenshots.filter(Boolean) : [],
-                    videos: Array.isArray(item.videos) ? item.videos.filter(Boolean) : [], downloadLinks: Array.isArray(item.downloadLinks) ? item.downloadLinks.filter(Boolean) : [],
-                    downloadUrl: String(item.downloadUrl || ""), coverUrl: String(item.coverUrl || ""), backgroundUrl: String(item.backgroundUrl || ""), trailerUrl: String(item.trailerUrl || ""),
-                    tmdbId: String(item.tmdbId || ""), imdbId: String(item.imdbId || ""), seasonCount: Number(item.seasonCount) || 0, episodeCount: Number(item.episodeCount) || 0, showEpisodes: item.showEpisodes === true,
-                    runtime: String(item.runtime || ""), status: String(item.status || ""), country: String(item.country || ""), tagline: String(item.tagline || ""), cast: String(item.cast || ""), originalTitle: String(item.originalTitle || ""),
-                    sortOrder: Number(item.sortOrder) || 0, featured: Boolean(item.featured), recommended: Boolean(item.recommended)
-                })).sort((a, b) => (b.sortOrder - a.sortOrder) || (Number(b.featured) - Number(a.featured)) || (Number(b.recommended) - Number(a.recommended)) || String(a.title).localeCompare(String(b.title)));
-                renderEntertainmentCatalog();
+                downloadEntertainmentItems = sortEntertainmentList(snapshot.docs.map(d => normalizeEntDoc(d, false)));
+                if (entertainmentSectionType === "download") {
+                    entertainmentItems = downloadEntertainmentItems;
+                    renderEntertainmentCatalog();
+                }
                 refreshDualMarquees();
             }, error => {
-                console.error("FistEngine entertainment library load failed:", error);
+                console.error("FistEngine download entertainment load failed:", error);
                 entertainmentLoadError = error;
                 renderEntertainmentCatalog();
             });
+
+                        unsubscribeWatchEntertainment = onSnapshot(collection(db, "watch_entertainment"), snapshot => {
+                watchEntertainmentItems = sortEntertainmentList(snapshot.docs.map(d => normalizeEntDoc(d, true)));
+                if (entertainmentSectionType === "watch") {
+                    entertainmentItems = watchEntertainmentItems;
+                    renderEntertainmentCatalog();
+                }
+                refreshDualMarquees();
+            }, error => {
+
+                console.warn("FistEngine watch entertainment load failed:", error);
+            });
         }
+
 
         /* =====================================================
            START APKCITY
