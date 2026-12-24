@@ -8717,7 +8717,12 @@ card.dataset.size = String(app.size || "");
             if (descEl) {
                 descEl.textContent = heroProduct.description || "Discover full details, media previews, and download links on FistEngine.";
             }
-                        if (dlBtn) {
+                                    if (dlBtn) {
+                const isWatchHero = Boolean(heroProduct.isWatchEntertainment);
+                dlBtn.innerHTML = isWatchHero
+                    ? '<i class="fa-solid fa-play"></i> <span>Play Now</span>'
+                    : '<i class="fa-solid fa-bolt"></i> <span>Get It Now</span>';
+
                 if (heroProduct.apk && heroProduct.apk !== "#") {
                     dlBtn.removeAttribute("href");
                     dlBtn.style.display = "inline-flex";
@@ -8731,6 +8736,7 @@ card.dataset.size = String(app.size || "");
                     dlBtn.style.display = "none";
                 }
             }
+
 
             if (detailsBtn) {
                 detailsBtn.onclick = () => openAppDetails(heroProduct);
