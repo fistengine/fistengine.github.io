@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102434">
-  <meta name="description" content="Explore the FistENGINE story: discover Android apps, PC software, games, gaming culture, and useful digital tools.">
-  <title>About | FistEngine - A world of discovery</title>
+  <meta name="description" content="Explore the RAGE: discover Android apps, PC software, games, gaming culture, and useful digital tools.">
+  <title>About | RAGE - A world of discovery</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -385,8 +385,9 @@ body { padding-top: 52px; }
 }
 .stacked-brand img { width: 32px; height: 32px; object-fit: contain; }
 .stacked-word { display: flex; flex-direction: column; line-height: 1; }
-.stacked-word small { font-size: 8px; font-weight: 800; letter-spacing: 2.2px; color: #c7d5e0; }
-.stacked-word strong { font-size: 15px; font-weight: 900; letter-spacing: .4px; color: #66e3ea; }
+.stacked-word .logo-rage { font-size: 17px; font-weight: 900; letter-spacing: 1px; color: #ffffff; text-transform: uppercase; }
+.stacked-word .logo-tagline { display: flex; flex-direction: column; font-size: 5px; font-weight: 700; letter-spacing: 0.45px; line-height: 1.2; color: #66e3ea; text-transform: uppercase; margin-top: 2px; }
+
 .idx-links { display: flex; align-items: center; gap: 6px; }
 .idx-link {
   padding: 7px 11px; border-radius: 3px; color: #b8c6d4;
@@ -449,10 +450,17 @@ body { padding-top: 52px; }
     <header class="header" id="siteHeader">
     <nav class="nav" aria-label="Main navigation">
       
-      <a href="index.html" class="stacked-brand" aria-label="FistENGINE home">
-        <img src="favicon.png" alt="FistENGINE">
-        <span class="stacked-word"><small>FIST</small><strong>ENGINE</strong></span>
+            <a href="index.html" class="stacked-brand" aria-label="RAGE home">
+        <img src="favicon.png" alt="RAGE">
+        <span class="stacked-word">
+          <span class="logo-rage">RAGE</span>
+          <span class="logo-tagline">
+            <span>Runtime for Apps, Games</span>
+            <span>Entertainment</span>
+          </span>
+        </span>
       </a>
+
       <div class="idx-links">
         <a class="idx-link" href="index.html">STORE</a>
       
@@ -460,7 +468,7 @@ body { padding-top: 52px; }
         <a class="idx-link" href="terms.html">TERMS</a>
       </div>
       <div class="idx-right">
-        <a class="install-fe-btn" href="fistengine-download.html"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Install FistEngine</span></a>
+        <a class="install-fe-btn" href="rage-download.html"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Install RAGE</span></a>
         
       </div>
     </nav>
@@ -470,7 +478,7 @@ body { padding-top: 52px; }
   <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
     <a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> HOME / STORE</a>
     <a href="index.html#games"><i class="fa-solid fa-fire" aria-hidden="true"></i> LATEST RELEASES</a>
-    <a class="active" href="about-us.html" aria-current="page"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ABOUT FistENGINE</a>
+    <a class="active" href="about-us.html" aria-current="page"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ABOUT RAGE</a>
     <a href="contact.html"><i class="fa-solid fa-envelope" aria-hidden="true"></i> CONTACT</a>
     <a href="privacy-policy.html"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> PRIVACY</a>
     <a href="terms.html"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> TERMS</a>
@@ -481,9 +489,9 @@ body { padding-top: 52px; }
     <section class="hero-stage" aria-labelledby="aboutTitle">
       <div class="page-width hero-inner">
         <div class="hero-copy">
-          <span class="kicker">THE FistENGINE EXPERIENCE</span>
+          <span class="kicker">THE RAGE EXPERIENCE</span>
           <h1 id="aboutTitle">Your next world starts <span>right here.</span></h1>
-          <p class="hero-lead">Welcome to FistENGINE — a place to discover Android apps, PC software, games, MOD releases, and useful digital tools. Explore new possibilities, find something worth trying, and make the next click a good one.</p>
+          <p class="hero-lead">Welcome to RAGE — a place to discover Android apps, PC software, games, MOD releases, and useful digital tools. Explore new possibilities, find something worth trying, and make the next click a good one.</p>
           <div class="hero-actions">
             <a class="action-link" href="index.html#games"><i class="fa-solid fa-compass" aria-hidden="true"></i> EXPLORE THE LIBRARY <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             <a class="action-link secondary" href="contact.html"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> GET IN TOUCH</a>
@@ -497,7 +505,7 @@ body { padding-top: 52px; }
 
         <div class="hero-art" aria-label="Gaming showcase">
           <div class="hero-orbit" aria-hidden="true"></div>
-          <div class="art-topline"><span>INSIDE THE FistENGINE UNIVERSE</span><span class="signal">DISCOVERY IN MOTION</span></div>
+          <div class="art-topline"><span>INSIDE THE RAGE UNIVERSE</span><span class="signal">DISCOVERY IN MOTION</span></div>
           <figure class="media-frame hero-video-frame">
             <img class="media-poster" src="https://appexiodev.github.io/database/poster1.jpg" alt="FistENGINE gaming showcase poster">
             <video class="media-video" src="https://appexiodev.github.io/database/Angel%20Jin%20One%20Hit%20KIll%20!%20-%20TEKKEN%208.mp4" poster="https://appexiodev.github.io/database/poster1.jpg" muted autoplay loop playsinline preload="none" aria-label="FistENGINE featured gaming video"></video>
@@ -543,7 +551,7 @@ body { padding-top: 52px; }
         <div class="scene-copy">
           <div class="scene-number"><b>02</b> FOLLOW YOUR CURIOSITY</div>
           <h2 id="communityHeading">Different platforms.<br><span>More ways to play.</span></h2>
-          <p>Gaming does not look the same for everyone. Sometimes it is a controller and a big screen; sometimes it is a quick session on a phone, or finding a tool that makes your setup work better. FistENGINE brings those interests together in one place to explore.</p>
+          <p>Gaming does not look the same for everyone. Sometimes it is a controller and a big screen; sometimes it is a quick session on a phone, or finding a tool that makes your setup work better. RAGE brings those interests together in one place to explore.</p>
           <ul class="scene-points">
             <li><i class="fa-solid fa-gamepad" aria-hidden="true"></i> Controller-ready spirit</li>
             <li><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Mobile discovery</li>
@@ -576,7 +584,7 @@ body { padding-top: 52px; }
             <li><i class="fa-brands fa-android" aria-hidden="true"></i> Android favourites</li>
             <li><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Handy tools</li>
           </ul>
-          <a class="text-link" href="contact.html">CONNECT WITH FistENGINE <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="text-link" href="contact.html">CONNECT WITH RAGE <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
         <div class="scene-art" aria-label="Gaming hardware and setup media composition">
           <span class="scene-mark">EXPERIENCE / 03</span>
@@ -597,9 +605,9 @@ body { padding-top: 52px; }
         <div>
           <span class="kicker">OUR MISSION</span>
           <h2 id="missionHeading">Make discovery feel effortless.</h2>
-          <p>FistENGINE is being built as a clear, welcoming place to explore digital entertainment and everyday software. We want every listing to make it easier to understand what you are looking at and where to go next — without getting in the way of the things you came to discover.</p>
+          <p>RAGE is being built as a clear, welcoming place to explore digital entertainment and everyday software. We want every listing to make it easier to understand what you are looking at and where to go next — without getting in the way of the things you came to discover.</p>
         </div>
-        <div class="manifesto-side"><strong>Less searching. More discovering.</strong><span>Useful details, focused browsing, and a growing mix of content for Android and PC. The library keeps evolving as new listings are added.</span><a class="text-link" href="index.html#games">EXPLORE FistENGINE <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        <div class="manifesto-side"><strong>Less searching. More discovering.</strong><span>Useful details, focused browsing, and a growing mix of content for Android and PC. The library keeps evolving as new listings are added.</span><a class="text-link" href="index.html#games">EXPLORE RAGE <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
       </div>
     </section>
 
@@ -622,29 +630,36 @@ body { padding-top: 52px; }
 
     <section class="responsibility" aria-labelledby="responsibilityHeading">
       <div class="page-width responsibility-inner">
-        <div><span class="kicker">OUR RESPONSIBILITY</span><h2 id="responsibilityHeading">Clear information matters.</h2><p>FistENGINE aims to present useful information about the apps and games listed on the platform. Before installing anything, review its publisher, compatibility, system requirements, permissions, and other relevant details.</p></div>
-        <aside class="responsibility-callout"><h3><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Respect for creators</h3><p>FistENGINE respects intellectual property rights and does not intend to promote copyright infringement. If you believe content infringes your rights, contact us with the relevant details so it can be reviewed appropriately.</p><a class="text-link" href="contact.html">CONTACT FistENGINE <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></aside>
+        <div><span class="kicker">OUR RESPONSIBILITY</span><h2 id="responsibilityHeading">Clear information matters.</h2><p>RAGE aims to present useful information about the apps and games listed on the platform. Before installing anything, review its publisher, compatibility, system requirements, permissions, and other relevant details.</p></div>
+        <aside class="responsibility-callout"><h3><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Respect for creators</h3><p>RAGE respects intellectual property rights and does not intend to promote copyright infringement. If you believe content infringes your rights, contact us with the relevant details so it can be reviewed appropriately.</p><a class="text-link" href="contact.html">CONTACT RAGE <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></aside>
       </div>
     </section>
   </main>
 
     <footer class="fe-footer">
     <div class="fe-footer-inner">
-      <div class="fe-foot-brand">
+            <div class="fe-foot-brand">
         <div class="fe-foot-brand-row">
-          <img src="favicon.png" alt="FistENGINE">
-          <span class="fe-foot-title">FIST<span>ENGINE</span></span>
-          <span class="fe-foot-pill">FISTENGINE</span>
+          <img src="favicon.png" alt="RAGE">
+          <span class="stacked-word">
+            <span class="logo-rage">RAGE</span>
+            <span class="logo-tagline">
+              <span>Runtime for Apps, Games</span>
+              <span>Entertainment</span>
+            </span>
+          </span>
+          <span class="fe-foot-pill">RAGE</span>
         </div>
-        <p class="fe-foot-copy">© 2026 FistEngine. All rights reserved. All trademarks and software listings belong to their respective publishers and owners.</p>
+        <p class="fe-foot-copy">© 2026 RAGE. All rights reserved. All trademarks and software listings belong to their respective publishers and owners.</p>
+
         <div class="fe-foot-socials">
-          <a href="https://instagram.com/fistengine" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://x.com/fistenginepak" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://instagram.com/rageruntime" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://x.com/rageruntime" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
           <a href="contact.html" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
         </div>
       </div>
       <div class="fe-foot-col">
-        <h4>FISTENGINE</h4>
+        <h4>RAGE</h4>
         
         <a href="index.html">All Products</a>
         
@@ -652,8 +667,8 @@ body { padding-top: 52px; }
       </div>
       <div class="fe-foot-col">
         <h4>ECOSYSTEM</h4>
-        <a href="fistengine-download.html">FistEngine Client</a>
-        <a href="ledgerOS-fistengine.html">LedgerOS</a>
+        <a href="rage-download.html">RAGE Client</a>
+        <a href="ledgerOS-rage.html">LedgerOS</a>
       </div>
       <div class="fe-foot-col">
         <h4>LEGAL</h4>
@@ -664,7 +679,7 @@ body { padding-top: 52px; }
       </div>
       <div class="fe-foot-col">
         <h4>MORE</h4>
-        <a href="fistengine-download.html">Get FistEngine</a>
+        <a href="rage-download.html">Get RAGE</a>
         <a href="contact.html">Get Support</a>
       </div>
     </div>
